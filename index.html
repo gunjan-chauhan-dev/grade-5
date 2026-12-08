@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 5 — Vol 2 Exam Prep | Empyrean School</title>
+<style>
+  :root {
+    --teal: #1F7A8C; --green: #2E7D32; --orange: #E65100;
+    --purple: #6A1B9A; --blue: #1565C0; --red: #C62828;
+    --lt-teal: #E0F4F8; --lt-green: #E8F5E9; --lt-orange: #FFF3E0;
+    --lt-purple: #F3E5F5; --lt-blue: #E3F2FD; --lt-yellow: #FFFDE7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f7fa; color: #222; }
+
+  header {
+    background: linear-gradient(135deg, #1F7A8C 0%, #1565C0 100%);
+    color: white; padding: 2rem 1.5rem 1.5rem; text-align: center;
+  }
+  header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: .3rem; }
+  header p { font-size: 1rem; opacity: .9; }
+  .badge { display:inline-block; background:rgba(255,255,255,.2); border-radius:20px;
+    padding:.25rem .9rem; font-size:.85rem; margin-top:.6rem; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+
+  /* Countdown bar */
+  .schedule-bar {
+    display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem;
+    justify-content: center;
+  }
+  .exam-pill {
+    border-radius: 24px; padding: .45rem 1rem; font-size: .82rem;
+    font-weight: 600; color: white; white-space: nowrap;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .exam-pill .date { opacity: .85; font-weight: 400; font-size: .78rem; }
+
+  /* Subject cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+  .card {
+    background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .card-header {
+    padding: 1rem 1.2rem .8rem; display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .card-header h2 { font-size: 1.1rem; color: white; }
+  .card-header .exam-date { font-size: .78rem; color: rgba(255,255,255,.85); margin-top: .15rem; }
+  .card-header .day-label {
+    background: rgba(255,255,255,.25); border-radius: 8px;
+    padding: .2rem .6rem; font-size: .75rem; color: white; font-weight: 600; white-space: nowrap;
+  }
+  .card-body { padding: .8rem 1.2rem 1rem; }
+
+  .topics { list-style: none; margin-bottom: .8rem; }
+  .topics li { font-size: .85rem; padding: .2rem 0; display: flex; gap: .5rem; align-items: baseline; color: #444; }
+  .topics li::before { content: "▸"; flex-shrink: 0; }
+
+  .files { display: flex; flex-direction: column; gap: .4rem; }
+  .file-link {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .35rem .7rem; border-radius: 6px; text-decoration: none;
+    font-size: .82rem; font-weight: 500; transition: opacity .15s;
+  }
+  .file-link:hover { opacity: .8; }
+  .file-link .icon { font-size: 1rem; }
+
+  .trap-box {
+    margin-top: .8rem; border-radius: 7px; padding: .6rem .8rem;
+    font-size: .8rem; border-left: 3px solid;
+  }
+  .trap-box strong { display: block; margin-bottom: .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  .trap-box ul { padding-left: 1rem; }
+  .trap-box li { padding: .1rem 0; }
+
+  /* Tips section */
+  .tips-section { background: white; border-radius: 12px; padding: 1.2rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 1.5rem; }
+  .tips-section h2 { font-size: 1rem; font-weight: 700; color: #333; margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+  .tip { border-radius: 8px; padding: .6rem .8rem; font-size: .82rem; }
+  .tip strong { display: block; font-size: .78rem; margin-bottom: .15rem; }
+
+  footer { text-align: center; padding: 1rem; font-size: .78rem; color: #888; }
+  footer a { color: #1F7A8C; text-decoration: none; }
+
+  /* per-subject colours */
+  .sci .card-header { background: var(--blue); }
+  .sci .file-link.notes { background: var(--lt-blue); color: var(--blue); }
+  .sci .file-link.ws    { background: var(--blue); color: white; }
+  .sci .trap-box        { background: #EEF5FF; border-color: var(--blue); color: #1a3a6e; }
+  .sci .exam-pill       { background: var(--blue); }
+
+  .eng .card-header { background: var(--teal); }
+  .eng .file-link.notes { background: var(--lt-teal); color: var(--teal); }
+  .eng .file-link.ws    { background: var(--teal); color: white; }
+  .eng .trap-box        { background: #E8F7FA; border-color: var(--teal); color: #0d4a57; }
+  .eng .exam-pill       { background: var(--teal); }
+
+  .mar .card-header { background: var(--orange); }
+  .mar .file-link.notes { background: var(--lt-orange); color: var(--orange); }
+  .mar .file-link.ws    { background: var(--orange); color: white; }
+  .mar .trap-box        { background: #FFF8F0; border-color: var(--orange); color: #7a3200; }
+  .mar .exam-pill       { background: var(--orange); }
+
+  .mat .card-header { background: var(--green); }
+  .mat .file-link.notes { background: var(--lt-green); color: var(--green); }
+  .mat .file-link.ws    { background: var(--green); color: white; }
+  .mat .file-link.drill { background: #C8E6C9; color: #1b5e20; }
+  .mat .trap-box        { background: #EEF9EE; border-color: var(--green); color: #1b4a20; }
+  .mat .exam-pill       { background: var(--green); }
+
+  .sst .card-header { background: #795548; }
+  .sst .file-link.notes { background: #EFEBE9; color: #4e342e; }
+  .sst .file-link.ws    { background: #795548; color: white; }
+  .sst .trap-box        { background: #FBF5F3; border-color: #795548; color: #3e2723; }
+  .sst .exam-pill       { background: #795548; }
+
+  .hin .card-header { background: var(--purple); }
+  .hin .file-link.notes { background: var(--lt-purple); color: var(--purple); }
+  .hin .file-link.ws    { background: var(--purple); color: white; }
+  .hin .trap-box        { background: #F7F0FB; border-color: var(--purple); color: #420c78; }
+  .hin .exam-pill       { background: var(--purple); }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.4rem; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 5 — Volume 2 Exam Prep</h1>
+  <p>Empyrean School, Kharghar · December 2026</p>
+  <div class="badge">All revision notes &amp; practice worksheets ready to download ↓</div>
+</header>
+
+<div class="container">
+
+  <!-- Schedule bar -->
+  <div class="schedule-bar" style="margin-top:1.5rem;">
+    <div class="exam-pill sci">📘 Science <span class="date">Dec 15</span></div>
+    <div class="exam-pill eng">📗 English <span class="date">Dec 16</span></div>
+    <div class="exam-pill mar">📙 Marathi <span class="date">Dec 17</span></div>
+    <div class="exam-pill mat">📐 Maths <span class="date">Dec 18</span></div>
+    <div class="exam-pill sst" style="background:#795548;">🌍 SST <span class="date">Dec 21</span></div>
+    <div class="exam-pill hin">📕 Hindi <span class="date">Dec 22</span></div>
+  </div>
+
+  <!-- Subject cards -->
+  <div class="cards">
+
+    <!-- SCIENCE -->
+    <div class="card sci">
+      <div class="card-header">
+        <div>
+          <h2>Science</h2>
+          <div class="exam-date">Monday, 15 December</div>
+        </div>
+        <div class="day-label">Day 1</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Electrical Circuits — series vs parallel, conductors/insulators</li>
+          <li>Reproduction — plants (pollination, seed dispersal, germination) &amp; animals (viviparous/oviparous, metamorphosis)</li>
+          <li>Circulatory System — heart chambers, blood vessels, blood components</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Science_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (5 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_Science_Vol2_Revision.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>Seeds do NOT need light to germinate (need water + warmth + air)</li>
+            <li>Pulmonary artery carries deoxygenated blood (despite being an artery)</li>
+            <li>Wind-pollinated flowers have small, dull petals — not colourful</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <div class="card eng">
+      <div class="card-header">
+        <div>
+          <h2>English</h2>
+          <div class="exam-date">Tuesday, 16 December</div>
+        </div>
+        <div class="day-label">Day 2</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Story: <em>Eager</em> — comprehension, figurative language</li>
+          <li>Poem: <em>The Pomegranate Seeds</em> — poetic devices</li>
+          <li>Grammar: Compound adjectives, punctuation, homophones</li>
+          <li>Writing: Poetry composition</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_English_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (7 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_English_Vol2_Practice_Worksheet.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>Compound adjectives need a hyphen: <em>well-known</em>, <em>ten-year-old</em></li>
+            <li>Homophones: there/their/they're; your/you're; its/it's</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARATHI -->
+    <div class="card mar">
+      <div class="card-header">
+        <div>
+          <h2>Marathi</h2>
+          <div class="exam-date">Wednesday, 17 December</div>
+        </div>
+        <div class="day-label">Day 3</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>कविता: कोणापासून काय घ्यावे? (निलम माणगावे)</li>
+          <li>गोष्ट: गमतीदार पत्र — invisible ink secret</li>
+          <li>गोष्ट: प्रामाणिक इस्त्रीवाला — honesty</li>
+          <li>व्याकरण: वचन, लिंग, नाम, विरामचिन्हे, समानार्थी/विरुद्धार्थी</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Marathi_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (6 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_Marathi_Vol2_Practice_Worksheet.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>गमतीदार पत्र: लिंबाच्या रसाने लिहिलेले — उष्णतेने दिसते (lemon juice ink)</li>
+            <li>Poem: 9 nature sources — सूर्य/रंग, चंद्र/शांती, तारा/कांती…</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATHS -->
+    <div class="card mat">
+      <div class="card-header">
+        <div>
+          <h2>Maths</h2>
+          <div class="exam-date">Thursday, 18 December</div>
+        </div>
+        <div class="day-label">Day 4</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Decimal place value — thousandths, composing &amp; decomposing</li>
+          <li>Fractions — simplifying (HCF), equivalent, comparing</li>
+          <li>Coordinate grid — four quadrants, plotting, reflections</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Math_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (5 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_Math_Vol2_Practice_Worksheet.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+          <a class="file-link drill" href="Grade5_Math_Vol2_Hodder_Drill.xlsx">
+            <span class="icon">🔢</span> Hodder-style Drill (extra)
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>÷ 10/100/1000: decimal point moves LEFT (not digits moving right)</li>
+            <li>Simplify fully: 12/16 → 3/4 (not 6/8 — must reach lowest terms)</li>
+            <li>Quadrant II: x negative, y positive (−, +)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SST -->
+    <div class="card sst">
+      <div class="card-header">
+        <div>
+          <h2>Social Studies</h2>
+          <div class="exam-date">Sunday, 21 December</div>
+        </div>
+        <div class="day-label">Day 5</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Weather &amp; Climate — difference, factors</li>
+          <li>Major Temperature Zones — Torrid, Temperate, Frigid</li>
+          <li>Climate Change — causes, effects, solutions</li>
+          <li>Grasslands &amp; Rainforests — flora, fauna, location</li>
+          <li>Climate of India — monsoon, 4 seasons, rainfall distribution</li>
+          <li>India &amp; Neighbours — 7 land + 2 island neighbours, map work</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_SST_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (7 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_SST_Vol2_Practice_Worksheet.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>Mawsynram (Meghalaya) = highest rainfall in India — not Cherrapunji</li>
+            <li>SW Monsoon has two branches: Arabian Sea &amp; Bay of Bengal</li>
+            <li>Sri Lanka &amp; Maldives are island neighbours — not land neighbours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HINDI -->
+    <div class="card hin">
+      <div class="card-header">
+        <div>
+          <h2>Hindi</h2>
+          <div class="exam-date">Monday, 22 December</div>
+        </div>
+        <div class="day-label">Day 6</div>
+      </div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>पाठ 6: पोते का पत्र दादाजी के नाम — Tawang, Monpa tribe, Losar</li>
+          <li>पाठ 3: मैं हूँ मुंबई — Mumbai personified</li>
+          <li>व्याकरण: विशेषण (4 types), क्रिया (सकर्मक/अकर्मक)</li>
+          <li>शब्द भंडार: श्रुतिसम भिन्नार्थक, अनेक शब्दों के लिए एक, विलोम</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Hindi_Vol2_Revision_Notes.xlsx">
+            <span class="icon">📋</span> Revision Notes (5 sheets)
+          </a>
+          <a class="file-link ws" href="Grade5_Hindi_Vol2_Practice_Worksheet.xlsx">
+            <span class="icon">✏️</span> Practice Worksheet
+          </a>
+        </div>
+        <div class="trap-box">
+          <strong>⚠ Exam Traps</strong>
+          <ul>
+            <li>गोम्पा = Buddhist monastery (not a festival or tribe)</li>
+            <li>सकर्मक = has object (क्या/किसको test); अकर्मक = no object</li>
+            <li>दिन (day) ≠ दीन (poor) — श्रुतिसम pairs are common MCQs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+
+  <!-- General tips -->
+  <div class="tips-section">
+    <h2>💡 General Exam Tips</h2>
+    <div class="tips-grid">
+      <div class="tip" style="background:var(--lt-blue);">
+        <strong style="color:var(--blue)">Read the question twice</strong>
+        Underline key words — especially "not", "except", "always", "never".
+      </div>
+      <div class="tip" style="background:var(--lt-green);">
+        <strong style="color:var(--green)">MCQ strategy</strong>
+        Eliminate 2 wrong answers first, then choose between remaining 2.
+      </div>
+      <div class="tip" style="background:var(--lt-orange);">
+        <strong style="color:var(--orange)">Short answers</strong>
+        Start with the key term. 1 mark = 1 fact. Don't write paragraphs for 1M questions.
+      </div>
+      <div class="tip" style="background:var(--lt-purple);">
+        <strong style="color:var(--purple)">Diagrams</strong>
+        Always label neatly. For Science diagrams, draw with pencil and label in pen.
+      </div>
+      <div class="tip" style="background:var(--lt-yellow);">
+        <strong style="color:#5d4037)">Time management</strong>
+        Spend 1 min per mark. 30-mark paper = 30 min of writing + 10 min to check.
+      </div>
+      <div class="tip" style="background:#FCE4EC;">
+        <strong style="color:#880E4F">Night before</strong>
+        Read only the "Quick Revision" sheet. No new topics. Sleep by 10pm.
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference books note -->
+  <div class="tips-section" style="margin-bottom:1.5rem;">
+    <h2>📚 Reference Books Used</h2>
+    <div style="font-size:.85rem; color:#555; line-height:1.7;">
+      Hodder Cambridge Primary Science Workbook 5 · Hodder Cambridge Primary Maths Workbook 6 ·
+      5th Std Marathi Sulabhbharati · Grade 5 Vocabulary Workbook ·
+      Empyrean School Exam Paper Patterns &amp; Portion Sheets (Vol 2, AY 2026–27)
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Prepared for Empyrean School, Kharghar · Grade 5 · Volume 2 Exams Dec 2026 ·
+  <a href="https://github.com/gunjan-chauhan-dev/grade-5">github.com/gunjan-chauhan-dev/grade-5</a></p>
+</footer>
+
+</body>
+</html>
