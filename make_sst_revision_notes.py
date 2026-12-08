@@ -564,6 +564,252 @@ for i, f in enumerate(must_know):
     rh(ws5, r, 32)
 apply_border(ws5, r-9, 2, r, 3)
 
+# ─── SHEET 6: Climate of India ────────────────────────────────────────────────
+ws6 = wb.create_sheet("Climate of India")
+set_col_widths(ws6, [3, 22, 36, 28, 3])
+
+r = 1
+hdr(ws6, r, 2, "CLIMATE OF INDIA (Chapter 13)", BLUE, size=16, colspan=3); rh(ws6, r, 36)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "INDIA'S TYPE OF CLIMATE", BLUE, size=12, colspan=3); rh(ws6, r, 24)
+r += 1
+cell(ws6, r, 2, "India has a MONSOON type of climate. The word 'Monsoon' comes from the Arabic word 'Mausim' meaning season. The monsoon winds bring heavy rainfall to most parts of India between June and September.", bg=LIGHT_BLUE, size=11, bold=False, colspan=3)
+rh(ws6, r, 56)
+apply_border(ws6, r, 2, r, 4)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "FOUR SEASONS OF INDIA", TEAL, size=12, colspan=3); rh(ws6, r, 24)
+r += 1
+hdr(ws6, r, 2, "Season", TEAL, size=10); hdr(ws6, r, 3, "Months", TEAL, size=10); hdr(ws6, r, 4, "Features", TEAL, size=10)
+rh(ws6, r, 20)
+seasons = [
+    ("1. Hot Weather Season\n(Summer)", "March – May", "Very hot and dry. Temperature rises sharply. Dust storms in north India. Hot dry winds called 'loo' blow in northern plains."),
+    ("2. Southwest Monsoon Season\n(Rainy Season)", "June – September", "Wet winds blow from Arabian Sea and Bay of Bengal. Heavy rainfall. Most of India's annual rainfall occurs in these months. Very important for agriculture."),
+    ("3. Season of Retreating Monsoon\n(Post-Monsoon)", "October – November", "Monsoon winds start to withdraw. Rainfall decreases. Bay of Bengal branch retreats → cyclones in coastal Tamil Nadu/Andhra Pradesh."),
+    ("4. Cool/Dry Season\n(Winter)", "December – February", "Cold and dry. Clear skies. Western Himalayas get snowfall. North India gets cold winds. South India remains relatively warm."),
+]
+sbgs = [LIGHT_ORANGE, LIGHT_TEAL, LIGHT_BLUE, LIGHT_PURPLE]
+for i, (s, m, f) in enumerate(seasons):
+    r += 1
+    bg = sbgs[i]
+    cell(ws6, r, 2, s, bg=bg, bold=True, size=10)
+    cell(ws6, r, 3, m, bg=bg, size=10, align="center")
+    cell(ws6, r, 4, f, bg=bg, size=10)
+    rh(ws6, r, 64)
+apply_border(ws6, r-3, 2, r, 4)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "SOUTHWEST MONSOON — TWO BRANCHES", ORANGE, size=12, colspan=3); rh(ws6, r, 24)
+r += 1
+hdr(ws6, r, 2, "Branch", ORANGE, size=10); hdr(ws6, r, 3, "Path / Direction", ORANGE, size=10); hdr(ws6, r, 4, "Areas of heavy rainfall", ORANGE, size=10)
+rh(ws6, r, 20)
+branches = [
+    ("Arabian Sea Branch", "Blows from the Arabian Sea towards the west coast of India. Hits the Western Ghats mountains first.", "Western Ghats (Mumbai, Goa, Kerala coast) — very heavy rainfall. Western Ghats block moisture → less rain on eastern side (rain shadow area)."),
+    ("Bay of Bengal Branch", "Blows from the Bay of Bengal towards northeastern India and then moves westward.", "Northeast India (Mawsynram, Cherrapunji), West Bengal, Bihar, then moves towards the Gangetic plains."),
+]
+for i, (b, path, areas) in enumerate(branches):
+    r += 1
+    bg = LIGHT_ORANGE if i == 0 else LIGHT_TEAL
+    cell(ws6, r, 2, b, bg=bg, bold=True, size=10)
+    cell(ws6, r, 3, path, bg=bg, size=10)
+    cell(ws6, r, 4, areas, bg=bg, size=10)
+    rh(ws6, r, 64)
+apply_border(ws6, r-1, 2, r, 4)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "FACTORS AFFECTING INDIA'S CLIMATE", GREEN, size=12, colspan=3); rh(ws6, r, 24)
+r += 1
+hdr(ws6, r, 2, "Factor", "2E7D32", size=10); hdr(ws6, r, 3, "How it affects India's climate", "2E7D32", size=10); hdr(ws6, r, 4, "Effect", "2E7D32", size=10)
+rh(ws6, r, 20)
+india_factors = [
+    ("Location near Tropic of Cancer", "India lies between 8°N and 37°N. Southern India is in the Torrid Zone (south of Tropic of Cancer); northern India is partly in the Temperate Zone.", "South India is hotter all year; North India has seasonal variations."),
+    ("Himalayan Mountain Barrier", "The Himalayas in the north block cold winds coming from Central Asia (Siberia).", "India does not get as cold as other countries at the same latitude. Also, Himalayas force monsoon winds to give heavy rainfall."),
+    ("Thar Desert (Northwest)", "The hot Thar Desert in Rajasthan creates low pressure in summer, which draws in monsoon winds.", "Helps pull monsoon winds into India. But Rajasthan itself gets very little rainfall."),
+    ("Distance from Sea", "Coastal areas (Mumbai, Chennai) have moderate climate. Inland areas (Delhi, Nagpur) have extreme temperature ranges.", "Coastal areas: moderate (maritime climate). Inland: extreme (continental climate)."),
+    ("Altitude", "Places at higher altitude (Himalayas, Shimla, Ooty) are cooler than plains at the same latitude.", "Shimla (hill station) is cooler than Delhi even though both are in northern India."),
+]
+for i, (fac, how, eff) in enumerate(india_factors):
+    r += 1
+    bg = LIGHT_GREEN if i % 2 == 0 else WHITE
+    cell(ws6, r, 2, fac, bg=bg, bold=True, size=10)
+    cell(ws6, r, 3, how, bg=bg, size=10)
+    cell(ws6, r, 4, eff, bg=bg, size=10)
+    rh(ws6, r, 56)
+apply_border(ws6, r-4, 2, r, 4)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "RAINFALL DISTRIBUTION IN INDIA", PURPLE, size=12, colspan=3); rh(ws6, r, 24)
+r += 1
+hdr(ws6, r, 2, "Region", PURPLE, size=10); hdr(ws6, r, 3, "Rainfall", PURPLE, size=10); hdr(ws6, r, 4, "Reason", PURPLE, size=10)
+rh(ws6, r, 20)
+rainfall = [
+    ("Northeast India\n(Mawsynram, Meghalaya)", "HIGHEST — world's wettest place\n(over 11,000 mm per year)", "Bay of Bengal branch of monsoon hits hills of Meghalaya; moisture-laden winds are forced to rise and give heavy rainfall."),
+    ("Western Ghats\n(Mumbai, Goa, Kerala)", "Very heavy rainfall\n(2000–4000 mm per year)", "Arabian Sea branch of monsoon hits the Western Ghats; forced to rise → heavy rainfall on the windward side."),
+    ("Indo-Gangetic Plains\n(Delhi, UP, Bihar)", "Moderate rainfall\n(600–1200 mm per year)", "Receives weakened monsoon winds; also some winter rain from western disturbances."),
+    ("Rajasthan\n(Thar Desert)", "LOWEST rainfall in India\n(less than 150 mm per year)", "Lies in the rain shadow of Aravalli hills; monsoon winds do not bring moisture here. Hot and dry desert climate."),
+]
+for i, (reg, rain, reason) in enumerate(rainfall):
+    r += 1
+    bg = LIGHT_PURPLE if i % 2 == 0 else WHITE
+    cell(ws6, r, 2, reg, bg=bg, bold=True, size=10)
+    cell(ws6, r, 3, rain, bg=bg, size=10)
+    cell(ws6, r, 4, reason, bg=bg, size=10)
+    rh(ws6, r, 64)
+apply_border(ws6, r-3, 2, r, 4)
+
+r += 1; spacer(ws6, r)
+
+r += 1
+hdr(ws6, r, 2, "KEY FACTS — CLIMATE OF INDIA", RED, size=12, colspan=3); rh(ws6, r, 24)
+climate_facts = [
+    "India has a MONSOON type of climate.",
+    "The 4 seasons of India: Hot Weather (Mar–May), Monsoon/Rainy (Jun–Sep), Retreating Monsoon (Oct–Nov), Cool/Winter (Dec–Feb).",
+    "Southwest Monsoon has TWO branches: Arabian Sea Branch and Bay of Bengal Branch.",
+    "MAWSYNRAM in Meghalaya is the WORLD'S WETTEST PLACE.",
+    "RAJASTHAN (Thar Desert) receives the LEAST rainfall in India.",
+    "The Himalayas PROTECT India from cold Arctic winds from the north.",
+    "India lies mostly in the TORRID ZONE (south of Tropic of Cancer) and partly in the TEMPERATE ZONE (north of Tropic of Cancer).",
+]
+for i, f in enumerate(climate_facts):
+    r += 1
+    bg = LIGHT_RED if i % 2 == 0 else WHITE
+    cell(ws6, r, 2, f"★  {f}", bg=bg, size=10, bold=False, colspan=3)
+    rh(ws6, r, 32)
+apply_border(ws6, r-6, 2, r, 4)
+
+# ─── SHEET 7: India & Neighbours ──────────────────────────────────────────────
+ws7 = wb.create_sheet("India & Neighbours")
+set_col_widths(ws7, [3, 22, 24, 24, 16, 3])
+
+r = 1
+hdr(ws7, r, 2, "INDIA AND ITS NEIGHBOURS (Chapter 12 — Map Work)", GREEN, size=16, colspan=4); rh(ws7, r, 36)
+
+r += 1; spacer(ws7, r)
+
+r += 1
+hdr(ws7, r, 2, "INDIA'S LAND NEIGHBOURS (7 countries)", GREEN, size=12, colspan=4); rh(ws7, r, 24)
+r += 1
+hdr(ws7, r, 2, "Country", "2E7D32", size=10); hdr(ws7, r, 3, "Direction from India", "2E7D32", size=10)
+hdr(ws7, r, 4, "Important states/region of India sharing border", "2E7D32", size=10)
+hdr(ws7, r, 5, "Capital of neighbour", "2E7D32", size=10)
+rh(ws7, r, 32)
+neighbours = [
+    ("Pakistan", "Northwest", "Jammu & Kashmir, Punjab, Rajasthan, Gujarat", "Islamabad"),
+    ("Afghanistan", "Northwest (very short border)", "Jammu & Kashmir (PoK area)", "Kabul"),
+    ("China", "North and Northeast", "Ladakh, Himachal Pradesh, Uttarakhand, Sikkim, Arunachal Pradesh", "Beijing"),
+    ("Nepal", "North", "Uttar Pradesh, Bihar, West Bengal, Sikkim, Uttarakhand", "Kathmandu"),
+    ("Bhutan", "Northeast", "Sikkim, Arunachal Pradesh, West Bengal, Assam", "Thimphu"),
+    ("Bangladesh", "East", "West Bengal, Assam, Meghalaya, Tripura, Mizoram", "Dhaka"),
+    ("Myanmar", "East", "Arunachal Pradesh, Nagaland, Manipur, Mizoram", "Naypyidaw"),
+]
+nbgs = [LIGHT_TEAL, WHITE, LIGHT_TEAL, WHITE, LIGHT_TEAL, WHITE, LIGHT_TEAL]
+for i, (cty, dir, states, cap) in enumerate(neighbours):
+    r += 1
+    bg = nbgs[i]
+    cell(ws7, r, 2, cty, bg=bg, bold=True, size=10)
+    cell(ws7, r, 3, dir, bg=bg, size=10, align="center")
+    cell(ws7, r, 4, states, bg=bg, size=10)
+    cell(ws7, r, 5, cap, bg=bg, size=10)
+    rh(ws7, r, 40)
+apply_border(ws7, r-6, 2, r, 5)
+
+r += 1; spacer(ws7, r)
+
+r += 1
+hdr(ws7, r, 2, "INDIA'S ISLAND NEIGHBOURS (2 countries)", BLUE, size=12, colspan=4); rh(ws7, r, 24)
+r += 1
+hdr(ws7, r, 2, "Country", BLUE, size=10); hdr(ws7, r, 3, "Direction", BLUE, size=10)
+hdr(ws7, r, 4, "How separated from India", BLUE, size=10)
+hdr(ws7, r, 5, "Capital", BLUE, size=10)
+rh(ws7, r, 24)
+island_nbrs = [
+    ("Sri Lanka", "South", "Separated from India by the PALK STRAIT (narrow strip of sea)", "Colombo / Sri Jayawardenepura Kotte"),
+    ("Maldives", "Southwest", "Located in the Indian Ocean, southwest of India's southern tip", "Male"),
+]
+for i, (cty, dir, sep, cap) in enumerate(island_nbrs):
+    r += 1
+    bg = LIGHT_BLUE if i == 0 else WHITE
+    cell(ws7, r, 2, cty, bg=bg, bold=True, size=10)
+    cell(ws7, r, 3, dir, bg=bg, size=10, align="center")
+    cell(ws7, r, 4, sep, bg=bg, size=10)
+    cell(ws7, r, 5, cap, bg=bg, size=10)
+    rh(ws7, r, 40)
+apply_border(ws7, r-1, 2, r, 5)
+
+r += 1; spacer(ws7, r)
+
+r += 1
+hdr(ws7, r, 2, "WATER BODIES SURROUNDING INDIA", TEAL, size=12, colspan=4); rh(ws7, r, 24)
+r += 1
+hdr(ws7, r, 2, "Water Body", TEAL, size=10); hdr(ws7, r, 3, "Direction", TEAL, size=10)
+hdr(ws7, r, 4, "Significance", TEAL, size=10, colspan=2)
+rh(ws7, r, 20)
+water = [
+    ("Arabian Sea", "West", "India's west coast (Goa, Kerala, Mumbai) faces the Arabian Sea; source of Arabian Sea branch of monsoon"),
+    ("Bay of Bengal", "East", "India's east coast faces Bay of Bengal; source of Bay of Bengal branch of monsoon; cyclones form here"),
+    ("Indian Ocean", "South", "The southern tip of India (Kanyakumari) meets the Indian Ocean; connects Arabian Sea and Bay of Bengal"),
+]
+for i, (wb_name, dir, sig) in enumerate(water):
+    r += 1
+    bg = LIGHT_TEAL if i % 2 == 0 else WHITE
+    cell(ws7, r, 2, wb_name, bg=bg, bold=True, size=10)
+    cell(ws7, r, 3, dir, bg=bg, size=10, align="center")
+    cell(ws7, r, 4, sig, bg=bg, size=10, colspan=2)
+    rh(ws7, r, 44)
+apply_border(ws7, r-2, 2, r, 5)
+
+r += 1; spacer(ws7, r)
+
+r += 1
+hdr(ws7, r, 2, "INDIA — QUICK GEOGRAPHY FACTS", ORANGE, size=12, colspan=4); rh(ws7, r, 24)
+geo_facts = [
+    "India is located on the INDIAN SUBCONTINENT in South Asia.",
+    "India has 7 LAND neighbours: Pakistan, Afghanistan, China, Nepal, Bhutan, Bangladesh, Myanmar.",
+    "India has 2 ISLAND neighbours: Sri Lanka (south) and Maldives (southwest).",
+    "Sri Lanka is separated from India by the PALK STRAIT.",
+    "The ARABIAN SEA is to India's WEST; the BAY OF BENGAL is to India's EAST.",
+    "The INDIAN OCEAN is to India's SOUTH.",
+    "India's southernmost point (Kanyakumari) is where all three water bodies meet.",
+    "India shares the longest border with BANGLADESH.",
+]
+for i, f in enumerate(geo_facts):
+    r += 1
+    bg = LIGHT_ORANGE if i % 2 == 0 else WHITE
+    cell(ws7, r, 2, f"★  {f}", bg=bg, size=10, bold=False, colspan=4)
+    rh(ws7, r, 30)
+apply_border(ws7, r-7, 2, r, 5)
+
+r += 1; spacer(ws7, r)
+
+r += 1
+hdr(ws7, r, 2, "MAP WORK CHECKLIST — What to practise on the map", RED, size=12, colspan=4); rh(ws7, r, 24)
+map_items = [
+    "[ ] Mark and label all 7 land-neighbouring countries of India.",
+    "[ ] Mark and label Sri Lanka and Maldives (island neighbours).",
+    "[ ] Show and label the Arabian Sea, Bay of Bengal, and Indian Ocean.",
+    "[ ] Mark the Palk Strait between India and Sri Lanka.",
+    "[ ] Label the direction (N/S/E/W) of each neighbour.",
+    "[ ] Mark the Himalayan range in the north.",
+    "[ ] Mark the Thar Desert in northwest India (Rajasthan).",
+]
+for i, item in enumerate(map_items):
+    r += 1
+    bg = LIGHT_RED if i % 2 == 0 else WHITE
+    cell(ws7, r, 2, item, bg=bg, size=10, bold=False, colspan=4)
+    rh(ws7, r, 28)
+apply_border(ws7, r-6, 2, r, 5)
+
 out_path = "/Users/gchauhan/Downloads/Grade 5/Grade5_SST_Vol2_Revision_Notes.xlsx"
 wb.save(out_path)
 print(f"Saved: {out_path}")

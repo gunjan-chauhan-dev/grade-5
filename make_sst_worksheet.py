@@ -107,6 +107,9 @@ short_qs = [
     ("Q1.", "What is the difference between weather and climate? Give one example of each.  [2M]"),
     ("Q2.", "Name and explain any TWO factors that affect the climate of a place.  [2M]"),
     ("Q3.", "Explain three causes of climate change. How do greenhouse gases contribute to global warming?  [2M]"),
+    ("Q4.", "Name the FOUR seasons of India. For each season, write the months it occurs and ONE key feature.  [2M]"),
+    ("Q5.", "What is the Southwest Monsoon? Name its two branches and state the area where each branch gives the most rainfall.  [2M]"),
+    ("Q6.", "Name ALL seven land-neighbouring countries of India and the direction from which each lies. Also name India's two island neighbours.  [2M]"),
 ]
 for num, q in short_qs:
     r += 1
@@ -132,8 +135,8 @@ apply_border(ws2, r, 2, r, 3)
 r += 1; spacer(ws2, r)
 
 ar_qs = [
-    ("Q4.", "Assertion (A): Places near the Equator have hotter climates than places near the Poles.\nReason (R): Places near the Equator receive direct sunlight, while places near the Poles receive very slanting rays.  [2M]"),
-    ("Q5.", "Assertion (A): Deforestation contributes to climate change.\nReason (R): Trees absorb carbon dioxide from the atmosphere. When forests are cut down, CO₂ levels in the air increase.  [2M]"),
+    ("Q7.", "Assertion (A): Places near the Equator have hotter climates than places near the Poles.\nReason (R): Places near the Equator receive direct sunlight, while places near the Poles receive very slanting rays.  [2M]"),
+    ("Q8.", "Assertion (A): Deforestation contributes to climate change.\nReason (R): Trees absorb carbon dioxide from the atmosphere. When forests are cut down, CO₂ levels in the air increase.  [2M]"),
 ]
 for num, q in ar_qs:
     r += 1
@@ -338,6 +341,12 @@ b_answers = [
      "Any TWO of:\n1. Latitude — Places near the Equator are hotter (direct sunlight). Places near the Poles are colder (slanting rays).\n2. Altitude — Higher places are cooler (temperature decreases with height). Example: Shimla is cooler than Delhi.\n3. Distance from Sea — Coastal places have moderate climate; inland places have extreme climate. Example: Mumbai vs Delhi.\n4. Winds — Winds from the sea bring moisture and cause rainfall.\n5. Humidity — Amount of moisture in air; coastal areas are more humid."),
     ("Q3 — Causes of climate change",
      "Three causes:\n1. Burning fossil fuels (coal, oil, gas) → releases CO₂ → traps heat (greenhouse effect).\n2. Deforestation → fewer trees to absorb CO₂ → CO₂ levels rise.\n3. Agriculture → livestock produce methane (CH₄) → greenhouse gas.\n\nGreenhouse gases (CO₂, CH₄, N₂O) act like a blanket around Earth, trapping the Sun's heat and causing global warming."),
+    ("Q4 — Four seasons of India",
+     "1. Hot Weather Season (Mar–May): Very hot and dry; hot winds called 'loo'.\n2. Southwest Monsoon/Rainy Season (Jun–Sep): Heavy rainfall; most of India's annual rain; important for agriculture.\n3. Retreating Monsoon (Oct–Nov): Monsoon withdraws; rainfall decreases; cyclones on east coast.\n4. Cool/Winter Season (Dec–Feb): Cold and dry; snowfall in Himalayas; clear skies."),
+    ("Q5 — Southwest Monsoon branches",
+     "Southwest Monsoon: Seasonal winds that blow from the Arabian Sea and Bay of Bengal into India bringing heavy rainfall (June–September).\n\nTwo branches:\n1. Arabian Sea Branch — hits the Western Ghats → heaviest rainfall on the western coast (Mumbai, Goa, Kerala).\n2. Bay of Bengal Branch — hits northeastern India (Mawsynram = world's wettest place); moves westward across the Gangetic plains."),
+    ("Q6 — India's neighbours",
+     "7 LAND neighbours:\n1. Pakistan (northwest)\n2. Afghanistan (northwest)\n3. China (north/northeast)\n4. Nepal (north)\n5. Bhutan (northeast)\n6. Bangladesh (east)\n7. Myanmar (east)\n\n2 ISLAND neighbours:\n1. Sri Lanka (south) — separated by Palk Strait\n2. Maldives (southwest) — in the Indian Ocean"),
 ]
 for title, ans in b_answers:
     r += 1
@@ -354,8 +363,8 @@ for title, ans in b_answers:
 r += 1
 hdr(ws6, r, 2, "SECTION B — ASSERTION & REASON ANSWERS", PURPLE, size=12, colspan=2); rh(ws6, r, 24)
 ar_answers = [
-    ("Q4 — Assertion & Reason", "(a) — CORRECT. Both A and R are true, and R correctly explains A.\nPlaces near the Equator receive direct sunlight and are therefore hotter. This is the correct reason."),
-    ("Q5 — Assertion & Reason", "(a) — CORRECT. Both A and R are true, and R correctly explains A.\nTrees do absorb CO₂; cutting them down raises CO₂ levels, contributing to climate change."),
+    ("Q7 — Assertion & Reason", "(a) — CORRECT. Both A and R are true, and R correctly explains A.\nPlaces near the Equator receive direct sunlight and are therefore hotter. This is the correct reason."),
+    ("Q8 — Assertion & Reason", "(a) — CORRECT. Both A and R are true, and R correctly explains A.\nTrees do absorb CO₂; cutting them down raises CO₂ levels, contributing to climate change."),
 ]
 for title, ans in ar_answers:
     r += 1
