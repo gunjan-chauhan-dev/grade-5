@@ -173,22 +173,74 @@ def build_reproduction(wb):
         cell(ws, r, 1, step, bg=LIGHT_GREEN, bold=True); cell(ws, r, 2, desc, colspan=4); rh(ws, r, 44); r+=1
     apply_border(ws, r-len(sexual_steps), 1, r-1, 5)
 
-    # Seed dispersal
+    # Flower Parts (Hodder-enriched)
     r+=1
-    hdr(ws, r, 1, "Seed Dispersal — How Seeds Travel", GREEN, size=11, colspan=5); rh(ws, r, 24); r+=1
-    dispersal = [
-        ("Wind", "Light seeds with wing-like structures", "Dandelion, Maple"),
-        ("Water", "Seeds that float", "Coconut, Lotus"),
-        ("Animals", "Hooks or sticky coating / eaten fruits", "Burdock, Mango, Apple"),
-        ("Explosion", "Pod explodes to scatter seeds", "Pea, Bean, Balsam (touch-me-not)"),
-        ("Gravity", "Heavy seeds fall straight down", "Mango, Avocado"),
-    ]
-    for col, h in enumerate(["Agent", "Adaptation", "Example"], 1):
+    hdr(ws, r, 1, "Flower Parts — Names, Type & Function", GREEN, size=11, colspan=5); rh(ws, r, 24); r+=1
+    for col, h in enumerate(["Part", "Type (M/F/Both)", "Function"], 1):
         hdr(ws, r, col, h, GREEN, size=10)
     rh(ws, r, 22); r+=1
-    for agent, adapt, ex in dispersal:
-        cell(ws, r, 1, agent, bg=LIGHT_GREEN, bold=True); cell(ws, r, 2, adapt, colspan=2); cell(ws, r, 4, ex, colspan=2); rh(ws, r, 28); r+=1
+    flower_parts_detail = [
+        ("Petal",    "Both",   "Attracts insects/birds (brightly coloured, scented)"),
+        ("Sepal",    "Both",   "Protects the flower bud (outer green leaf-like parts)"),
+        ("Stamen",   "Male",   "Complete male reproductive part"),
+        ("Anther",   "Male",   "Makes and stores pollen grains"),
+        ("Filament", "Male",   "Thin stalk that holds up the anther"),
+        ("Carpel",   "Female", "Complete female reproductive part"),
+        ("Stigma",   "Female", "Receives pollen — sticky surface at the top"),
+        ("Style",    "Female", "Tube that holds up the stigma; transports pollen to ovary"),
+        ("Ovary",    "Female", "Contains ovules; develops into fruit after fertilisation"),
+    ]
+    for part, typ, func in flower_parts_detail:
+        bg = LIGHT_GREEN if typ == "Male" else (LIGHT_PURPLE if typ == "Female" else LIGHT_YELLOW)
+        cell(ws, r, 1, part, bg=bg, bold=True); cell(ws, r, 2, typ, bg=bg, align="center"); cell(ws, r, 3, func, colspan=3); rh(ws, r, 28); r+=1
+    apply_border(ws, r-len(flower_parts_detail)-1, 1, r-1, 5)
+
+    # Wind vs Animal Pollination
+    r+=1
+    hdr(ws, r, 1, "Wind vs Animal Pollination — Comparison", GREEN, size=11, colspan=5); rh(ws, r, 24); r+=1
+    for col, h in enumerate(["Feature", "Wind Pollinated", "Animal Pollinated"], 1):
+        hdr(ws, r, col, h, GREEN, size=10)
+    rh(ws, r, 22); r+=1
+    poll_compare = [
+        ("Petals",    "Small, dull, pale",         "Large, bright, colourful"),
+        ("Scent",     "None / very little",        "Strong and sweet"),
+        ("Pollen",    "Light, smooth, produced in large quantities", "Sticky, heavy, produced in smaller quantities"),
+        ("Examples",  "Wheat, Ragweed, Saw-tooth Oak, Grass", "Orchid, Gerbera, Jacaranda, Rose"),
+    ]
+    for feat, wind, animal in poll_compare:
+        cell(ws, r, 1, feat, bg=LIGHT_YELLOW, bold=True); cell(ws, r, 2, wind, bg=LIGHT_BLUE); cell(ws, r, 3, animal, bg=LIGHT_GREEN, colspan=3); rh(ws, r, 36); r+=1
+    apply_border(ws, r-len(poll_compare)-1, 1, r-1, 5)
+
+    # Seed dispersal (expanded — Hodder-enriched)
+    r+=1
+    hdr(ws, r, 1, "Seed Dispersal — How Seeds Travel (8 Methods)", GREEN, size=11, colspan=5); rh(ws, r, 24); r+=1
+    for col, h in enumerate(["Method", "Agent / Type", "Key Feature / Adaptation", "Example"], 1):
+        hdr(ws, r, col, h, GREEN, size=10)
+    rh(ws, r, 22); r+=1
+    dispersal = [
+        ("Wind (glider)",       "Wind", "Stiff wing-like structures catch the breeze",        "Sycamore, Maple"),
+        ("Wind (parachute)",    "Wind", "Light fluffy hair-like parts (pappus)",               "Thistle, Dandelion"),
+        ("Wind (shaker)",       "Wind", "Pods with openings at top — shake in wind",           "Poppy"),
+        ("Animal (eaten)",      "Animals (internal)", "Seeds enclosed in sweet, fleshy fruit",  "Strawberry, Mango, Apple"),
+        ("Animal (fur/hooks)",  "Animals (external)", "Hooks or spines attach to animal fur",   "Cleaver, Burdock"),
+        ("Explosion",           "Mechanical", "Seed pod dries and bursts, flinging seeds",     "Geranium, Pea, Balsam (touch-me-not)"),
+        ("Drop and roll",       "Gravity", "Heavy, round seeds fall and roll away",             "Acorn, Coconut"),
+        ("Water",               "Water",  "Seeds that float; outer coat is waterproof",        "Water lily, Coconut"),
+    ]
+    for method, agent, feat, ex in dispersal:
+        cell(ws, r, 1, method, bg=LIGHT_GREEN, bold=True); cell(ws, r, 2, agent); cell(ws, r, 3, feat, colspan=2); cell(ws, r, 5, ex); rh(ws, r, 36); r+=1
     apply_border(ws, r-len(dispersal)-1, 1, r-1, 5)
+    r+=1
+    cell(ws, r, 1, "WHY disperse?", bg=LIGHT_YELLOW, bold=True); cell(ws, r, 2, "So seeds land far from the parent plant, giving the new plant enough space, light, water, and nutrients without competition.", colspan=4, bg=LIGHT_YELLOW); rh(ws, r, 36); r+=1
+    apply_border(ws, r-1, 1, r-1, 5)
+
+    # Germination
+    r+=1
+    hdr(ws, r, 1, "Germination — How a Seed Grows into a Plant", GREEN, size=11, colspan=5); rh(ws, r, 24); r+=1
+    cell(ws, r, 1, "Definition:", bg=LIGHT_GREEN, bold=True); cell(ws, r, 2, "Germination is when a seed sprouts and begins to grow into a new plant.", colspan=4); rh(ws, r, 28); r+=1
+    cell(ws, r, 1, "Conditions needed:", bg=LIGHT_GREEN, bold=True); cell(ws, r, 2, "WATER (to soften seed coat and activate enzymes)  +  WARMTH (temperature)  +  AIR (oxygen for respiration)", colspan=4, bold=True, bg=LIGHT_YELLOW); rh(ws, r, 36); r+=1
+    cell(ws, r, 1, "⚠ EXAM TRAP:", bg=LIGHT_ORANGE, bold=True); cell(ws, r, 2, "Seeds do NOT need light to germinate — they germinate underground in the dark. Light is needed only AFTER the seedling emerges.", colspan=4, bg=LIGHT_ORANGE); rh(ws, r, 44); r+=1
+    apply_border(ws, r-4, 1, r-1, 5)
 
     # Asexual / Vegetative
     r+=1
@@ -261,6 +313,25 @@ def build_reproduction(wb):
     for qnum, question, answer in qs:
         cell(ws, r, 1, qnum, bg=LIGHT_TEAL, bold=True, align="center"); cell(ws, r, 2, question, bold=True, colspan=2, bg=LIGHT_BLUE); cell(ws, r, 4, answer, colspan=2); rh(ws, r, 48); r+=1
     apply_border(ws, r-len(qs), 1, r-1, 5)
+
+    # Exam Trap Questions (Hodder-sourced)
+    r+=1
+    hdr(ws, r, 1, "Exam Trap Questions — Don't Get Fooled!", ORANGE, size=12, colspan=5); rh(ws, r, 28); r+=1
+    traps = [
+        ("Do seeds need light to germinate?",
+         "NO. Seeds need water, warmth, and air only. Light is needed only after the seedling emerges above ground."),
+        ("Why is it important for seeds to disperse away from the parent plant?",
+         "So the new plant has enough room, light, water, and nutrients without competing with the parent plant."),
+        ("Is Coconut dispersed by water or by gravity?",
+         "BOTH — coconuts float in water (water dispersal) AND are heavy enough to drop and roll (gravity). It is usually listed under water dispersal."),
+        ("What is the difference between pollination and fertilisation?",
+         "Pollination = transfer of pollen from anther to stigma. Fertilisation = fusion of pollen nucleus with ovule to form a seed. Pollination must happen BEFORE fertilisation."),
+        ("Name a non-flowering plant.",
+         "Mosses, Ferns, Horsetails, Cycads — these reproduce by spores, not seeds."),
+    ]
+    for qnum, (q, a) in enumerate(traps, 1):
+        cell(ws, r, 1, f"Trap Q{qnum}", bg=LIGHT_ORANGE, bold=True, align="center"); cell(ws, r, 2, q, bold=True, colspan=2, bg=LIGHT_YELLOW); cell(ws, r, 4, a, colspan=2); rh(ws, r, 54); r+=1
+    apply_border(ws, r-len(traps), 1, r-1, 5)
 
     set_col_widths(ws, [22, 24, 22, 28, 28])
 
