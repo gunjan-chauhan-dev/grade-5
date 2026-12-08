@@ -75,6 +75,18 @@
   .trap-box ul { padding-left: 1rem; }
   .trap-box li { padding: .1rem 0; }
 
+  /* YouTube links */
+  .yt-links { margin-top: .75rem; display: flex; flex-direction: column; gap: .3rem; }
+  .yt-links-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #888; margin-bottom: .15rem; }
+  .yt-link {
+    display: flex; align-items: center; gap: .45rem;
+    padding: .28rem .65rem; border-radius: 5px; text-decoration: none;
+    font-size: .8rem; background: #FEE2E2; color: #991B1B;
+    transition: background .15s;
+  }
+  .yt-link:hover { background: #FECACA; }
+  .yt-link .yt-icon { font-size: .95rem; flex-shrink: 0; }
+
   /* Tips section */
   .tips-section { background: white; border-radius: 12px; padding: 1.2rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 1.5rem; }
   .tips-section h2 { font-size: 1rem; font-weight: 700; color: #333; margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
@@ -90,38 +102,38 @@
   .sci .file-link.notes { background: var(--lt-blue); color: var(--blue); }
   .sci .file-link.ws    { background: var(--blue); color: white; }
   .sci .trap-box        { background: #EEF5FF; border-color: var(--blue); color: #1a3a6e; }
-  .sci .exam-pill       { background: var(--blue); }
+  .sci .exam-pill, .exam-pill.sci { background: var(--blue); }
 
   .eng .card-header { background: var(--teal); }
   .eng .file-link.notes { background: var(--lt-teal); color: var(--teal); }
   .eng .file-link.ws    { background: var(--teal); color: white; }
   .eng .trap-box        { background: #E8F7FA; border-color: var(--teal); color: #0d4a57; }
-  .eng .exam-pill       { background: var(--teal); }
+  .eng .exam-pill, .exam-pill.eng { background: var(--teal); }
 
   .mar .card-header { background: var(--orange); }
   .mar .file-link.notes { background: var(--lt-orange); color: var(--orange); }
   .mar .file-link.ws    { background: var(--orange); color: white; }
   .mar .trap-box        { background: #FFF8F0; border-color: var(--orange); color: #7a3200; }
-  .mar .exam-pill       { background: var(--orange); }
+  .mar .exam-pill, .exam-pill.mar { background: var(--orange); }
 
   .mat .card-header { background: var(--green); }
   .mat .file-link.notes { background: var(--lt-green); color: var(--green); }
   .mat .file-link.ws    { background: var(--green); color: white; }
   .mat .file-link.drill { background: #C8E6C9; color: #1b5e20; }
   .mat .trap-box        { background: #EEF9EE; border-color: var(--green); color: #1b4a20; }
-  .mat .exam-pill       { background: var(--green); }
+  .mat .exam-pill, .exam-pill.mat { background: var(--green); }
 
   .sst .card-header { background: #795548; }
   .sst .file-link.notes { background: #EFEBE9; color: #4e342e; }
   .sst .file-link.ws    { background: #795548; color: white; }
   .sst .trap-box        { background: #FBF5F3; border-color: #795548; color: #3e2723; }
-  .sst .exam-pill       { background: #795548; }
+  .sst .exam-pill, .exam-pill.sst { background: #795548; }
 
   .hin .card-header { background: var(--purple); }
   .hin .file-link.notes { background: var(--lt-purple); color: var(--purple); }
   .hin .file-link.ws    { background: var(--purple); color: white; }
   .hin .trap-box        { background: #F7F0FB; border-color: var(--purple); color: #420c78; }
-  .hin .exam-pill       { background: var(--purple); }
+  .hin .exam-pill, .exam-pill.hin { background: var(--purple); }
 
   @media (max-width: 500px) {
     header h1 { font-size: 1.4rem; }
@@ -183,6 +195,21 @@
             <li>Wind-pollinated flowers have small, dull petals — not colourful</li>
           </ul>
         </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=electrical+circuits+series+parallel+grade+5+kids">
+            <span class="yt-icon">▶</span> Electrical Circuits — series &amp; parallel
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=reproduction+plants+pollination+seed+dispersal+grade+5">
+            <span class="yt-icon">▶</span> Reproduction — pollination &amp; seed dispersal
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=circulatory+system+heart+blood+vessels+grade+5+kids">
+            <span class="yt-icon">▶</span> Circulatory System — heart &amp; blood
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=metamorphosis+complete+incomplete+butterfly+grade+5">
+            <span class="yt-icon">▶</span> Metamorphosis — complete vs incomplete
+          </a>
+        </div>
       </div>
     </div>
 
@@ -217,6 +244,21 @@
             <li>Homophones: there/their/they're; your/you're; its/it's</li>
           </ul>
         </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=figurative+language+simile+metaphor+personification+grade+5">
+            <span class="yt-icon">▶</span> Figurative language — simile, metaphor, personification
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=compound+adjectives+hyphen+grammar+grade+5+english">
+            <span class="yt-icon">▶</span> Compound adjectives &amp; hyphens
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=homophones+grade+5+their+there+they%27re+your+you%27re">
+            <span class="yt-icon">▶</span> Homophones — there/their/they're
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=how+to+write+a+poem+grade+5+poetry+tips">
+            <span class="yt-icon">▶</span> How to write a poem — grade 5
+          </a>
+        </div>
       </div>
     </div>
 
@@ -250,6 +292,18 @@
             <li>गमतीदार पत्र: लिंबाच्या रसाने लिहिलेले — उष्णतेने दिसते (lemon juice ink)</li>
             <li>Poem: 9 nature sources — सूर्य/रंग, चंद्र/शांती, तारा/कांती…</li>
           </ul>
+        </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=marathi+vachan+ling+vyakaran+class+5">
+            <span class="yt-icon">▶</span> वचन आणि लिंग — मराठी व्याकरण
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=marathi+viram+chinh+grammar+class+5">
+            <span class="yt-icon">▶</span> विरामचिन्हे — मराठी व्याकरण
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=lemon+juice+invisible+ink+science+experiment">
+            <span class="yt-icon">▶</span> Lemon juice invisible ink (science behind गमतीदार पत्र)
+          </a>
         </div>
       </div>
     </div>
@@ -288,6 +342,21 @@
             <li>Quadrant II: x negative, y positive (−, +)</li>
           </ul>
         </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=decimal+place+value+tenths+hundredths+thousandths+grade+5">
+            <span class="yt-icon">▶</span> Decimal place value — tenths to thousandths
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=simplifying+fractions+HCF+lowest+terms+grade+5">
+            <span class="yt-icon">▶</span> Simplifying fractions using HCF
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=coordinate+grid+four+quadrants+plot+points+grade+5">
+            <span class="yt-icon">▶</span> Coordinate grid — four quadrants &amp; plotting
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=multiply+divide+decimals+by+10+100+1000+grade+5">
+            <span class="yt-icon">▶</span> Multiply &amp; divide decimals by 10, 100, 1000
+          </a>
+        </div>
       </div>
     </div>
 
@@ -325,6 +394,21 @@
             <li>Sri Lanka &amp; Maldives are island neighbours — not land neighbours</li>
           </ul>
         </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=weather+climate+difference+temperature+zones+grade+5+social+science">
+            <span class="yt-icon">▶</span> Weather vs Climate &amp; Temperature Zones
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=climate+change+causes+effects+solutions+grade+5+kids">
+            <span class="yt-icon">▶</span> Climate Change — causes &amp; effects
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=india+neighbouring+countries+map+class+5+social+science">
+            <span class="yt-icon">▶</span> India &amp; its neighbours — map work
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=monsoon+india+seasons+climate+class+5+geography">
+            <span class="yt-icon">▶</span> Climate of India — monsoon &amp; four seasons
+          </a>
+        </div>
       </div>
     </div>
 
@@ -359,6 +443,21 @@
             <li>सकर्मक = has object (क्या/किसको test); अकर्मक = no object</li>
             <li>दिन (day) ≠ दीन (poor) — श्रुतिसम pairs are common MCQs</li>
           </ul>
+        </div>
+        <div class="yt-links">
+          <div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=visheshan+hindi+grammar+class+5+four+types+adjectives">
+            <span class="yt-icon">▶</span> विशेषण — चार प्रकार (Hindi grammar)
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=kriya+sakarmark+akarmark+hindi+grammar+class+5">
+            <span class="yt-icon">▶</span> क्रिया — सकर्मक और अकर्मक
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=tawang+arunachal+pradesh+monpa+tribe+losar+festival+hindi">
+            <span class="yt-icon">▶</span> तवांग — मोनपा जनजाति और लोसार उत्सव
+          </a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=vilom+shabd+anekarthi+hindi+class+5+antonyms">
+            <span class="yt-icon">▶</span> विलोम शब्द &amp; अनेकार्थी शब्द
+          </a>
         </div>
       </div>
     </div>
