@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrams &amp; Maps — Grade 5 Vol 2 | Empyrean School</title>
+<style>
+  :root {
+    --blue:#1565C0; --lt-blue:#E3F2FD;
+    --green:#2E7D32; --lt-green:#E8F5E9;
+    --brown:#795548; --lt-brown:#EFEBE9;
+    --bg:#f5f7fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:#222;}
+
+  header{background:linear-gradient(135deg,#1F7A8C,#1565C0);color:white;padding:1.8rem 1.5rem 1.2rem;text-align:center;}
+  header h1{font-size:1.6rem;font-weight:700;margin-bottom:.3rem;}
+  header p{font-size:.9rem;opacity:.88;}
+
+  .back-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:rgba(255,255,255,.9);color:#1565C0;text-decoration:none;
+    font-weight:600;font-size:.82rem;padding:.4rem 1rem;border-radius:20px;
+    margin-top:.8rem;
+  }
+
+  .jump-nav{
+    display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;
+    padding:.9rem 1rem;background:white;border-bottom:1px solid #e0e0e0;
+    position:sticky;top:0;z-index:10;
+  }
+  .jump-nav a{
+    padding:.3rem .8rem;border-radius:16px;font-size:.78rem;font-weight:600;
+    text-decoration:none;color:white;
+  }
+
+  .container{max-width:1000px;margin:0 auto;padding:1.5rem;}
+
+  .section{margin-bottom:2.5rem;}
+  .section-title{
+    font-size:1.1rem;font-weight:700;color:white;
+    padding:.6rem 1.1rem;border-radius:8px;margin-bottom:1rem;
+    display:flex;align-items:center;gap:.5rem;
+  }
+
+  .diagram-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:1.2rem;
+  }
+
+  .diagram-card{
+    background:white;border-radius:10px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.09);
+  }
+  .diagram-card-title{
+    font-size:.88rem;font-weight:700;padding:.55rem .9rem;
+    border-bottom:1px solid #eee;
+  }
+  .diagram-card svg{width:100%;height:auto;display:block;}
+  .diagram-note{
+    font-size:.78rem;padding:.5rem .9rem;background:#f9f9f9;
+    border-top:1px solid #eee;color:#555;line-height:1.5;
+  }
+  .diagram-note .trap{color:#C62828;font-weight:600;}
+
+  /* place value table */
+  .pv-wrap{padding:.8rem;}
+  .pv-table{width:100%;border-collapse:collapse;font-size:.78rem;text-align:center;}
+  .pv-table th,.pv-table td{border:1px solid #ccc;padding:.4rem .3rem;}
+  .pv-table .whole{background:#C8E6C9;}
+  .pv-table .dp{background:#FF8F00;color:white;font-weight:700;font-size:1.1rem;}
+  .pv-table .dec{background:#BBDEFB;}
+  .pv-table .digit{font-size:1.2rem;font-weight:700;}
+  .pv-arrows{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.75rem;}
+  .pv-arrows .arr{background:#E8F5E9;padding:.3rem .6rem;border-radius:5px;color:#1B5E20;font-weight:600;}
+
+  @media(max-width:520px){
+    .diagram-grid{grid-template-columns:1fr;}
+    header h1{font-size:1.3rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗺️ Diagrams &amp; Maps</h1>
+  <p>Grade 5 · Volume 2 · Visual revision for exam diagrams</p>
+  <a class="back-btn" href="index.html">← Back to Overview</a>
+</header>
+
+<!-- Jump nav -->
+<nav class="jump-nav">
+  <a href="#circuits" style="background:#1565C0;">⚡ Circuits</a>
+  <a href="#reproduction" style="background:#1565C0;">🌸 Reproduction</a>
+  <a href="#circulatory" style="background:#1565C0;">❤️ Circulatory</a>
+  <a href="#math" style="background:#2E7D32;">📐 Math</a>
+  <a href="#sst" style="background:#795548;">🌍 SST / Maps</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════
+     SCIENCE — ELECTRICAL CIRCUITS
+═══════════════════════════════════════════ -->
+<div class="section" id="circuits">
+  <div class="section-title" style="background:var(--blue);">📘 Science — Electrical Circuits</div>
+  <div class="diagram-grid">
+
+    <!-- Series Circuit -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 1: Series Circuit</div>
+      <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <title>Series Circuit</title>
+        <!-- wires forming rectangle -->
+        <rect x="40" y="50" width="320" height="120" fill="none" stroke="#333" stroke-width="2.5"/>
+        <!-- Battery on left side (vertical) -->
+        <line x1="40" y1="90" x2="40" y2="130" stroke="#333" stroke-width="2.5"/>
+        <line x1="30" y1="100" x2="50" y2="100" stroke="#1565C0" stroke-width="4"/>
+        <line x1="34" y1="112" x2="46" y2="112" stroke="#1565C0" stroke-width="2"/>
+        <line x1="30" y1="120" x2="50" y2="120" stroke="#1565C0" stroke-width="4"/>
+        <text x="4" y="98" font-size="10" fill="#1565C0" font-weight="bold">+</text>
+        <text x="4" y="122" font-size="10" fill="#C62828">−</text>
+        <text x="54" y="112" font-size="11" fill="#333">Battery</text>
+
+        <!-- Switch on top-left -->
+        <line x1="40" y1="50" x2="90" y2="50" stroke="#333" stroke-width="2.5"/>
+        <circle cx="95" cy="50" r="3" fill="#333"/>
+        <line x1="95" y1="50" x2="118" y2="38" stroke="#333" stroke-width="2"/>
+        <circle cx="123" cy="50" r="3" fill="#333"/>
+        <line x1="123" y1="50" x2="160" y2="50" stroke="#333" stroke-width="2.5"/>
+        <text x="92" y="30" font-size="11" fill="#333">Switch</text>
+
+        <!-- Bulb 1 on top (middle) -->
+        <circle cx="200" cy="50" r="14" fill="none" stroke="#E65100" stroke-width="2"/>
+        <line x1="191" y1="41" x2="209" y2="59" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="209" y1="41" x2="191" y2="59" stroke="#E65100" stroke-width="1.5"/>
+        <text x="185" y="30" font-size="11" fill="#E65100">Bulb 1</text>
+
+        <!-- Bulb 2 on top-right -->
+        <circle cx="290" cy="50" r="14" fill="none" stroke="#E65100" stroke-width="2"/>
+        <line x1="281" y1="41" x2="299" y2="59" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="299" y1="41" x2="281" y2="59" stroke="#E65100" stroke-width="1.5"/>
+        <text x="275" y="30" font-size="11" fill="#E65100">Bulb 2</text>
+
+        <!-- Ammeter on bottom -->
+        <circle cx="220" cy="170" r="14" fill="none" stroke="#2E7D32" stroke-width="2"/>
+        <text x="214" y="175" font-size="12" fill="#2E7D32" font-weight="bold">A</text>
+        <text x="202" y="195" font-size="11" fill="#2E7D32">Ammeter</text>
+
+        <!-- Current arrow -->
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+          </marker>
+        </defs>
+        <line x1="310" y1="50" x2="358" y2="50" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="316" y="43" font-size="9" fill="#888">current</text>
+      </svg>
+      <div class="diagram-note">
+        <b>Series Circuit</b> — one single loop. All components share the same current. If one bulb breaks, the whole circuit stops.
+      </div>
+    </div>
+
+    <!-- Parallel Circuit -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 2: Parallel Circuit</div>
+      <svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+        <title>Parallel Circuit</title>
+        <!-- main left wire (battery) -->
+        <line x1="40" y1="30" x2="40" y2="200" stroke="#333" stroke-width="2.5"/>
+        <!-- main top wire -->
+        <line x1="40" y1="30" x2="360" y2="30" stroke="#333" stroke-width="2.5"/>
+        <!-- main bottom wire -->
+        <line x1="40" y1="200" x2="360" y2="200" stroke="#333" stroke-width="2.5"/>
+        <!-- right vertical connector -->
+        <line x1="360" y1="30" x2="360" y2="200" stroke="#333" stroke-width="2.5"/>
+
+        <!-- Battery on left vertical -->
+        <line x1="30" y1="90" x2="50" y2="90" stroke="#1565C0" stroke-width="4"/>
+        <line x1="34" y1="103" x2="46" y2="103" stroke="#1565C0" stroke-width="2"/>
+        <line x1="30" y1="115" x2="50" y2="115" stroke="#1565C0" stroke-width="4"/>
+        <text x="2" y="88" font-size="10" fill="#1565C0" font-weight="bold">+</text>
+        <text x="2" y="117" font-size="10" fill="#C62828">−</text>
+        <text x="54" y="105" font-size="11" fill="#333">Battery</text>
+
+        <!-- Branch 1 vertical left at x=160 -->
+        <line x1="160" y1="30" x2="160" y2="80" stroke="#333" stroke-width="2"/>
+        <circle cx="160" cy="115" r="14" fill="none" stroke="#E65100" stroke-width="2"/>
+        <line x1="151" y1="106" x2="169" y2="124" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="169" y1="106" x2="151" y2="124" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="160" y1="129" x2="160" y2="200" stroke="#333" stroke-width="2"/>
+        <text x="174" y="119" font-size="11" fill="#E65100">Bulb 1</text>
+
+        <!-- Branch 2 vertical right at x=270 -->
+        <line x1="270" y1="30" x2="270" y2="80" stroke="#333" stroke-width="2"/>
+        <circle cx="270" cy="115" r="14" fill="none" stroke="#E65100" stroke-width="2"/>
+        <line x1="261" y1="106" x2="279" y2="124" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="279" y1="106" x2="261" y2="124" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="270" y1="129" x2="270" y2="200" stroke="#333" stroke-width="2"/>
+        <text x="284" y="119" font-size="11" fill="#E65100">Bulb 2</text>
+
+        <!-- Junction dots -->
+        <circle cx="160" cy="30" r="4" fill="#333"/>
+        <circle cx="270" cy="30" r="4" fill="#333"/>
+        <circle cx="160" cy="200" r="4" fill="#333"/>
+        <circle cx="270" cy="200" r="4" fill="#333"/>
+      </svg>
+      <div class="diagram-note">
+        <b>Parallel Circuit</b> — each component has its own branch. If Bulb 1 breaks, Bulb 2 stays on. Used in homes so each appliance works independently.
+      </div>
+    </div>
+
+    <!-- Circuit Symbols -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 3: Circuit Symbols Reference</div>
+      <svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+        <title>Circuit Symbols</title>
+        <!-- Cell -->
+        <text x="10" y="28" font-size="12" fill="#333" font-weight="bold">Cell</text>
+        <line x1="80" y1="20" x2="110" y2="20" stroke="#333" stroke-width="2"/>
+        <line x1="110" y1="12" x2="110" y2="28" stroke="#1565C0" stroke-width="4"/>
+        <line x1="118" y1="16" x2="118" y2="24" stroke="#1565C0" stroke-width="2"/>
+        <line x1="118" y1="20" x2="150" y2="20" stroke="#333" stroke-width="2"/>
+        <text x="155" y="24" font-size="10" fill="#888">(one long + one short line)</text>
+
+        <!-- Battery -->
+        <text x="10" y="62" font-size="12" fill="#333" font-weight="bold">Battery</text>
+        <line x1="80" y1="55" x2="96" y2="55" stroke="#333" stroke-width="2"/>
+        <line x1="96" y1="47" x2="96" y2="63" stroke="#1565C0" stroke-width="3"/>
+        <line x1="102" y1="51" x2="102" y2="59" stroke="#1565C0" stroke-width="2"/>
+        <line x1="102" y1="55" x2="110" y2="55" stroke="#333" stroke-width="2"/>
+        <line x1="110" y1="47" x2="110" y2="63" stroke="#1565C0" stroke-width="3"/>
+        <line x1="116" y1="51" x2="116" y2="59" stroke="#1565C0" stroke-width="2"/>
+        <line x1="116" y1="55" x2="150" y2="55" stroke="#333" stroke-width="2"/>
+        <text x="155" y="58" font-size="10" fill="#888">(multiple cell pairs)</text>
+
+        <!-- Bulb -->
+        <text x="10" y="98" font-size="12" fill="#333" font-weight="bold">Bulb</text>
+        <line x1="80" y1="90" x2="100" y2="90" stroke="#333" stroke-width="2"/>
+        <circle cx="115" cy="90" r="12" fill="none" stroke="#E65100" stroke-width="2"/>
+        <line x1="107" y1="82" x2="123" y2="98" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="123" y1="82" x2="107" y2="98" stroke="#E65100" stroke-width="1.5"/>
+        <line x1="127" y1="90" x2="150" y2="90" stroke="#333" stroke-width="2"/>
+        <text x="155" y="93" font-size="10" fill="#888">(circle with ×)</text>
+
+        <!-- Switch open -->
+        <text x="10" y="134" font-size="12" fill="#333" font-weight="bold">Switch (open)</text>
+        <line x1="130" y1="127" x2="148" y2="127" stroke="#333" stroke-width="2"/>
+        <circle cx="152" cy="127" r="3" fill="#333"/>
+        <line x1="152" y1="127" x2="168" y2="116" stroke="#333" stroke-width="2"/>
+        <circle cx="175" cy="127" r="3" fill="#333"/>
+        <line x1="175" y1="127" x2="200" y2="127" stroke="#333" stroke-width="2"/>
+        <text x="205" y="130" font-size="10" fill="#888">(gap = off)</text>
+
+        <!-- Switch closed -->
+        <text x="10" y="166" font-size="12" fill="#333" font-weight="bold">Switch (closed)</text>
+        <line x1="130" y1="160" x2="200" y2="160" stroke="#333" stroke-width="2"/>
+        <circle cx="148" cy="160" r="3" fill="#333"/>
+        <circle cx="175" cy="160" r="3" fill="#333"/>
+        <text x="205" y="163" font-size="10" fill="#888">(line = on)</text>
+
+        <!-- Ammeter -->
+        <text x="10" y="200" font-size="12" fill="#333" font-weight="bold">Ammeter</text>
+        <line x1="100" y1="193" x2="118" y2="193" stroke="#333" stroke-width="2"/>
+        <circle cx="130" cy="193" r="12" fill="none" stroke="#2E7D32" stroke-width="2"/>
+        <text x="124" y="198" font-size="12" fill="#2E7D32" font-weight="bold">A</text>
+        <line x1="142" y1="193" x2="160" y2="193" stroke="#333" stroke-width="2"/>
+        <text x="165" y="196" font-size="10" fill="#888">(measures current in A)</text>
+      </svg>
+      <div class="diagram-note">Learn these symbols — exam questions often show a circuit diagram and ask you to identify components or predict what happens.</div>
+    </div>
+
+  </div><!-- /circuits grid -->
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCIENCE — REPRODUCTION
+═══════════════════════════════════════════ -->
+<div class="section" id="reproduction">
+  <div class="section-title" style="background:var(--blue);">🌸 Science — Reproduction</div>
+  <div class="diagram-grid">
+
+    <!-- Flower -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 4: Flower Parts (Cross-Section)</div>
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <title>Flower Cross-Section</title>
+        <!-- Receptacle base -->
+        <rect x="170" y="230" width="60" height="20" rx="4" fill="#8D6E63"/>
+        <text x="135" y="225" font-size="11" fill="#5D4037">Receptacle</text>
+        <line x1="168" y1="222" x2="175" y2="235" stroke="#999" stroke-width="1"/>
+
+        <!-- Sepal -->
+        <ellipse cx="185" cy="210" rx="12" ry="22" fill="#66BB6A" transform="rotate(-20,185,210)"/>
+        <ellipse cx="215" cy="210" rx="12" ry="22" fill="#66BB6A" transform="rotate(20,215,210)"/>
+
+        <!-- Petals -->
+        <ellipse cx="175" cy="170" rx="18" ry="35" fill="#F48FB1" transform="rotate(-25,175,170)"/>
+        <ellipse cx="225" cy="170" rx="18" ry="35" fill="#F48FB1" transform="rotate(25,225,170)"/>
+        <ellipse cx="200" cy="150" rx="18" ry="35" fill="#EC407A"/>
+
+        <!-- Ovary -->
+        <ellipse cx="200" cy="215" rx="18" ry="12" fill="#FFB74D"/>
+        <!-- Style -->
+        <rect x="196" y="175" width="8" height="38" fill="#FF8F00"/>
+        <!-- Stigma -->
+        <ellipse cx="200" cy="172" rx="10" ry="5" fill="#FF6F00"/>
+
+        <!-- Stamen left -->
+        <line x1="183" y1="210" x2="175" y2="175" stroke="#FDD835" stroke-width="2.5"/>
+        <ellipse cx="174" cy="171" rx="6" ry="4" fill="#F9A825"/>
+        <!-- Stamen right -->
+        <line x1="217" y1="210" x2="225" y2="175" stroke="#FDD835" stroke-width="2.5"/>
+        <ellipse cx="226" cy="171" rx="6" ry="4" fill="#F9A825"/>
+
+        <!-- Label lines & text — right side -->
+        <line x1="232" y1="171" x2="265" y2="160" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="267" y="163" font-size="11" fill="#F9A825" font-weight="bold">Anther</text>
+
+        <line x1="232" y1="193" x2="265" y2="190" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="267" y="193" font-size="11" fill="#FDD835" font-weight="bold">Filament</text>
+
+        <line x1="210" y1="172" x2="265" y2="140" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="267" y="143" font-size="11" fill="#FF6F00" font-weight="bold">Stigma</text>
+
+        <line x1="204" y1="195" x2="265" y2="210" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="267" y="213" font-size="11" fill="#FF8F00" font-weight="bold">Style</text>
+
+        <!-- Label lines — left side -->
+        <line x1="183" y1="215" x2="130" y2="220" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="60" y="223" font-size="11" fill="#FFB74D" font-weight="bold">Ovary</text>
+
+        <line x1="186" y1="170" x2="130" y2="160" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="60" y="163" font-size="11" fill="#EC407A" font-weight="bold">Petal</text>
+
+        <line x1="183" y1="202" x2="130" y2="195" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="60" y="198" font-size="11" fill="#66BB6A" font-weight="bold">Sepal</text>
+      </svg>
+      <div class="diagram-note">
+        <b>Male parts:</b> Stamen = Anther + Filament (makes pollen) &nbsp;|&nbsp;
+        <b>Female parts:</b> Carpel = Stigma + Style + Ovary (receives pollen, forms seed)
+      </div>
+    </div>
+
+    <!-- Life Cycle -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 5: Butterfly Life Cycle (Complete Metamorphosis)</div>
+      <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+        <title>Butterfly Life Cycle</title>
+        <text x="130" y="150" font-size="11" fill="#555" text-anchor="middle" font-style="italic">Complete</text>
+        <text x="130" y="163" font-size="11" fill="#555" text-anchor="middle" font-style="italic">Metamorphosis</text>
+
+        <!-- Circular arrows -->
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#1565C0"/>
+          </marker>
+        </defs>
+        <!-- arc top (egg→larva) -->
+        <path d="M 155,60 Q 240,30 290,90" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <!-- arc right (larva→pupa) -->
+        <path d="M 310,120 Q 340,180 300,230" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <!-- arc bottom (pupa→adult) -->
+        <path d="M 265,255 Q 180,290 110,255" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <!-- arc left (adult→egg) -->
+        <path d="M 80,230 Q 30,165 85,100" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+        <!-- Stage 1: Egg (top-left) -->
+        <ellipse cx="120" cy="62" rx="12" ry="8" fill="#AED6F1"/>
+        <text x="78" y="52" font-size="12" fill="#1565C0" font-weight="bold">1. Egg</text>
+
+        <!-- Stage 2: Larva (top-right) -->
+        <!-- caterpillar segments -->
+        <circle cx="286" cy="88" r="10" fill="#A5D6A7"/>
+        <circle cx="302" cy="90" r="9" fill="#81C784"/>
+        <circle cx="317" cy="93" r="8" fill="#66BB6A"/>
+        <circle cx="330" cy="97" r="7" fill="#A5D6A7"/>
+        <!-- eyes -->
+        <circle cx="283" cy="85" r="2" fill="#333"/>
+        <text x="276" y="70" font-size="12" fill="#2E7D32" font-weight="bold">2. Larva</text>
+        <text x="274" y="81" font-size="10" fill="#2E7D32">(Caterpillar)</text>
+
+        <!-- Stage 3: Pupa (bottom-right) -->
+        <ellipse cx="290" cy="250" rx="12" ry="20" fill="#BCAAA4" transform="rotate(-20,290,250)"/>
+        <line x1="295" y1="232" x2="292" y2="228" stroke="#795548" stroke-width="1.5"/>
+        <text x="300" y="246" font-size="12" fill="#795548" font-weight="bold">3. Pupa</text>
+        <text x="298" y="257" font-size="10" fill="#795548">(Chrysalis)</text>
+
+        <!-- Stage 4: Butterfly (bottom-left) -->
+        <!-- wings -->
+        <ellipse cx="62" cy="245" rx="22" ry="14" fill="#FFCC80" transform="rotate(-30,62,245)"/>
+        <ellipse cx="98" cy="245" rx="22" ry="14" fill="#FFCC80" transform="rotate(30,98,245)"/>
+        <ellipse cx="66" cy="258" rx="14" ry="9" fill="#FFA726" transform="rotate(20,66,258)"/>
+        <ellipse cx="94" cy="258" rx="14" ry="9" fill="#FFA726" transform="rotate(-20,94,258)"/>
+        <!-- body -->
+        <ellipse cx="80" cy="250" rx="4" ry="15" fill="#5D4037"/>
+        <text x="30" y="285" font-size="12" fill="#E65100" font-weight="bold">4. Adult Butterfly</text>
+      </svg>
+      <div class="diagram-note">
+        <b>Complete metamorphosis (4 stages):</b> Egg → Larva → Pupa → Adult<br>
+        <b>Also:</b> Mosquito, Housefly, Beetle &nbsp;|&nbsp;
+        <b>Incomplete (3 stages):</b> Egg → Nymph → Adult (Grasshopper, Cockroach)
+      </div>
+    </div>
+
+    <!-- Seed Dispersal -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 6: Seed Dispersal Methods</div>
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <title>Seed Dispersal Methods</title>
+        <!-- 6 panels in 3×2 grid -->
+        <!-- Panel borders -->
+        <rect x="5" y="5" width="120" height="88" rx="4" fill="#E3F2FD" stroke="#90CAF9" stroke-width="1"/>
+        <rect x="135" y="5" width="120" height="88" rx="4" fill="#E8F5E9" stroke="#A5D6A7" stroke-width="1"/>
+        <rect x="265" y="5" width="130" height="88" rx="4" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1"/>
+        <rect x="5" y="103" width="120" height="88" rx="4" fill="#FCE4EC" stroke="#F48FB1" stroke-width="1"/>
+        <rect x="135" y="103" width="120" height="88" rx="4" fill="#F3E5F5" stroke="#CE93D8" stroke-width="1"/>
+        <rect x="265" y="103" width="130" height="88" rx="4" fill="#E0F7FA" stroke="#80DEEA" stroke-width="1"/>
+
+        <!-- Panel 1: Wind Parachute (Dandelion) -->
+        <line x1="65" y1="55" x2="65" y2="68" stroke="#795548" stroke-width="2"/>
+        <circle cx="65" cy="70" r="5" fill="#795548"/>
+        <line x1="65" y1="55" x2="52" y2="40" stroke="#aaa" stroke-width="1.5"/>
+        <line x1="65" y1="55" x2="58" y2="38" stroke="#aaa" stroke-width="1.5"/>
+        <line x1="65" y1="55" x2="65" y2="37" stroke="#aaa" stroke-width="1.5"/>
+        <line x1="65" y1="55" x2="72" y2="38" stroke="#aaa" stroke-width="1.5"/>
+        <line x1="65" y1="55" x2="78" y2="40" stroke="#aaa" stroke-width="1.5"/>
+        <circle cx="52" cy="39" r="3" fill="#BDBDBD"/>
+        <circle cx="58" cy="37" r="3" fill="#BDBDBD"/>
+        <circle cx="65" cy="36" r="3" fill="#BDBDBD"/>
+        <circle cx="72" cy="37" r="3" fill="#BDBDBD"/>
+        <circle cx="78" cy="39" r="3" fill="#BDBDBD"/>
+        <text x="65" y="82" font-size="10" fill="#1565C0" text-anchor="middle" font-weight="bold">Wind (Parachute)</text>
+        <text x="65" y="90" font-size="9" fill="#555" text-anchor="middle">Dandelion/Thistle</text>
+
+        <!-- Panel 2: Wind Glider (Sycamore) -->
+        <ellipse cx="195" cy="45" rx="6" ry="4" fill="#795548"/>
+        <path d="M 195,45 Q 220,35 225,55" fill="#A5D6A7" stroke="#66BB6A" stroke-width="1"/>
+        <text x="195" y="82" font-size="10" fill="#2E7D32" text-anchor="middle" font-weight="bold">Wind (Glider)</text>
+        <text x="195" y="90" font-size="9" fill="#555" text-anchor="middle">Sycamore</text>
+
+        <!-- Panel 3: Animal Hooks (Cleaver) -->
+        <circle cx="325" cy="45" r="10" fill="#8BC34A"/>
+        <!-- spikes -->
+        <line x1="325" y1="35" x2="325" y2="28" stroke="#558B2F" stroke-width="2"/>
+        <line x1="334" y1="37" x2="339" y2="31" stroke="#558B2F" stroke-width="2"/>
+        <line x1="336" y1="47" x2="344" y2="47" stroke="#558B2F" stroke-width="2"/>
+        <line x1="334" y1="53" x2="339" y2="59" stroke="#558B2F" stroke-width="2"/>
+        <line x1="315" y1="37" x2="310" y2="31" stroke="#558B2F" stroke-width="2"/>
+        <line x1="314" y1="47" x2="306" y2="47" stroke="#558B2F" stroke-width="2"/>
+        <text x="330" y="82" font-size="10" fill="#E65100" text-anchor="middle" font-weight="bold">Animal (Hooks)</text>
+        <text x="330" y="90" font-size="9" fill="#555" text-anchor="middle">Cleaver/Burdock</text>
+
+        <!-- Panel 4: Animal Eaten (Strawberry) -->
+        <polygon points="65,120 55,145 75,145" fill="#EF9A9A" stroke="#E53935" stroke-width="1"/>
+        <text x="65,120" font-size="8" fill="#C62828">seeds</text>
+        <ellipse cx="65" cy="130" rx="12" ry="14" fill="#EF5350"/>
+        <text x="62" y="127" font-size="8" fill="white">●</text>
+        <text x="66" y="135" font-size="8" fill="white">●</text>
+        <text x="59" y="140" font-size="8" fill="white">●</text>
+        <text x="65" y="178" font-size="10" fill="#C62828" text-anchor="middle" font-weight="bold">Animal (Eaten)</text>
+        <text x="65" y="186" font-size="9" fill="#555" text-anchor="middle">Strawberry/Mango</text>
+
+        <!-- Panel 5: Explosion (Pod) -->
+        <rect x="175" y="118" width="40" height="18" rx="9" fill="#CE93D8" stroke="#9C27B0" stroke-width="1.5"/>
+        <!-- seeds flying out -->
+        <circle cx="162" cy="112" r="4" fill="#9C27B0"/>
+        <circle cx="225" cy="110" r="4" fill="#9C27B0"/>
+        <circle cx="175" cy="108" r="3" fill="#9C27B0"/>
+        <circle cx="215" cy="108" r="3" fill="#9C27B0"/>
+        <!-- burst lines -->
+        <line x1="195" y1="118" x2="162" y2="112" stroke="#CE93D8" stroke-width="1" stroke-dasharray="2,2"/>
+        <line x1="195" y1="118" x2="225" y2="110" stroke="#CE93D8" stroke-width="1" stroke-dasharray="2,2"/>
+        <text x="195" y="178" font-size="10" fill="#6A1B9A" text-anchor="middle" font-weight="bold">Explosion</text>
+        <text x="195" y="186" font-size="9" fill="#555" text-anchor="middle">Geranium/Pea</text>
+
+        <!-- Panel 6: Water (Coconut) -->
+        <ellipse cx="330" cy="130" rx="22" ry="15" fill="#8D6E63"/>
+        <!-- waves -->
+        <path d="M 290,148 Q 300,143 310,148 Q 320,153 330,148 Q 340,143 350,148 Q 360,153 370,148" fill="none" stroke="#29B6F6" stroke-width="2"/>
+        <path d="M 290,155 Q 300,150 310,155 Q 320,160 330,155 Q 340,150 350,155 Q 360,160 370,155" fill="none" stroke="#29B6F6" stroke-width="2"/>
+        <text x="330" y="178" font-size="10" fill="#0288D1" text-anchor="middle" font-weight="bold">Water</text>
+        <text x="330" y="186" font-size="9" fill="#555" text-anchor="middle">Coconut/Water Lily</text>
+
+        <!-- Legend header -->
+        <text x="200" y="215" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">Why disperse? → space, light, water, nutrients away from parent plant</text>
+      </svg>
+      <div class="diagram-note">
+        Seeds disperse so they don't compete with the parent plant for sunlight, water, and nutrients.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCIENCE — CIRCULATORY SYSTEM
+═══════════════════════════════════════════ -->
+<div class="section" id="circulatory">
+  <div class="section-title" style="background:var(--blue);">❤️ Science — Circulatory System</div>
+  <div class="diagram-grid">
+
+    <!-- Heart -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 7: Heart — 4 Chambers</div>
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <title>Heart 4 Chambers</title>
+        <!-- Heart outline -->
+        <path d="M200,240 C140,200 60,160 60,110 C60,70 90,50 120,50 C150,50 180,70 200,90 C220,70 250,50 280,50 C310,50 340,70 340,110 C340,160 260,200 200,240Z"
+              fill="none" stroke="#B71C1C" stroke-width="3"/>
+
+        <!-- Septum (vertical divider) -->
+        <line x1="200" y1="58" x2="200" y2="230" stroke="#B71C1C" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+        <!-- Horizontal divider (atria / ventricles) -->
+        <path d="M 85,130 Q 200,120 315,130" fill="none" stroke="#B71C1C" stroke-width="2" stroke-dasharray="4,3"/>
+
+        <!-- Left Atrium (top-left — oxygenated) -->
+        <rect x="90" y="62" width="95" height="62" rx="6" fill="rgba(239,83,80,.18)"/>
+        <text x="140" y="85" font-size="11" fill="#C62828" text-anchor="middle" font-weight="bold">Right</text>
+        <text x="140" y="98" font-size="11" fill="#C62828" text-anchor="middle" font-weight="bold">Atrium</text>
+        <text x="140" y="111" font-size="9" fill="#555" text-anchor="middle">receives blood</text>
+        <text x="140" y="121" font-size="9" fill="#555" text-anchor="middle">from body</text>
+
+        <!-- Right Atrium (top-right — deoxygenated) -->
+        <rect x="210" y="62" width="95" height="62" rx="6" fill="rgba(66,165,245,.18)"/>
+        <text x="258" y="85" font-size="11" fill="#1565C0" text-anchor="middle" font-weight="bold">Left</text>
+        <text x="258" y="98" font-size="11" fill="#1565C0" text-anchor="middle" font-weight="bold">Atrium</text>
+        <text x="258" y="111" font-size="9" fill="#555" text-anchor="middle">receives blood</text>
+        <text x="258" y="121" font-size="9" fill="#555" text-anchor="middle">from lungs</text>
+
+        <!-- Left Ventricle (bottom-left) -->
+        <path d="M 88,132 Q 88,210 200,235 Q 140,210 140,132 Z" fill="rgba(239,83,80,.12)"/>
+        <text x="130" y="175" font-size="11" fill="#C62828" text-anchor="middle" font-weight="bold">Right</text>
+        <text x="130" y="188" font-size="11" fill="#C62828" text-anchor="middle" font-weight="bold">Ventricle</text>
+        <text x="130" y="201" font-size="9" fill="#555" text-anchor="middle">pumps to lungs</text>
+
+        <!-- Right Ventricle (bottom-right) -->
+        <path d="M 312,132 Q 312,210 200,235 Q 260,210 260,132 Z" fill="rgba(66,165,245,.12)"/>
+        <text x="268" y="175" font-size="11" fill="#1565C0" text-anchor="middle" font-weight="bold">Left</text>
+        <text x="268" y="188" font-size="11" fill="#1565C0" text-anchor="middle" font-weight="bold">Ventricle</text>
+        <text x="268" y="201" font-size="9" fill="#555" text-anchor="middle">pumps to body</text>
+        <text x="268" y="212" font-size="9" fill="#555" text-anchor="middle">(thickest wall)</text>
+
+        <!-- Note at bottom -->
+        <rect x="40" y="248" width="320" height="22" rx="4" fill="#FFEBEE"/>
+        <text x="200" y="263" font-size="10" fill="#C62828" text-anchor="middle" font-weight="bold">⚠ Pulmonary ARTERY → carries DEoxygenated blood (to lungs)</text>
+      </svg>
+      <div class="diagram-note">
+        <b>Remember:</b> Right side = deoxygenated (blue); Left side = oxygenated (red). <span class="trap">⚠ The pulmonary artery is the ONLY artery that carries deoxygenated blood — a very common exam trap.</span>
+      </div>
+    </div>
+
+    <!-- Blood Components -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--blue);">Diagram 8: Blood Components</div>
+      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+        <title>Blood Components</title>
+        <!-- RBC -->
+        <rect x="10" y="10" width="175" height="100" rx="6" fill="#FFEBEE"/>
+        <text x="97" y="28" font-size="11" fill="#C62828" text-anchor="middle" font-weight="bold">Red Blood Cell (RBC)</text>
+        <!-- biconcave disc - top view -->
+        <ellipse cx="60" cy="68" rx="28" ry="14" fill="#EF5350"/>
+        <ellipse cx="60" cy="68" rx="16" ry="7" fill="#E53935"/>
+        <text x="97" y="52" font-size="9" fill="#C62828" text-anchor="middle">biconcave disc</text>
+        <text x="97" y="64" font-size="9" fill="#C62828" text-anchor="middle">no nucleus</text>
+        <text x="97" y="78" font-size="9" fill="#555" text-anchor="middle">carries O₂ via</text>
+        <text x="97" y="90" font-size="9" fill="#555" text-anchor="middle">haemoglobin</text>
+
+        <!-- WBC -->
+        <rect x="195" y="10" width="195" height="100" rx="6" fill="#EDE7F6"/>
+        <text x="293" y="28" font-size="11" fill="#6A1B9A" text-anchor="middle" font-weight="bold">White Blood Cell (WBC)</text>
+        <!-- irregular shape -->
+        <path d="M 240,70 Q 230,50 245,45 Q 255,40 265,50 Q 270,42 280,45 Q 295,40 295,55 Q 310,50 308,65 Q 315,78 300,80 Q 290,90 275,82 Q 260,90 248,82 Q 235,80 240,70Z" fill="#CE93D8"/>
+        <!-- nucleus -->
+        <ellipse cx="272" cy="62" rx="12" ry="8" fill="#7B1FA2" opacity="0.7"/>
+        <text x="293" y="90" font-size="9" fill="#555" text-anchor="middle">has nucleus</text>
+        <text x="293" y="100" font-size="9" fill="#555" text-anchor="middle">fights infection</text>
+
+        <!-- Platelet -->
+        <rect x="10" y="125" width="175" height="100" rx="6" fill="#FCE4EC"/>
+        <text x="97" y="143" font-size="11" fill="#880E4F" text-anchor="middle" font-weight="bold">Platelet (Thrombocyte)</text>
+        <!-- small irregular fragments -->
+        <polygon points="50,185 40,175 55,168 65,178" fill="#F48FB1"/>
+        <polygon points="75,170 68,160 80,155 88,165" fill="#F06292"/>
+        <polygon points="95,183 85,175 97,168 106,177" fill="#F48FB1"/>
+        <text x="97" y="208" font-size="9" fill="#555" text-anchor="middle">small fragments</text>
+        <text x="97" y="218" font-size="9" fill="#555" text-anchor="middle">helps blood clot / heals wounds</text>
+
+        <!-- Plasma -->
+        <rect x="195" y="125" width="195" height="100" rx="6" fill="#FFFDE7"/>
+        <text x="293" y="143" font-size="11" fill="#F57F17" text-anchor="middle" font-weight="bold">Plasma</text>
+        <!-- wavy lines -->
+        <path d="M 215,170 Q 230,163 245,170 Q 260,177 275,170 Q 290,163 305,170 Q 320,177 370,170" fill="none" stroke="#FDD835" stroke-width="2.5"/>
+        <path d="M 215,183 Q 230,176 245,183 Q 260,190 275,183 Q 290,176 305,183 Q 320,190 370,183" fill="none" stroke="#FFCA28" stroke-width="2.5"/>
+        <text x="293" y="205" font-size="9" fill="#555" text-anchor="middle">liquid (90% water)</text>
+        <text x="293" y="216" font-size="9" fill="#555" text-anchor="middle">carries nutrients, hormones, CO₂</text>
+      </svg>
+      <div class="diagram-note">
+        Blood = RBC + WBC + Platelets + Plasma. <b>Blood groups:</b> O = universal donor; AB = universal recipient.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MATH
+═══════════════════════════════════════════ -->
+<div class="section" id="math">
+  <div class="section-title" style="background:var(--green);">📐 Maths — Number &amp; Coordinate Grid</div>
+  <div class="diagram-grid">
+
+    <!-- Place Value Chart -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--green);">Diagram 9: Decimal Place Value Chart</div>
+      <div class="pv-wrap">
+        <table class="pv-table">
+          <tr>
+            <th class="whole">Thousands<br><small>1000</small></th>
+            <th class="whole">Hundreds<br><small>100</small></th>
+            <th class="whole">Tens<br><small>10</small></th>
+            <th class="whole">Ones<br><small>1</small></th>
+            <th class="dp">.</th>
+            <th class="dec">Tenths<br><small>1/10</small></th>
+            <th class="dec">Hundredths<br><small>1/100</small></th>
+            <th class="dec">Thousandths<br><small>1/1000</small></th>
+          </tr>
+          <tr>
+            <td class="whole"></td>
+            <td class="whole digit">7</td>
+            <td class="whole digit">9</td>
+            <td class="whole digit"></td>
+            <td class="dp digit">.</td>
+            <td class="dec digit">4</td>
+            <td class="dec digit">2</td>
+            <td class="dec digit">3</td>
+          </tr>
+        </table>
+        <p style="font-size:.82rem;margin-top:.5rem;color:#555;">Example: <b>79.423</b> = 70 + 9 + 0.4 + 0.02 + 0.003</p>
+        <div class="pv-arrows">
+          <div class="arr">× 10 → decimal moves RIGHT ▶</div>
+          <div class="arr" style="background:#E3F2FD;color:#1565C0;">◀ decimal moves LEFT ÷ 10</div>
+        </div>
+        <table class="pv-table" style="margin-top:.8rem;">
+          <tr>
+            <th colspan="4" style="background:#A5D6A7;font-size:.75rem;">Whole number part</th>
+            <th style="background:#FF8F00;color:white;font-size:.75rem;">.</th>
+            <th colspan="3" style="background:#90CAF9;font-size:.75rem;">Decimal part</th>
+          </tr>
+          <tr>
+            <td class="whole"></td><td class="whole digit">3</td><td class="whole digit">0</td><td class="whole digit">8</td>
+            <td class="dp digit">.</td>
+            <td class="dec digit">5</td><td class="dec digit">0</td><td class="dec digit">7</td>
+          </tr>
+        </table>
+        <p style="font-size:.82rem;margin-top:.4rem;color:#555;">308.507 = 300 + 8 + 0.5 + 0.007 &nbsp;(the 0 in hundredths is a placeholder!)</p>
+      </div>
+      <div class="diagram-note">
+        <span class="trap">⚠ Exam trap:</span> When dividing by 10/100/1000, the decimal point moves LEFT — the digits don't move right. E.g. 45.6 ÷ 100 = 0.456
+      </div>
+    </div>
+
+    <!-- Coordinate Grid -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--green);">Diagram 10: Coordinate Grid — 4 Quadrants</div>
+      <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+        <title>Coordinate Grid 4 Quadrants</title>
+        <!-- Quadrant backgrounds -->
+        <rect x="40" y="20" width="160" height="150" fill="#E8F5E9" opacity="0.7"/>  <!-- Q2 top-left -->
+        <rect x="200" y="20" width="160" height="150" fill="#E3F2FD" opacity="0.7"/> <!-- Q1 top-right -->
+        <rect x="40" y="170" width="160" height="150" fill="#FFF3E0" opacity="0.7"/><!-- Q3 bottom-left -->
+        <rect x="200" y="170" width="160" height="150" fill="#F3E5F5" opacity="0.7"/><!-- Q4 bottom-right -->
+
+        <!-- Quadrant labels -->
+        <text x="120" y="90" font-size="13" fill="#2E7D32" text-anchor="middle" font-weight="bold" opacity="0.6">Q II</text>
+        <text x="120" y="104" font-size="11" fill="#2E7D32" text-anchor="middle" opacity="0.6">(−, +)</text>
+        <text x="280" y="90" font-size="13" fill="#1565C0" text-anchor="middle" font-weight="bold" opacity="0.6">Q I</text>
+        <text x="280" y="104" font-size="11" fill="#1565C0" text-anchor="middle" opacity="0.6">(+, +)</text>
+        <text x="120" y="250" font-size="13" fill="#E65100" text-anchor="middle" font-weight="bold" opacity="0.6">Q III</text>
+        <text x="120" y="264" font-size="11" fill="#E65100" text-anchor="middle" opacity="0.6">(−, −)</text>
+        <text x="280" y="250" font-size="13" fill="#6A1B9A" text-anchor="middle" font-weight="bold" opacity="0.6">Q IV</text>
+        <text x="280" y="264" font-size="11" fill="#6A1B9A" text-anchor="middle" opacity="0.6">(+, −)</text>
+
+        <!-- Grid lines -->
+        <defs>
+          <marker id="axarr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#555"/>
+          </marker>
+        </defs>
+        <!-- vertical grid lines -->
+        <line x1="80" y1="20" x2="80" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="120" y1="20" x2="120" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="160" y1="20" x2="160" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="240" y1="20" x2="240" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="280" y1="20" x2="280" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="320" y1="20" x2="320" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="360" y1="20" x2="360" y2="320" stroke="#ccc" stroke-width="0.8"/>
+        <!-- horizontal grid lines -->
+        <line x1="40" y1="50" x2="380" y2="50" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="40" y1="90" x2="380" y2="90" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="40" y1="130" x2="380" y2="130" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="40" y1="210" x2="380" y2="210" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="40" y1="250" x2="380" y2="250" stroke="#ccc" stroke-width="0.8"/>
+        <line x1="40" y1="290" x2="380" y2="290" stroke="#ccc" stroke-width="0.8"/>
+
+        <!-- Axes -->
+        <line x1="40" y1="170" x2="380" y2="170" stroke="#555" stroke-width="2" marker-end="url(#axarr)"/>
+        <line x1="200" y1="320" x2="200" y2="20" stroke="#555" stroke-width="2" marker-end="url(#axarr)"/>
+
+        <!-- Axis labels -->
+        <text x="385" y="174" font-size="12" fill="#333">x</text>
+        <text x="197" y="16" font-size="12" fill="#333">y</text>
+        <text x="196" y="184" font-size="11" fill="#333">0</text>
+
+        <!-- x-axis numbers -->
+        <text x="77"  y="184" font-size="10" fill="#555" text-anchor="middle">−3</text>
+        <text x="117" y="184" font-size="10" fill="#555" text-anchor="middle">−2</text>
+        <text x="157" y="184" font-size="10" fill="#555" text-anchor="middle">−1</text>
+        <text x="237" y="184" font-size="10" fill="#555" text-anchor="middle">1</text>
+        <text x="277" y="184" font-size="10" fill="#555" text-anchor="middle">2</text>
+        <text x="317" y="184" font-size="10" fill="#555" text-anchor="middle">3</text>
+        <text x="357" y="184" font-size="10" fill="#555" text-anchor="middle">4</text>
+
+        <!-- y-axis numbers -->
+        <text x="188" y="54"  font-size="10" fill="#555" text-anchor="end">3</text>
+        <text x="188" y="94"  font-size="10" fill="#555" text-anchor="end">2</text>
+        <text x="188" y="134" font-size="10" fill="#555" text-anchor="end">1</text>
+        <text x="188" y="214" font-size="10" fill="#555" text-anchor="end">−1</text>
+        <text x="188" y="254" font-size="10" fill="#555" text-anchor="end">−2</text>
+        <text x="188" y="294" font-size="10" fill="#555" text-anchor="end">−3</text>
+
+        <!-- Points -->
+        <!-- A(3,2) -->
+        <circle cx="320" cy="90" r="5" fill="#1565C0"/>
+        <text x="326" y="87" font-size="11" fill="#1565C0" font-weight="bold">A(3,2)</text>
+        <!-- B(−2,2) -->
+        <circle cx="120" cy="90" r="5" fill="#2E7D32"/>
+        <text x="126" y="87" font-size="11" fill="#2E7D32" font-weight="bold">B(−2,2)</text>
+        <!-- C(−2,−2) -->
+        <circle cx="120" cy="250" r="5" fill="#E65100"/>
+        <text x="126" y="247" font-size="11" fill="#E65100" font-weight="bold">C(−2,−2)</text>
+        <!-- D(3,−2) -->
+        <circle cx="320" cy="250" r="5" fill="#6A1B9A"/>
+        <text x="326" y="247" font-size="11" fill="#6A1B9A" font-weight="bold">D(3,−2)</text>
+
+        <!-- Reflection example: P(2,1) reflected -->
+        <circle cx="280" cy="130" r="5" fill="#C62828"/>
+        <text x="286" y="128" font-size="10" fill="#C62828" font-weight="bold">P(2,1)</text>
+        <!-- P' reflection in x-axis = (2,−1) -->
+        <circle cx="280" cy="210" r="5" fill="#C62828" fill-opacity="0.5"/>
+        <text x="286" y="208" font-size="10" fill="#C62828">P'(2,−1)</text>
+        <line x1="280" y1="130" x2="280" y2="210" stroke="#C62828" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="287" y="172" font-size="9" fill="#C62828">x-axis reflection</text>
+      </svg>
+      <div class="diagram-note">
+        <b>"Walk then climb"</b> — x first (horizontal), then y (vertical). &nbsp;
+        <b>Reflection in x-axis:</b> y changes sign (x, y) → (x, −y) &nbsp;|&nbsp;
+        <b>Reflection in y-axis:</b> x changes sign (x, y) → (−x, y)
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SST — MAPS & GEOGRAPHY
+═══════════════════════════════════════════ -->
+<div class="section" id="sst">
+  <div class="section-title" style="background:var(--brown);">🌍 Social Studies — Maps &amp; Geography</div>
+  <div class="diagram-grid">
+
+    <!-- India Map -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--brown);">Diagram 11: India &amp; Its Neighbours</div>
+      <svg viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+        <title>India and Its Neighbours Map</title>
+
+        <!-- Water bodies background -->
+        <rect x="0" y="0" width="500" height="480" fill="#B3E5FC" opacity="0.4"/>
+
+        <!-- Water body labels -->
+        <text x="50" y="300" font-size="12" fill="#0277BD" font-weight="bold" transform="rotate(-10,50,300)">Arabian</text>
+        <text x="50" y="315" font-size="12" fill="#0277BD" font-weight="bold" transform="rotate(-10,50,315)">Sea</text>
+        <text x="400" y="260" font-size="12" fill="#0277BD" font-weight="bold">Bay of</text>
+        <text x="400" y="275" font-size="12" fill="#0277BD" font-weight="bold">Bengal</text>
+        <text x="210" y="460" font-size="12" fill="#0277BD" font-weight="bold" text-anchor="middle">Indian Ocean</text>
+
+        <!-- Afghanistan (NW) -->
+        <ellipse cx="130" cy="80" rx="45" ry="30" fill="#FFCC80" stroke="#E65100" stroke-width="1.5"/>
+        <text x="130" y="84" font-size="10" fill="#BF360C" text-anchor="middle" font-weight="bold">Afghanistan</text>
+
+        <!-- Pakistan (W) -->
+        <ellipse cx="110" cy="160" rx="40" ry="45" fill="#FFAB91" stroke="#D84315" stroke-width="1.5"/>
+        <text x="110" y="164" font-size="10" fill="#BF360C" text-anchor="middle" font-weight="bold">Pakistan</text>
+
+        <!-- China (N) -->
+        <ellipse cx="280" cy="65" rx="80" ry="35" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.5"/>
+        <text x="280" y="69" font-size="11" fill="#4A148C" text-anchor="middle" font-weight="bold">China</text>
+
+        <!-- Nepal -->
+        <ellipse cx="280" cy="130" rx="35" ry="18" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="280" y="134" font-size="10" fill="#1B5E20" text-anchor="middle" font-weight="bold">Nepal</text>
+
+        <!-- Bhutan -->
+        <ellipse cx="365" cy="130" rx="28" ry="18" fill="#80DEEA" stroke="#00838F" stroke-width="1.5"/>
+        <text x="365" y="134" font-size="9" fill="#006064" text-anchor="middle" font-weight="bold">Bhutan</text>
+
+        <!-- Bangladesh -->
+        <ellipse cx="380" cy="195" rx="28" ry="30" fill="#FFF59D" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="380" y="198" font-size="9" fill="#F57F17" text-anchor="middle" font-weight="bold">Bangladesh</text>
+
+        <!-- Myanmar -->
+        <ellipse cx="430" cy="250" rx="30" ry="40" fill="#BCAAA4" stroke="#795548" stroke-width="1.5"/>
+        <text x="430" y="254" font-size="9" fill="#4E342E" text-anchor="middle" font-weight="bold">Myanmar</text>
+
+        <!-- INDIA (main polygon) -->
+        <polygon points="
+          200,100
+          240,105
+          275,148
+          310,142
+          355,165
+          375,215
+          360,255
+          340,285
+          315,320
+          290,355
+          265,390
+          245,415
+          230,415
+          210,395
+          185,360
+          160,320
+          145,285
+          130,245
+          125,210
+          140,170
+          155,140
+          165,120
+        " fill="#FFECB3" stroke="#F9A825" stroke-width="2.5"/>
+
+        <!-- India label -->
+        <text x="245" y="270" font-size="18" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
+
+        <!-- Sri Lanka -->
+        <ellipse cx="258" cy="440" rx="22" ry="14" fill="#EF9A9A" stroke="#C62828" stroke-width="1.5"/>
+        <text x="258" y="444" font-size="9" fill="#B71C1C" text-anchor="middle" font-weight="bold">Sri Lanka</text>
+        <text x="258" y="454" font-size="8" fill="#888" text-anchor="middle">(island neighbour)</text>
+
+        <!-- Maldives -->
+        <circle cx="145" cy="435" r="8" fill="#80CBC4" stroke="#00695C" stroke-width="1.5"/>
+        <circle cx="150" cy="448" r="5" fill="#80CBC4" stroke="#00695C" stroke-width="1"/>
+        <text x="130" y="460" font-size="9" fill="#004D40" font-weight="bold">Maldives</text>
+        <text x="130" y="470" font-size="8" fill="#888">(island neighbour)</text>
+
+        <!-- Compass Rose -->
+        <g transform="translate(460,30)">
+          <circle cx="0" cy="0" r="18" fill="white" stroke="#aaa" stroke-width="1"/>
+          <text x="0" y="-5" font-size="10" fill="#C62828" text-anchor="middle" font-weight="bold">N</text>
+          <text x="0" y="16" font-size="10" fill="#333" text-anchor="middle">S</text>
+          <text x="13" y="5" font-size="10" fill="#333" font-weight="bold">E</text>
+          <text x="-13" y="5" font-size="10" fill="#333" font-weight="bold">W</text>
+          <line x1="0" y1="-14" x2="0" y2="14" stroke="#888" stroke-width="1"/>
+          <line x1="-14" y1="0" x2="14" y2="0" stroke="#888" stroke-width="1"/>
+        </g>
+      </svg>
+      <div class="diagram-note">
+        <b>7 land neighbours:</b> Pakistan, Afghanistan, China, Nepal, Bhutan, Bangladesh, Myanmar &nbsp;|&nbsp;
+        <b>2 island neighbours:</b> Sri Lanka, Maldives &nbsp;|&nbsp;
+        <span class="trap">⚠ Sri Lanka &amp; Maldives are island neighbours — NOT land neighbours!</span>
+      </div>
+    </div>
+
+    <!-- Temperature Zones -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--brown);">Diagram 12: Temperature Zones of the Earth</div>
+      <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+        <title>Temperature Zones of Earth</title>
+        <!-- Earth ellipse -->
+        <ellipse cx="190" cy="160" rx="130" ry="150" fill="#B3E5FC"/>
+
+        <!-- Clip path for zones -->
+        <defs>
+          <clipPath id="earthClip">
+            <ellipse cx="190" cy="160" rx="130" ry="150"/>
+          </clipPath>
+        </defs>
+
+        <!-- Zone bands clipped to earth -->
+        <rect x="60" y="10" width="260" height="40" fill="#B3E5FC" clip-path="url(#earthClip)"/>  <!-- N Frigid -->
+        <rect x="60" y="50" width="260" height="55" fill="#C8E6C9" clip-path="url(#earthClip)"/>  <!-- N Temperate -->
+        <rect x="60" y="105" width="260" height="110" fill="#FFCDD2" clip-path="url(#earthClip)"/> <!-- Torrid -->
+        <rect x="60" y="215" width="260" height="55" fill="#C8E6C9" clip-path="url(#earthClip)"/>  <!-- S Temperate -->
+        <rect x="60" y="270" width="260" height="40" fill="#B3E5FC" clip-path="url(#earthClip)"/>  <!-- S Frigid -->
+
+        <!-- Earth outline on top -->
+        <ellipse cx="190" cy="160" rx="130" ry="150" fill="none" stroke="#0277BD" stroke-width="2"/>
+
+        <!-- Zone boundary lines -->
+        <!-- Arctic Circle -->
+        <line x1="90" y1="50" x2="290" y2="50" stroke="#2196F3" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <!-- Tropic of Cancer -->
+        <line x1="70" y1="105" x2="310" y2="105" stroke="#F44336" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <!-- Equator -->
+        <line x1="62" y1="160" x2="318" y2="160" stroke="#333" stroke-width="2"/>
+        <!-- Tropic of Capricorn -->
+        <line x1="70" y1="215" x2="310" y2="215" stroke="#F44336" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <!-- Antarctic Circle -->
+        <line x1="90" y1="270" x2="290" y2="270" stroke="#2196F3" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+        <!-- Labels right side -->
+        <text x="300" y="35"  font-size="10" fill="#0277BD" font-weight="bold">Frigid Zone</text>
+        <text x="300" y="47"  font-size="9"  fill="#888">(Polar)</text>
+
+        <text x="300" y="54"  font-size="9"  fill="#2196F3">Arctic Circle</text>
+
+        <text x="300" y="80"  font-size="10" fill="#2E7D32" font-weight="bold">N. Temperate</text>
+        <text x="300" y="91"  font-size="9"  fill="#888">Zone</text>
+
+        <text x="300" y="108" font-size="9"  fill="#F44336">Tropic of Cancer</text>
+        <text x="300" y="118" font-size="8"  fill="#F44336">23.5° N</text>
+
+        <!-- Sun symbol in Torrid zone -->
+        <circle cx="145" cy="160" r="14" fill="#FDD835" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="145" y1="140" x2="145" y2="135" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="145" y1="180" x2="145" y2="185" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="125" y1="160" x2="120" y2="160" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="165" y1="160" x2="170" y2="160" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="131" y1="146" x2="127" y2="142" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="159" y1="174" x2="163" y2="178" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="159" y1="146" x2="163" y2="142" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="131" y1="174" x2="127" y2="178" stroke="#F9A825" stroke-width="1.5"/>
+
+        <text x="300" y="150" font-size="10" fill="#C62828" font-weight="bold">Torrid Zone</text>
+        <text x="300" y="162" font-size="9"  fill="#888">(Hot Zone)</text>
+
+        <text x="300" y="167" font-size="9"  fill="#333" font-weight="bold">— Equator 0°</text>
+
+        <text x="300" y="218" font-size="9"  fill="#F44336">Tropic of Capricorn</text>
+        <text x="300" y="228" font-size="8"  fill="#F44336">23.5° S</text>
+
+        <text x="300" y="244" font-size="10" fill="#2E7D32" font-weight="bold">S. Temperate</text>
+        <text x="300" y="255" font-size="9"  fill="#888">Zone</text>
+
+        <text x="300" y="273" font-size="9"  fill="#2196F3">Antarctic Circle</text>
+
+        <text x="300" y="295" font-size="10" fill="#0277BD" font-weight="bold">Frigid Zone</text>
+        <text x="300" y="307" font-size="9"  fill="#888">(Polar)</text>
+
+        <!-- India pointer -->
+        <circle cx="192" cy="118" r="5" fill="#E65100"/>
+        <line x1="192" y1="118" x2="230" y2="100" stroke="#E65100" stroke-width="1.5"/>
+        <text x="232" y="99"  font-size="9" fill="#E65100" font-weight="bold">India</text>
+      </svg>
+      <div class="diagram-note">
+        India mostly lies in the <b>Torrid Zone</b> (between Tropics). The northern tip touches the <b>Temperate Zone</b>. The Equator passes through central Africa and South America — NOT India.
+      </div>
+    </div>
+
+    <!-- SW Monsoon -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:var(--brown);">Diagram 13: SW Monsoon — Two Branches</div>
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+        <title>Southwest Monsoon Branches</title>
+        <!-- Sea background -->
+        <rect x="0" y="0" width="400" height="340" fill="#E1F5FE" opacity="0.5"/>
+
+        <!-- India simplified outline -->
+        <polygon points="
+          175,30 210,32 240,65 265,60 290,80
+          285,120 275,150 265,180 250,210
+          240,235 225,260 210,275 195,275
+          180,255 165,228 150,195 138,160
+          130,130 140,95 150,65 160,45
+        " fill="#FFF9C4" stroke="#F9A825" stroke-width="2"/>
+        <text x="207" y="155" font-size="14" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
+
+        <!-- Arabian Sea label -->
+        <text x="62" y="180" font-size="11" fill="#0277BD" font-weight="bold" transform="rotate(-15,62,180)">Arabian</text>
+        <text x="62" y="193" font-size="11" fill="#0277BD" font-weight="bold" transform="rotate(-15,62,193)">Sea</text>
+
+        <!-- Bay of Bengal label -->
+        <text x="315" y="145" font-size="11" fill="#0277BD" font-weight="bold">Bay of</text>
+        <text x="315" y="158" font-size="11" fill="#0277BD" font-weight="bold">Bengal</text>
+
+        <!-- Arrow Branch 1: Arabian Sea -->
+        <defs>
+          <marker id="marrB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#1565C0"/>
+          </marker>
+        </defs>
+        <path d="M 40,220 Q 80,180 128,145" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
+        <path d="M 40,240 Q 70,250 95,220" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
+        <!-- rain cloud symbol near arrow -->
+        <ellipse cx="70" cy="200" rx="14" ry="8" fill="#90CAF9"/>
+        <ellipse cx="60" cy="205" rx="10" ry="7" fill="#90CAF9"/>
+        <ellipse cx="80" cy="205" rx="10" ry="7" fill="#90CAF9"/>
+        <line x1="65" y1="213" x2="63" y2="221" stroke="#1565C0" stroke-width="1.5"/>
+        <line x1="72" y1="214" x2="70" y2="222" stroke="#1565C0" stroke-width="1.5"/>
+        <line x1="79" y1="213" x2="77" y2="221" stroke="#1565C0" stroke-width="1.5"/>
+
+        <!-- Label Arabian Sea Branch -->
+        <rect x="5" y="250" width="125" height="32" rx="4" fill="white" fill-opacity="0.85"/>
+        <text x="68" y="263" font-size="9" fill="#1565C0" text-anchor="middle" font-weight="bold">Arabian Sea Branch</text>
+        <text x="68" y="274" font-size="8" fill="#555" text-anchor="middle">arrives June (W coast)</text>
+
+        <!-- Arrow Branch 2: Bay of Bengal -->
+        <defs>
+          <marker id="marrC" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#C62828"/>
+          </marker>
+        </defs>
+        <path d="M 360,170 Q 325,135 292,112" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
+        <path d="M 365,200 Q 335,210 305,190" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
+        <!-- rain cloud symbol -->
+        <ellipse cx="345" cy="175" rx="14" ry="8" fill="#EF9A9A"/>
+        <ellipse cx="335" cy="180" rx="10" ry="7" fill="#EF9A9A"/>
+        <ellipse cx="355" cy="180" rx="10" ry="7" fill="#EF9A9A"/>
+        <line x1="340" y1="188" x2="338" y2="196" stroke="#C62828" stroke-width="1.5"/>
+        <line x1="347" y1="189" x2="345" y2="197" stroke="#C62828" stroke-width="1.5"/>
+        <line x1="354" y1="188" x2="352" y2="196" stroke="#C62828" stroke-width="1.5"/>
+
+        <!-- Label Bay of Bengal Branch -->
+        <rect x="260" y="250" width="135" height="32" rx="4" fill="white" fill-opacity="0.85"/>
+        <text x="328" y="263" font-size="9" fill="#C62828" text-anchor="middle" font-weight="bold">Bay of Bengal Branch</text>
+        <text x="328" y="274" font-size="8" fill="#555" text-anchor="middle">arrives June (E coast + NE)</text>
+
+        <!-- Meeting point in central India -->
+        <circle cx="207" cy="160" r="6" fill="#2E7D32"/>
+        <line x1="207" y1="160" x2="207" y2="195" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="207" y="210" font-size="9" fill="#2E7D32" text-anchor="middle" font-weight="bold">Branches merge</text>
+        <text x="207" y="221" font-size="9" fill="#2E7D32" text-anchor="middle">over central India</text>
+
+        <!-- Title -->
+        <rect x="90" y="300" width="225" height="22" rx="4" fill="#E3F2FD"/>
+        <text x="203" y="315" font-size="10" fill="#1565C0" text-anchor="middle" font-weight="bold">SW Monsoon (June–September)</text>
+      </svg>
+      <div class="diagram-note">
+        <b>Arabian Sea Branch</b> → hits Western Ghats first (heavy rain on west coast, rain shadow on east). &nbsp;
+        <b>Bay of Bengal Branch</b> → travels up eastern coast &amp; into Northeast India (Mawsynram = highest rainfall).
+        <span class="trap"> ⚠ Mawsynram, NOT Cherrapunji, holds the record for highest rainfall.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer style="text-align:center;padding:1rem;font-size:.78rem;color:#888;border-top:1px solid #e0e0e0;margin-top:1rem;">
+  Grade 5 · Vol 2 Exam Prep · Empyrean School, Kharghar · Dec 2026 ·
+  <a href="index.html" style="color:#1F7A8C;text-decoration:none;">← Overview</a> ·
+  <a href="flashcards.html" style="color:#1565C0;text-decoration:none;">🃏 Flashcards</a>
+</footer>
+
+</body>
+</html>
