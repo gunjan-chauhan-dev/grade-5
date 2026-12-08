@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision Flashcards — Grade 5 Vol 2</title>
+<style>
+:root {
+  --sci: #1565C0; --sci-lt: #E3F2FD;
+  --eng: #1F7A8C; --eng-lt: #E0F4F8;
+  --mar: #E65100; --mar-lt: #FFF3E0;
+  --mat: #2E7D32; --mat-lt: #E8F5E9;
+  --sst: #795548; --sst-lt: #EFEBE9;
+  --hin: #6A1B9A; --hin-lt: #F3E5F5;
+  --accent: var(--sci);
+  --sidebar-w: 160px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f7fa;color:#222;min-height:100vh;}
+
+/* ── layout ── */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:#1a1a2e;position:sticky;top:0;height:100vh;overflow-y:auto;
+  display:flex;flex-direction:column;padding:.75rem .5rem;gap:.3rem;
+}
+.sidebar .back-link{
+  color:#aaa;text-decoration:none;font-size:.75rem;padding:.4rem .5rem;
+  border-radius:6px;display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;
+}
+.sidebar .back-link:hover{background:rgba(255,255,255,.08);}
+.sidebar .sub-btn{
+  display:flex;align-items:center;gap:.55rem;
+  padding:.6rem .7rem;border-radius:8px;border:none;
+  background:transparent;color:#ccc;font-size:.82rem;font-weight:600;
+  cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s;
+}
+.sidebar .sub-btn:hover{background:rgba(255,255,255,.08);}
+.sidebar .sub-btn.active{color:#fff;}
+.sidebar .sub-btn .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sidebar .sub-btn .sub-label{flex:1;}
+.sidebar .sub-btn .sub-date{font-size:.68rem;opacity:.7;font-weight:400;}
+
+.content{flex:1;padding:1.5rem 1.5rem 3rem;max-width:900px;}
+
+/* subject panel */
+.subject-panel{display:none;}
+.subject-panel.active{display:block;}
+
+.subj-header{margin-bottom:1.2rem;}
+.subj-header h1{font-size:1.5rem;font-weight:700;}
+.subj-header p{font-size:.85rem;color:#666;margin-top:.2rem;}
+.subj-progress{
+  margin-top:.6rem;display:flex;align-items:center;gap:.7rem;
+  font-size:.8rem;color:#555;
+}
+.progress-bar{flex:1;max-width:200px;height:6px;background:#ddd;border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;transition:width .3s;}
+
+/* topic section */
+.topic-section{margin-bottom:1rem;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.topic-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 1rem;cursor:pointer;user-select:none;
+  font-weight:600;font-size:.9rem;
+}
+.topic-header:hover{filter:brightness(.96);}
+.topic-header .th-left{display:flex;align-items:center;gap:.6rem;}
+.topic-header .count-badge{
+  font-size:.72rem;font-weight:400;padding:.15rem .5rem;
+  border-radius:10px;background:rgba(255,255,255,.3);
+}
+.topic-header .th-right{display:flex;align-items:center;gap:.6rem;}
+.topic-header .toggle-btn{
+  font-size:.75rem;padding:.2rem .6rem;border:1.5px solid rgba(255,255,255,.5);
+  border-radius:4px;background:transparent;color:inherit;cursor:pointer;font-weight:600;
+}
+.topic-header .arrow{font-size:.7rem;transition:transform .2s;}
+.topic-section.collapsed .arrow{transform:rotate(-90deg);}
+.topic-body{background:#fff;padding:1rem;}
+.topic-section.collapsed .topic-body{display:none;}
+.topic-prog{font-size:.75rem;color:#888;margin-bottom:.7rem;}
+
+/* cards grid */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;
+}
+@media(max-width:520px){.cards-grid{grid-template-columns:1fr;}}
+
+/* flip card */
+.flip-card{
+  height:120px;perspective:800px;cursor:pointer;outline:none;
+}
+.flip-card:focus .flip-inner{box-shadow:0 0 0 3px var(--accent);}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .4s ease;
+  border-radius:8px;
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{
+  position:absolute;inset:0;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  padding:.8rem;text-align:center;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  font-size:.83rem;line-height:1.4;
+}
+.flip-front{
+  background:#fff;border:1.5px solid #e0e0e0;color:#333;font-weight:600;
+}
+.flip-back{
+  color:#fff;transform:rotateY(180deg);font-weight:500;
+}
+.flip-card.reviewed .flip-front::after{
+  content:"✓";position:absolute;top:5px;right:7px;font-size:.75rem;color:#4CAF50;font-weight:700;
+}
+
+/* mobile tabs */
+.mobile-tabs{
+  display:none;overflow-x:auto;white-space:nowrap;
+  padding:.5rem .75rem;background:#1a1a2e;gap:.4rem;
+  scrollbar-width:none;
+}
+.mobile-tabs::-webkit-scrollbar{display:none;}
+.mobile-tab-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.45rem .8rem;border-radius:20px;border:none;
+  background:rgba(255,255,255,.1);color:#ccc;font-size:.8rem;font-weight:600;cursor:pointer;
+}
+.mobile-tab-btn.active{color:#fff;}
+
+@media(max-width:680px){
+  .sidebar{display:none;}
+  .mobile-tabs{display:flex;}
+  .content{padding:1rem .9rem 2rem;}
+  .subj-header h1{font-size:1.2rem;}
+  .flip-card{height:110px;}
+}
+
+/* subject colour helpers */
+.sci-theme .topic-header{background:var(--sci);color:#fff;}
+.sci-theme .flip-back{background:var(--sci);}
+.sci-theme .progress-fill,.sci-theme .sub-btn.active{background:var(--sci);}
+
+.eng-theme .topic-header{background:var(--eng);color:#fff;}
+.eng-theme .flip-back{background:var(--eng);}
+.eng-theme .progress-fill,.eng-theme .sub-btn.active{background:var(--eng);}
+
+.mar-theme .topic-header{background:var(--mar);color:#fff;}
+.mar-theme .flip-back{background:var(--mar);}
+.mar-theme .progress-fill,.mar-theme .sub-btn.active{background:var(--mar);}
+
+.mat-theme .topic-header{background:var(--mat);color:#fff;}
+.mat-theme .flip-back{background:var(--mat);}
+.mat-theme .progress-fill,.mat-theme .sub-btn.active{background:var(--mat);}
+
+.sst-theme .topic-header{background:var(--sst);color:#fff;}
+.sst-theme .flip-back{background:var(--sst);}
+.sst-theme .progress-fill,.sst-theme .sub-btn.active{background:var(--sst);}
+
+.hin-theme .topic-header{background:var(--hin);color:#fff;}
+.hin-theme .flip-back{background:var(--hin);}
+.hin-theme .progress-fill,.hin-theme .sub-btn.active{background:var(--hin);}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── Sidebar ── -->
+<nav class="sidebar">
+  <a class="back-link" href="index.html">← Overview</a>
+  <button class="sub-btn sci-theme active" onclick="switchSubject('science',this)">
+    <span class="dot" style="background:var(--sci)"></span>
+    <span class="sub-label">Science<br><span class="sub-date">Dec 15</span></span>
+  </button>
+  <button class="sub-btn eng-theme" onclick="switchSubject('english',this)">
+    <span class="dot" style="background:var(--eng)"></span>
+    <span class="sub-label">English<br><span class="sub-date">Dec 16</span></span>
+  </button>
+  <button class="sub-btn mar-theme" onclick="switchSubject('marathi',this)">
+    <span class="dot" style="background:var(--mar)"></span>
+    <span class="sub-label">Marathi<br><span class="sub-date">Dec 17</span></span>
+  </button>
+  <button class="sub-btn mat-theme" onclick="switchSubject('math',this)">
+    <span class="dot" style="background:var(--mat)"></span>
+    <span class="sub-label">Maths<br><span class="sub-date">Dec 18</span></span>
+  </button>
+  <button class="sub-btn sst-theme" onclick="switchSubject('sst',this)">
+    <span class="dot" style="background:var(--sst)"></span>
+    <span class="sub-label">SST<br><span class="sub-date">Dec 21</span></span>
+  </button>
+  <button class="sub-btn hin-theme" onclick="switchSubject('hindi',this)">
+    <span class="dot" style="background:var(--hin)"></span>
+    <span class="sub-label">Hindi<br><span class="sub-date">Dec 22</span></span>
+  </button>
+</nav>
+
+<!-- ── Mobile tabs ── -->
+<div style="flex:1;display:flex;flex-direction:column;">
+<div class="mobile-tabs" id="mobileTabs">
+  <button class="mobile-tab-btn sci-theme active" style="background:var(--sci);color:#fff;" onclick="switchSubject('science',this)">📘 Science</button>
+  <button class="mobile-tab-btn" onclick="switchSubject('english',this)">📗 English</button>
+  <button class="mobile-tab-btn" onclick="switchSubject('marathi',this)">📙 Marathi</button>
+  <button class="mobile-tab-btn" onclick="switchSubject('math',this)">📐 Maths</button>
+  <button class="mobile-tab-btn" onclick="switchSubject('sst',this)">🌍 SST</button>
+  <button class="mobile-tab-btn" onclick="switchSubject('hindi',this)">📕 Hindi</button>
+</div>
+
+<main class="content">
+
+<!-- ═══════════════════════════════════════════
+     SCIENCE
+════════════════════════════════════════════ -->
+<div class="subject-panel sci-theme active" id="science">
+  <div class="subj-header">
+    <h1>📘 Science</h1>
+    <p>Exam: Monday, 15 December · Electrical Circuits · Reproduction · Circulatory System</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="sci-prog" style="width:0%"></div></div>
+      <span id="sci-count">0 / 50 reviewed</span>
+    </div>
+  </div>
+
+  <!-- Electrical Circuits -->
+  <div class="topic-section sci-theme" id="topic-sci-0">
+    <div class="topic-header" onclick="toggleTopic('sci',0)">
+      <div class="th-left">⚡ Electrical Circuits <span class="count-badge">12 cards</span></div>
+      <div class="th-right">
+        <button class="toggle-btn" onclick="event.stopPropagation();showAll('sci',0)">Show All</button>
+        <span class="arrow">▼</span>
+      </div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sci-0">0 / 12 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is an electric circuit?</div><div class="flip-back">A closed path through which electric current flows</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a conductor?</div><div class="flip-back">A material that allows electricity to flow (copper, iron, water, human body)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is an insulator?</div><div class="flip-back">A material that does NOT allow electricity to flow (wood, rubber, plastic, glass)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Series circuit: one bulb breaks — what happens?</div><div class="flip-back">ALL bulbs go out — there is only one path for current</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Parallel circuit: one bulb breaks — what happens?</div><div class="flip-back">Other bulbs STAY ON — each branch has its own path</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What does a switch do?</div><div class="flip-back">Opens or closes the circuit — controls current flow</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What does an ammeter measure?</div><div class="flip-back">Electric current, measured in Amperes (A)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a short circuit?</div><div class="flip-back">Direct connection of + and − terminals without a load — dangerous, causes overheating</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name 4 conductors</div><div class="flip-back">Copper, iron, water, graphite, human body (any 4)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name 4 insulators</div><div class="flip-back">Wood, rubber, plastic, glass, dry air (any 4)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which circuit uses more battery — series or parallel?</div><div class="flip-back">Parallel — each branch draws current independently</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is voltage measured in?</div><div class="flip-back">Volts (V)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reproduction Plants -->
+  <div class="topic-section sci-theme" id="topic-sci-1">
+    <div class="topic-header" onclick="toggleTopic('sci',1)">
+      <div class="th-left">🌸 Reproduction — Plants <span class="count-badge">17 cards</span></div>
+      <div class="th-right">
+        <button class="toggle-btn" onclick="event.stopPropagation();showAll('sci',1)">Show All</button>
+        <span class="arrow">▼</span>
+      </div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sci-1">0 / 17 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is pollination?</div><div class="flip-back">Transfer of pollen from anther (male) to stigma (female)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Self-pollination vs cross-pollination?</div><div class="flip-back">Self = same flower; Cross = different flower of same species</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name 4 agents of pollination</div><div class="flip-back">Wind, insects, water, birds</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Wind-pollinated flowers look like…</div><div class="flip-back">Small, dull petals, no scent, light smooth pollen (wheat, ragweed)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Animal-pollinated flowers look like…</div><div class="flip-back">Bright, colourful, scented; sticky heavy pollen (orchid, gerbera, jacaranda)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is the anther?</div><div class="flip-back">Male part of flower that makes and stores pollen</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is the stigma?</div><div class="flip-back">Sticky female part that receives pollen</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is the ovary?</div><div class="flip-back">Female part where seeds (ovules) develop into fruit</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is the sepal?</div><div class="flip-back">Outer green part that protects the flower bud</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What does the style do?</div><div class="flip-back">Holds up the stigma and transports pollen to the ovary</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name 3 wind-dispersed seeds</div><div class="flip-back">Sycamore (glider wings), Thistle/Dandelion (parachute), Poppy (shaker pod)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name 3 animal-dispersed seeds</div><div class="flip-back">Strawberry (eaten), Cleaver/Burdock (hooks on fur), Geranium (explosion)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ Do seeds need light to germinate?</div><div class="flip-back">NO — seeds need water, warmth, and air only. They germinate underground in the dark!</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is vegetative propagation?</div><div class="flip-back">Asexual reproduction using plant parts (cutting, bulb, runner) — no seeds needed</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Potato reproduces by…</div><div class="flip-back">Tuber (a modified underground stem)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Onion reproduces by…</div><div class="flip-back">Bulb</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Strawberry reproduces by…</div><div class="flip-back">Runner / Stolon</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reproduction Animals -->
+  <div class="topic-section sci-theme" id="topic-sci-2">
+    <div class="topic-header" onclick="toggleTopic('sci',2)">
+      <div class="th-left">🦋 Reproduction — Animals <span class="count-badge">7 cards</span></div>
+      <div class="th-right">
+        <button class="toggle-btn" onclick="event.stopPropagation();showAll('sci',2)">Show All</button>
+        <span class="arrow">▼</span>
+      </div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sci-2">0 / 7 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Viviparous animals</div><div class="flip-back">Give birth to live young (cow, dog, human, whale, bat)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Oviparous animals</div><div class="flip-back">Lay eggs (hen, frog, snake, butterfly, fish)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Complete metamorphosis — 4 stages</div><div class="flip-back">Egg → Larva → Pupa → Adult (butterfly, mosquito, housefly)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Incomplete metamorphosis — 3 stages</div><div class="flip-back">Egg → Nymph → Adult (grasshopper, cockroach, dragonfly)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a pupa/chrysalis?</div><div class="flip-back">Resting stage in complete metamorphosis where larva transforms into adult</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">3 insects with complete metamorphosis</div><div class="flip-back">Butterfly, mosquito, housefly (also beetle)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">3 insects with incomplete metamorphosis</div><div class="flip-back">Grasshopper, cockroach, dragonfly</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Circulatory System -->
+  <div class="topic-section sci-theme" id="topic-sci-3">
+    <div class="topic-header" onclick="toggleTopic('sci',3)">
+      <div class="th-left">❤️ Circulatory System <span class="count-badge">14 cards</span></div>
+      <div class="th-right">
+        <button class="toggle-btn" onclick="event.stopPropagation();showAll('sci',3)">Show All</button>
+        <span class="arrow">▼</span>
+      </div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sci-3">0 / 14 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">How many chambers does the heart have?</div><div class="flip-back">4 — 2 atria (upper) + 2 ventricles (lower)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What do arteries do?</div><div class="flip-back">Carry blood AWAY from the heart (usually oxygenated; thick elastic walls)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What do veins do?</div><div class="flip-back">Carry blood TOWARD the heart (usually deoxygenated; thin walls with valves)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What are capillaries?</div><div class="flip-back">Tiny vessels (1 cell thick) where gas and nutrient exchange happens between blood and cells</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What do red blood cells (RBC) do?</div><div class="flip-back">Carry oxygen using haemoglobin; biconcave shape; no nucleus</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What do white blood cells (WBC) do?</div><div class="flip-back">Fight infection — the soldiers of the body; have a nucleus</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What do platelets do?</div><div class="flip-back">Help blood clot to seal wounds</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is plasma?</div><div class="flip-back">Liquid part of blood (90% water); carries nutrients, hormones, CO₂, and waste</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Normal pulse rate for children</div><div class="flip-back">80–100 beats per minute</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ Pulmonary artery carries…</div><div class="flip-back">DEOXYGENATED blood (heart → lungs). It's an artery but carries deoxygenated blood — exam trap!</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Universal blood donor group</div><div class="flip-back">Group O (can donate to everyone)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Universal blood recipient group</div><div class="flip-back">Group AB (can receive from everyone)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is double circulation?</div><div class="flip-back">Blood passes through the heart twice per complete circuit: pulmonary (heart↔lungs) + systemic (heart↔body)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Where is the heart located?</div><div class="flip-back">Slightly left of centre in the chest; size of a fist</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ENGLISH
+════════════════════════════════════════════ -->
+<div class="subject-panel eng-theme" id="english">
+  <div class="subj-header">
+    <h1>📗 English</h1>
+    <p>Exam: Tuesday, 16 December · Figurative Language · Grammar · Homophones · Punctuation</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="eng-prog" style="width:0%"></div></div>
+      <span id="eng-count">0 / 26 reviewed</span>
+    </div>
+  </div>
+
+  <div class="topic-section eng-theme" id="topic-eng-0">
+    <div class="topic-header" onclick="toggleTopic('eng',0)">
+      <div class="th-left">🌈 Figurative Language <span class="count-badge">8 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('eng',0)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-eng-0">0 / 8 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a simile?</div><div class="flip-back">Comparison using "like" or "as" — e.g. "as brave as a lion"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a metaphor?</div><div class="flip-back">Saying something IS something else — e.g. "Life is a journey"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is personification?</div><div class="flip-back">Giving human qualities to non-human things — e.g. "The wind whispered"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is alliteration?</div><div class="flip-back">Repetition of the same starting sound — e.g. "Peter Piper picked"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is onomatopoeia?</div><div class="flip-back">Word that sounds like what it describes — buzz, crash, sizzle, hiss</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is hyperbole?</div><div class="flip-back">Extreme exaggeration for effect — "I've told you a million times"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Simile for being very fast?</div><div class="flip-back">"As fast as lightning" / "runs like the wind"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"The sun smiled down" — what device?</div><div class="flip-back">Personification (the sun is given the human action of smiling)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section eng-theme" id="topic-eng-1">
+    <div class="topic-header" onclick="toggleTopic('eng',1)">
+      <div class="th-left">📌 Compound Adjectives <span class="count-badge">5 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('eng',1)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-eng-1">0 / 5 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is a compound adjective?</div><div class="flip-back">Two or more words joined by a hyphen to describe a noun — e.g. well-known, ten-year-old</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"A ten year old boy" — correct form?</div><div class="flip-back">A ten-year-old boy (hyphen needed when before the noun)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"A well known author" — correct form?</div><div class="flip-back">A well-known author</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"She is good looking" — hyphen?</div><div class="flip-back">NO hyphen after the verb "is". Hyphen only before a noun: "a good-looking woman"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Give 5 compound adjectives</div><div class="flip-back">well-known, ten-year-old, blue-eyed, hard-working, long-lasting</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section eng-theme" id="topic-eng-2">
+    <div class="topic-header" onclick="toggleTopic('eng',2)">
+      <div class="th-left">👂 Homophones <span class="count-badge">8 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('eng',2)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-eng-2">0 / 8 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">there / their / they're</div><div class="flip-back">there = place; their = belonging to them; they're = they are</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">your / you're</div><div class="flip-back">your = belonging to you; you're = you are</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">its / it's</div><div class="flip-back">its = belonging to it; it's = it is</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">to / too / two</div><div class="flip-back">to = direction; too = also/very; two = number 2</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">hear / here</div><div class="flip-back">hear = use your ears; here = this place</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">by / buy / bye</div><div class="flip-back">by = near/done by; buy = purchase; bye = farewell</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">wear / where / were</div><div class="flip-back">wear = clothing; where = location question; were = past tense of "are"</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">weather / whether</div><div class="flip-back">weather = sun/rain/climate; whether = if (conjunction)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section eng-theme" id="topic-eng-3">
+    <div class="topic-header" onclick="toggleTopic('eng',3)">
+      <div class="th-left">✍️ Punctuation <span class="count-badge">5 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('eng',3)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-eng-3">0 / 5 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">When do you use a comma?</div><div class="flip-back">In lists; before conjunctions joining clauses; after introductory phrases</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">When do you use an apostrophe?</div><div class="flip-back">Possession (Sam's book) or contraction (don't, can't, it's)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">When do you use a colon (:)?</div><div class="flip-back">Before a list or an explanation/example</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">When do you use a semicolon (;)?</div><div class="flip-back">To join two related independent clauses without a conjunction</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Direct speech punctuation rule</div><div class="flip-back">"Speech in quotes," said the speaker. — comma before closing quote; full stop inside at end</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MARATHI
+════════════════════════════════════════════ -->
+<div class="subject-panel mar-theme" id="marathi">
+  <div class="subj-header">
+    <h1>📙 Marathi</h1>
+    <p>Exam: Wednesday, 17 December · कविता · गमतीदार पत्र · व्याकरण</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="mar-prog" style="width:0%"></div></div>
+      <span id="mar-count">0 / 31 reviewed</span>
+    </div>
+  </div>
+
+  <div class="topic-section mar-theme" id="topic-mar-0">
+    <div class="topic-header" onclick="toggleTopic('mar',0)">
+      <div class="th-left">🌿 कोणापासून काय घ्यावे? <span class="count-badge">13 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mar',0)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mar-0">0 / 13 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">सूर्यापासून काय घ्यावे?</div><div class="flip-back">रंग</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">चंद्रापासून काय घ्यावे?</div><div class="flip-back">शांती</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">ताऱ्यापासून काय घ्यावे?</div><div class="flip-back">कांती (तेज / brightness)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">फुलापासून काय घ्यावे?</div><div class="flip-back">गंध</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कोकिळापासून काय घ्यावे?</div><div class="flip-back">गाणे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">झऱ्यापासून काय घ्यावे?</div><div class="flip-back">तराणे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">झाडापासून काय घ्यावे?</div><div class="flip-back">सावली</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">मातीपासून काय घ्यावे?</div><div class="flip-back">जगणे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">ढगापासून काय घ्यावे?</div><div class="flip-back">जीवनगाणे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कांती म्हणजे काय?</div><div class="flip-back">तेज / brightness</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">प्रभातकाळ म्हणजे काय?</div><div class="flip-back">पहाट / dawn</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कवितेची कवयित्री कोण?</div><div class="flip-back">निलम माणगावे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कवितेचा विषय / संदेश?</div><div class="flip-back">निसर्गातील प्रत्येक गोष्टीपासून काहीतरी शिकता येते</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section mar-theme" id="topic-mar-1">
+    <div class="topic-header" onclick="toggleTopic('mar',1)">
+      <div class="th-left">✉️ गमतीदार पत्र <span class="count-badge">8 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mar',1)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mar-1">0 / 8 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पत्र कोणी पाठवले?</div><div class="flip-back">काकांनी</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पत्र कोणाला मिळाले?</div><div class="flip-back">मायाला</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पत्रावर काय लिहिलेले होते?</div><div class="flip-back">काहीच नव्हते — कोरा कागद होता</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कोरे पत्र कसे वाचले?</div><div class="flip-back">मेणबत्तीच्या ज्योतीजवळ धरल्यावर अक्षरे दिसली</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ पत्र कशाने लिहिलेले होते?</div><div class="flip-back">लिंबाच्या रसाने (lemon juice) — उष्णतेमुळे दिसते</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">युक्ती कोणाला माहीत होती?</div><div class="flip-back">रेश्माला</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">लिंबाचा रस सुकल्यावर का दिसत नाही?</div><div class="flip-back">रंगहीन असतो; उष्णतेमुळे ऑक्सिडेशन होऊन दृश्यमान होतो</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">या पाठाचे वैज्ञानिक तत्त्व काय?</div><div class="flip-back">Invisible ink — लिंबाचा रस उष्णतेने दृश्यमान होतो</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section mar-theme" id="topic-mar-2">
+    <div class="topic-header" onclick="toggleTopic('mar',2)">
+      <div class="th-left">📝 व्याकरण <span class="count-badge">10 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mar',2)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mar-2">0 / 10 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">वचन म्हणजे काय?</div><div class="flip-back">संख्या दर्शवणारा शब्दप्रकार (एकवचन / अनेकवचन)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">मुलगा → अनेकवचन</div><div class="flip-back">मुले</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पुस्तक → अनेकवचन</div><div class="flip-back">पुस्तके</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पुल्लिंगी म्हणजे काय?</div><div class="flip-back">पुरुषजातीचे (मुलगा, राजा, घोडा)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">स्त्रीलिंगी म्हणजे काय?</div><div class="flip-back">स्त्रीजातीचे (मुलगी, राणी, घोडी)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पूर्णविराम कधी वापरतात?</div><div class="flip-back">वाक्य पूर्ण झाल्यावर — ( . )</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">प्रश्नचिन्ह कधी वापरतात?</div><div class="flip-back">प्रश्न विचारताना — ( ? )</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">उद्गारवाचक चिन्ह कधी?</div><div class="flip-back">आश्चर्य / आनंद व्यक्त करताना — ( ! )</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">समानार्थी — सुंदर</div><div class="flip-back">रमणीय, मनोहर, देखणे</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विरुद्धार्थी — दिवस</div><div class="flip-back">रात्र</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MATH
+════════════════════════════════════════════ -->
+<div class="subject-panel mat-theme" id="math">
+  <div class="subj-header">
+    <h1>📐 Maths</h1>
+    <p>Exam: Thursday, 18 December · Decimals · Fractions · Coordinate Grid</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="mat-prog" style="width:0%"></div></div>
+      <span id="mat-count">0 / 35 reviewed</span>
+    </div>
+  </div>
+
+  <div class="topic-section mat-theme" id="topic-mat-0">
+    <div class="topic-header" onclick="toggleTopic('mat',0)">
+      <div class="th-left">🔢 Decimal Place Value <span class="count-badge">12 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mat',0)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mat-0">0 / 12 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">In 79.423, digit in tenths place?</div><div class="flip-back">4 (one place after decimal)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">In 79.423, digit in hundredths place?</div><div class="flip-back">2 (two places after decimal)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">In 79.423, digit in thousandths place?</div><div class="flip-back">3 (three places after decimal)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">79.423 in expanded form</div><div class="flip-back">70 + 9 + 0.4 + 0.02 + 0.003</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">3.085 × 10 = ?</div><div class="flip-back">30.85 (decimal moves 1 place RIGHT)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">45.6 ÷ 100 = ?</div><div class="flip-back">0.456 (decimal moves 2 places LEFT)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ When multiplying by 10, decimal moves…</div><div class="flip-back">1 place to the RIGHT (number gets bigger)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ When dividing by 1000, decimal moves…</div><div class="flip-back">3 places to the LEFT (number gets smaller)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Order: 3.45, 3.405, 3.054, 3.5</div><div class="flip-back">3.054 &lt; 3.405 &lt; 3.45 &lt; 3.5</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">0.025 in words</div><div class="flip-back">Twenty-five thousandths</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">672.45 ÷ 10 = ?</div><div class="flip-back">67.245</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">3.085 × 1000 = ?</div><div class="flip-back">3085</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section mat-theme" id="topic-mat-1">
+    <div class="topic-header" onclick="toggleTopic('mat',1)">
+      <div class="th-left">½ Fractions <span class="count-badge">12 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mat',1)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mat-1">0 / 12 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">How do you simplify a fraction?</div><div class="flip-back">Divide numerator AND denominator by their HCF</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Simplify 12/16</div><div class="flip-back">HCF = 4 → 3/4</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Simplify 18/24</div><div class="flip-back">HCF = 6 → 3/4</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Simplify 15/25</div><div class="flip-back">HCF = 5 → 3/5</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">1/2 as a decimal</div><div class="flip-back">0.5</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">3/4 as a decimal</div><div class="flip-back">0.75</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">1/4 as a decimal</div><div class="flip-back">0.25</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">1/5 as a decimal</div><div class="flip-back">0.2</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which is larger: 3/4 or 5/8?</div><div class="flip-back">3/4 = 6/8, so 3/4 &gt; 5/8</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which is larger: 2/3 or 3/4?</div><div class="flip-back">3/4 (cross multiply: 2×4=8 &lt; 3×3=9, so 3/4 is bigger)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What are equivalent fractions?</div><div class="flip-back">Fractions representing the same value: 1/2 = 2/4 = 3/6 = 4/8</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">How to find equivalent fractions?</div><div class="flip-back">Multiply OR divide numerator AND denominator by the same number</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section mat-theme" id="topic-mat-2">
+    <div class="topic-header" onclick="toggleTopic('mat',2)">
+      <div class="th-left">📍 Coordinate Grid <span class="count-badge">11 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('mat',2)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-mat-2">0 / 11 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What are coordinates?</div><div class="flip-back">An ordered pair (x, y) that locates a point on a grid</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which comes first — x or y?</div><div class="flip-back">x (horizontal) first, then y (vertical). "Walk before you climb."</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Signs in Quadrant I (top right)?</div><div class="flip-back">x positive, y positive (+, +)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Signs in Quadrant II (top left)?</div><div class="flip-back">x negative, y positive (−, +)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Signs in Quadrant III (bottom left)?</div><div class="flip-back">x negative, y negative (−, −)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Signs in Quadrant IV (bottom right)?</div><div class="flip-back">x positive, y negative (+, −)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Where is the origin?</div><div class="flip-back">Point (0, 0) where the x-axis and y-axis cross</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Reflect in x-axis: what changes?</div><div class="flip-back">y-coordinate changes sign; x stays the same. (3, 4) → (3, −4)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Reflect in y-axis: what changes?</div><div class="flip-back">x-coordinate changes sign; y stays the same. (3, 4) → (−3, 4)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Reflect (3, −4) in the x-axis</div><div class="flip-back">(3, 4) — y changes sign</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Reflect (−2, 5) in the y-axis</div><div class="flip-back">(2, 5) — x changes sign</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SST
+════════════════════════════════════════════ -->
+<div class="subject-panel sst-theme" id="sst">
+  <div class="subj-header">
+    <h1>🌍 Social Studies</h1>
+    <p>Exam: Sunday, 21 December · Weather &amp; Climate · Temperature Zones · Climate Change · India's Climate &amp; Neighbours</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="sst-prog" style="width:0%"></div></div>
+      <span id="sst-count">0 / 27 reviewed</span>
+    </div>
+  </div>
+
+  <div class="topic-section sst-theme" id="topic-sst-0">
+    <div class="topic-header" onclick="toggleTopic('sst',0)">
+      <div class="th-left">🌦️ Weather &amp; Climate <span class="count-badge">6 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('sst',0)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sst-0">0 / 6 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Difference: weather vs climate?</div><div class="flip-back">Weather = day-to-day conditions; Climate = average weather over 30+ years in a region</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is temperature?</div><div class="flip-back">Measure of how hot or cold the air is; measured with a thermometer</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What instrument measures rainfall?</div><div class="flip-back">Rain gauge</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is humidity?</div><div class="flip-back">Amount of water vapour present in the air</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What causes wind?</div><div class="flip-back">Difference in air pressure — air moves from high pressure to low pressure areas</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What is precipitation?</div><div class="flip-back">Any form of water falling from clouds — rain, snow, hail, sleet</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section sst-theme" id="topic-sst-1">
+    <div class="topic-header" onclick="toggleTopic('sst',1)">
+      <div class="th-left">🌡️ Temperature Zones <span class="count-badge">6 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('sst',1)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sst-1">0 / 6 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Name the 3 temperature zones</div><div class="flip-back">Torrid (Hot), Temperate, Frigid (Polar)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Where is the Torrid zone?</div><div class="flip-back">Between the Tropics of Cancer and Capricorn — near the equator (hottest zone)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Where is the Frigid zone?</div><div class="flip-back">Near the North and South Poles — above Arctic and Antarctic circles (coldest zone)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Where are the Temperate zones?</div><div class="flip-back">Between the Torrid and Frigid zones — moderate climate (four clear seasons)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which zone has the most extreme seasons?</div><div class="flip-back">Frigid (Polar) zone</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">India mostly lies in which zone?</div><div class="flip-back">Torrid (Hot) zone</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section sst-theme" id="topic-sst-2">
+    <div class="topic-header" onclick="toggleTopic('sst',2)">
+      <div class="th-left">🌧️ Climate of India <span class="count-badge">7 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('sst',2)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sst-2">0 / 7 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">What type of climate does India have?</div><div class="flip-back">Tropical monsoon climate</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">India's 4 seasons</div><div class="flip-back">Winter (Jan–Feb) · Summer (Mar–May) · Monsoon/Rainy (Jun–Sep) · Post-monsoon (Oct–Dec)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">When does the SW Monsoon arrive?</div><div class="flip-back">June — arrives at Kerala first, then spreads northward</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Two branches of SW Monsoon?</div><div class="flip-back">Arabian Sea Branch and Bay of Bengal Branch</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">⚠ Highest rainfall in India?</div><div class="flip-back">Mawsynram, Meghalaya — NOT Cherrapunji (common trap!)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which region gets the least rainfall?</div><div class="flip-back">Rajasthan — Thar Desert</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Main source of rainfall in India?</div><div class="flip-back">Southwest Monsoon</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section sst-theme" id="topic-sst-3">
+    <div class="topic-header" onclick="toggleTopic('sst',3)">
+      <div class="th-left">🗺️ India &amp; Neighbours <span class="count-badge">8 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('sst',3)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-sst-3">0 / 8 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">How many countries share a land border with India?</div><div class="flip-back">7 — Pakistan, Afghanistan, China, Nepal, Bhutan, Bangladesh, Myanmar</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">India's island neighbours</div><div class="flip-back">Sri Lanka and Maldives</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which ocean is to India's south?</div><div class="flip-back">Indian Ocean</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which sea is to India's west?</div><div class="flip-back">Arabian Sea</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which bay is to India's east?</div><div class="flip-back">Bay of Bengal</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Which country shares the longest border with India?</div><div class="flip-back">Bangladesh</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Capital of Nepal?</div><div class="flip-back">Kathmandu</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">Capital of Sri Lanka?</div><div class="flip-back">Sri Jayawardenepura Kotte (official) / Colombo (commercial capital)</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HINDI
+════════════════════════════════════════════ -->
+<div class="subject-panel hin-theme" id="hindi">
+  <div class="subj-header">
+    <h1>📕 Hindi</h1>
+    <p>Exam: Monday, 22 December · पाठ 6 तवांग · विशेषण · क्रिया · शब्द भंडार</p>
+    <div class="subj-progress">
+      <div class="progress-bar"><div class="progress-fill" id="hin-prog" style="width:0%"></div></div>
+      <span id="hin-count">0 / 36 reviewed</span>
+    </div>
+  </div>
+
+  <div class="topic-section hin-theme" id="topic-hin-0">
+    <div class="topic-header" onclick="toggleTopic('hin',0)">
+      <div class="th-left">🏔️ पाठ 6 — तवांग (पोते का पत्र) <span class="count-badge">9 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('hin',0)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-hin-0">0 / 9 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">तवांग किस राज्य में है?</div><div class="flip-back">अरुणाचल प्रदेश</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">तवांग की विशेषता क्या है?</div><div class="flip-back">भारत में सबसे पहले सूर्योदय होता है</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">मोनपा जनजाति के घर कैसे होते हैं?</div><div class="flip-back">पत्थर और लकड़ी के, छत ढलवाँ (बर्फ गिरने के कारण)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">गोम्पा क्या है?</div><div class="flip-back">बौद्ध मठ (Buddhist monastery)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">लोसार त्योहार क्या है?</div><div class="flip-back">तिब्बती नव वर्ष — गोम्पे में मनाते हैं</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">लामा कौन होते हैं?</div><div class="flip-back">बौद्ध भिक्षु जो गोम्पे में धर्मग्रंथ पढ़ते हैं</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">मोनपा महिलाएँ क्या पहनती हैं?</div><div class="flip-back">कमर के चारों ओर एक बड़ा कपड़ा (पारंपरिक वेशभूषा)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">पत्र किसने लिखा और किसे?</div><div class="flip-back">मानु ने अपने दादाजी को लिखा</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">तवांग में कब बर्फ पड़ती है?</div><div class="flip-back">दिसंबर से अप्रैल तक</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section hin-theme" id="topic-hin-1">
+    <div class="topic-header" onclick="toggleTopic('hin',1)">
+      <div class="th-left">🔤 विशेषण (Adjectives) <span class="count-badge">8 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('hin',1)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-hin-1">0 / 8 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विशेषण किसे कहते हैं?</div><div class="flip-back">जो शब्द संज्ञा या सर्वनाम की विशेषता बताते हैं</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विशेष्य किसे कहते हैं?</div><div class="flip-back">जिस संज्ञा की विशेषता बताई जाए (e.g. नीला आकाश में 'आकाश')</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">गुणवाचक विशेषण — उदाहरण</div><div class="flip-back">दयालु, लाल, नीला, गोल, सुंदर (quality / colour / shape)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">संख्यावाचक विशेषण — उदाहरण</div><div class="flip-back">तीन, कुछ, दस, सभी, पहला (number)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">परिमाणवाचक विशेषण — उदाहरण</div><div class="flip-back">दो किलो, थोड़ा, बहुत, कम (quantity / measure)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">सार्वनामिक विशेषण — उदाहरण</div><div class="flip-back">वह, यह, कोई — pronoun used as adjective before a noun</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">'नीला आकाश' में विशेषण का प्रकार?</div><div class="flip-back">गुणवाचक (colour)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">'तीन बच्चे' में विशेषण का प्रकार?</div><div class="flip-back">संख्यावाचक</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section hin-theme" id="topic-hin-2">
+    <div class="topic-header" onclick="toggleTopic('hin',2)">
+      <div class="th-left">⚡ क्रिया (Verbs) <span class="count-badge">7 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('hin',2)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-hin-2">0 / 7 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">क्रिया किसे कहते हैं?</div><div class="flip-back">जो शब्द किसी कार्य का करना या होना बताते हैं</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">धातु किसे कहते हैं?</div><div class="flip-back">क्रिया का मूल रूप — खा, पी, चल, दौड़</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">सामान्य रूप कैसे बनता है?</div><div class="flip-back">धातु + ना — खाना, पीना, चलना, दौड़ना</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">सकर्मक क्रिया क्या है?</div><div class="flip-back">जिसमें कर्म (object) हो — "क्या" या "किसको" पूछ सकते हैं</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">अकर्मक क्रिया क्या है?</div><div class="flip-back">जिसमें कर्म न हो — "क्या" नहीं पूछ सकते</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"लड़का दौड़ रहा था" — क्रिया का प्रकार?</div><div class="flip-back">अकर्मक (कोई object नहीं)</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">"उमा ने गाय को घास खिलाई" — क्रिया का प्रकार?</div><div class="flip-back">सकर्मक (object = गाय को घास)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section hin-theme" id="topic-hin-3">
+    <div class="topic-header" onclick="toggleTopic('hin',3)">
+      <div class="th-left">📚 शब्द भंडार <span class="count-badge">12 cards</span></div>
+      <div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();showAll('hin',3)">Show All</button><span class="arrow">▼</span></div>
+    </div>
+    <div class="topic-body">
+      <div class="topic-prog" id="tp-hin-3">0 / 12 reviewed</div>
+      <div class="cards-grid">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">दिन और दीन में अंतर?</div><div class="flip-back">दिन = day; दीन = poor / needy</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">कान और काण में अंतर?</div><div class="flip-back">कान = ear; काण = one-eyed / squinting</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">जो पढ़ा-लिखा न हो — एक शब्द</div><div class="flip-back">निरक्षर</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">जो कभी न मरे — एक शब्द</div><div class="flip-back">अमर</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">जो देखा न जा सके — एक शब्द</div><div class="flip-back">अदृश्य</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">जो सब कुछ जानता हो — एक शब्द</div><div class="flip-back">सर्वज्ञ</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — सुबह</div><div class="flip-back">शाम</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — प्रकाश</div><div class="flip-back">अंधकार</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — सच</div><div class="flip-back">झूठ</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — जीवन</div><div class="flip-back">मृत्यु</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — मीठा</div><div class="flip-back">कड़वा</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front">विलोम — लाभ</div><div class="flip-back">हानि</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div><!-- end flex col -->
+</div><!-- end app -->
+
+<script>
+// ── subject data ──
+const subjects = {
+  science: { key:'sci', total:50 },
+  english: { key:'eng', total:26 },
+  marathi: { key:'mar', total:31 },
+  math:    { key:'mat', total:35 },
+  sst:     { key:'sst', total:27 },
+  hindi:   { key:'hin', total:36 }
+};
+
+// track reviewed per card (using index in document order)
+const reviewed = new Set();
+
+function switchSubject(id, btn) {
+  document.querySelectorAll('.subject-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sub-btn,.mobile-tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.background = '';
+    b.style.color = '';
+  });
+  if (btn) {
+    btn.classList.add('active');
+    // also activate matching buttons in both nav contexts
+    document.querySelectorAll(`[onclick*="'${id}'"]`).forEach(b => b.classList.add('active'));
+  }
+  // update css var for focus ring
+  const s = subjects[id];
+  if (s) document.documentElement.style.setProperty('--accent', `var(--${s.key})`);
+}
+
+function toggleTopic(subj, idx) {
+  const sec = document.getElementById(`topic-${subj}-${idx}`);
+  sec.classList.toggle('collapsed');
+}
+
+function showAll(subj, idx) {
+  const sec = document.getElementById(`topic-${subj}-${idx}`);
+  const cards = sec.querySelectorAll('.flip-card');
+  const allFlipped = [...cards].every(c => c.classList.contains('flipped'));
+  cards.forEach(c => {
+    if (allFlipped) c.classList.remove('flipped');
+    else c.classList.add('flipped');
+  });
+  // update button label
+  const btn = sec.querySelector('.toggle-btn');
+  btn.textContent = allFlipped ? 'Show All' : 'Hide All';
+}
+
+function flipCard(card) {
+  card.classList.toggle('flipped');
+  // mark reviewed on first flip
+  const id = card.dataset.cid;
+  if (!reviewed.has(id)) {
+    reviewed.add(id);
+    card.classList.add('reviewed');
+    updateProgress(card);
+  }
+}
+
+function updateProgress(card) {
+  // find parent subject panel
+  const panel = card.closest('.subject-panel');
+  if (!panel) return;
+  const id = panel.id;
+  const s = subjects[id];
+  if (!s) return;
+  const total = panel.querySelectorAll('.flip-card').length;
+  const done  = panel.querySelectorAll('.flip-card.reviewed').length;
+  const pct   = Math.round(done/total*100);
+  const fill  = document.getElementById(`${s.key}-prog`);
+  const label = document.getElementById(`${s.key}-count`);
+  if (fill)  fill.style.width = pct+'%';
+  if (label) label.textContent = `${done} / ${total} reviewed`;
+
+  // topic-level progress
+  const topicBody = card.closest('.topic-body');
+  if (topicBody) {
+    const tTotal = topicBody.querySelectorAll('.flip-card').length;
+    const tDone  = topicBody.querySelectorAll('.flip-card.reviewed').length;
+    const tProg  = topicBody.querySelector('[id^="tp-"]');
+    if (tProg) tProg.textContent = `${tDone} / ${tTotal} reviewed`;
+  }
+}
+
+// assign unique IDs and wire events
+let cidCounter = 0;
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.dataset.cid = `c${cidCounter++}`;
+  card.addEventListener('click', () => flipCard(card));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(card); }
+  });
+});
+
+// default: show Science
+switchSubject('science', document.querySelector('.sub-btn.active'));
+</script>
+</body>
+</html>
