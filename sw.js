@@ -6,6 +6,7 @@ const SHELL = [
   '/index.html',
   '/flashcards.html',
   '/diagrams.html',
+  '/poems.html',
 ];
 
 // Cache-on-first-use strategy for everything else (PDFs, PPTX, XLSX)

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poems — Grade 5 Vol 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F172A;--navy2:#1E293B;--navy3:#334155;
+  --teal:#1F7A8C;--lt-teal:#E0F4F8;
+  --orange:#E65100;--lt-orange:#FFF3E0;
+  --gold:#F59E0B;--rose:#F43F5E;--cyan:#06B6D4;
+  --green:#22C55E;--violet:#8B5CF6;--pink:#EC4899;
+  --text:#E2E8F0;--muted:#94A3B8;--white:#fff;
+}
+
+html{scroll-snap-type:y mandatory;overflow-y:scroll;height:100%}
+body{background:var(--navy);color:var(--text);font-family:'Nunito','Trebuchet MS',system-ui,sans-serif;font-size:16px;min-height:100%}
+
+/* ── NAV ── */
+.top-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(15,23,42,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid #334155;
+  display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.top-nav::-webkit-scrollbar{display:none}
+.nav-home{color:var(--muted);text-decoration:none;font-size:.8rem;white-space:nowrap;flex-shrink:0}
+.nav-home:hover{color:var(--white)}
+.nav-sep{color:var(--navy3);flex-shrink:0}
+.nav-pill{
+  padding:.3rem .85rem;border-radius:20px;font-size:.78rem;font-weight:600;
+  text-decoration:none;white-space:nowrap;flex-shrink:0;border:none;cursor:pointer;
+  transition:opacity .15s;
+}
+.nav-pill:hover{opacity:.8}
+.pill-dreams{background:var(--teal);color:#fff}
+.pill-pomegranate{background:#9333EA;color:#fff}
+.pill-marathi{background:var(--orange);color:#fff}
+.pill-devices{background:#1E293B;color:var(--gold);border:1px solid #334155}
+
+/* ── SECTION ── */
+.poem-section{
+  scroll-snap-align:start;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:5rem 1rem 3rem;
+}
+
+/* ── POEM CARD ── */
+.poem-card{
+  width:100%;max-width:780px;
+  background:var(--navy2);border-radius:16px;
+  box-shadow:0 0 60px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.card-top{padding:1.4rem 1.6rem 1rem}
+.poem-subject{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:.35rem;
+}
+.poem-title{font-family:'Nunito',sans-serif;font-size:1.8rem;font-weight:800;line-height:1.1;margin-bottom:.2rem}
+.poem-author{font-size:.9rem;color:var(--muted);font-style:italic;margin-bottom:1rem;font-family:'Lora',Georgia,serif}
+
+/* device legend */
+.device-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.legend-chip{
+  font-size:.7rem;font-weight:700;padding:.2rem .65rem;border-radius:12px;
+  border:none;cursor:pointer;transition:.15s;
+  text-transform:uppercase;letter-spacing:.04em;
+}
+.legend-chip:hover{opacity:.75}
+.chip-metaphor  {background:rgba(244,63,94,.15);color:var(--rose);border:1px solid rgba(244,63,94,.3)}
+.chip-simile    {background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.3)}
+.chip-person    {background:rgba(6,182,212,.15);color:var(--cyan);border:1px solid rgba(6,182,212,.3)}
+.chip-alliter   {background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.chip-repetition{background:rgba(139,92,246,.15);color:var(--violet);border:1px solid rgba(139,92,246,.3)}
+.chip-imagery   {background:rgba(236,72,153,.15);color:var(--pink);border:1px solid rgba(236,72,153,.3)}
+
+/* poem body */
+.poem-body{
+  font-family:'Lora',Georgia,'Times New Roman',serif;
+  font-size:1.2rem;line-height:2.2;
+  padding:0 1.6rem 1rem;
+  border-left:3px solid #334155;margin:0 1.6rem 1.4rem;
+}
+.stanza{margin-bottom:1.4rem}
+.stanza:last-child{margin-bottom:0}
+
+/* highlighted device spans */
+[data-device]{cursor:pointer;position:relative;border-radius:3px;padding:0 2px}
+.hl-metaphor  {border-bottom:2px solid var(--rose);  color:inherit}
+.hl-simile    {border-bottom:2px solid var(--gold);  color:inherit}
+.hl-person    {border-bottom:2px solid var(--cyan);  color:inherit}
+.hl-alliter   {border-bottom:2px solid var(--green); color:inherit}
+.hl-repetition{border-bottom:2px solid var(--violet);color:inherit}
+.hl-imagery   {border-bottom:2px dashed var(--pink); color:inherit}
+
+/* tooltip */
+.tooltip{
+  display:none;position:fixed;z-index:200;
+  background:#1E293B;border:1px solid #475569;
+  color:var(--text);font-family:'Nunito',sans-serif;
+  font-size:.88rem;line-height:1.5;border-radius:8px;
+  padding:.5rem .8rem;max-width:260px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;
+}
+.tooltip.visible{display:block}
+.tooltip-type{font-weight:700;margin-bottom:.2rem}
+
+/* analysis panels */
+.analysis-tabs{display:flex;gap:0;border-bottom:1px solid #334155;padding:0 1.6rem}
+.atab{
+  padding:.55rem 1rem;font-size:.85rem;font-weight:700;
+  font-family:'Nunito',sans-serif;
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.atab.active{color:var(--white);border-bottom-color:currentColor}
+.atab-meaning.active{color:var(--gold)}
+.atab-analysis.active{color:var(--cyan)}
+.atab-exam.active{color:var(--rose)}
+
+.apanel{display:none;padding:1.2rem 1.6rem 1.6rem;font-size:1rem;line-height:1.65}
+.apanel.active{display:block}
+
+.meaning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.5rem}
+.meaning-item{background:#0F172A;border-radius:8px;padding:.5rem .75rem}
+.meaning-word{font-weight:700;font-size:.88rem;color:var(--gold)}
+.meaning-def{font-size:.82rem;color:var(--muted);margin-top:.1rem;line-height:1.5}
+
+.device-row{display:flex;gap:.5rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid #1E293B}
+.device-row:last-child{border-bottom:none}
+.device-quote{font-family:'Lora',Georgia,serif;font-style:italic;flex:1;font-size:.9rem;color:var(--text);line-height:1.5}
+.device-tag{font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:8px;white-space:nowrap;flex-shrink:0}
+.dtag-metaphor  {background:rgba(244,63,94,.2);color:var(--rose)}
+.dtag-simile    {background:rgba(245,158,11,.2);color:var(--gold)}
+.dtag-person    {background:rgba(6,182,212,.2);color:var(--cyan)}
+.dtag-alliter   {background:rgba(34,197,94,.2);color:var(--green)}
+.dtag-repetition{background:rgba(139,92,246,.2);color:var(--violet)}
+.dtag-imagery   {background:rgba(236,72,153,.2);color:var(--pink)}
+
+.theme-box{
+  background:#0F172A;border-left:3px solid var(--cyan);
+  border-radius:8px;padding:.75rem 1rem;margin-bottom:.8rem;
+  font-size:.95rem;line-height:1.65;font-family:'Nunito',sans-serif;
+}
+.theme-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);margin-bottom:.25rem;font-family:'Nunito',sans-serif}
+
+.exam-q{padding:.6rem 0;border-bottom:1px solid #1E293B}
+.exam-q:last-child{border-bottom:none}
+.exam-q-text{font-size:.9rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;font-family:'Nunito',sans-serif}
+.exam-q-text::after{content:'▾';color:var(--muted);flex-shrink:0}
+.exam-q-text.open::after{content:'▴'}
+.exam-ans{
+  display:none;font-size:.88rem;color:var(--muted);
+  margin-top:.35rem;padding-left:.8rem;line-height:1.65;
+  border-left:2px solid #334155;font-family:'Nunito',sans-serif;
+}
+.exam-ans.visible{display:block}
+
+/* Marathi table */
+.nature-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.nature-table th{background:#0F172A;color:var(--orange);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .75rem;text-align:left}
+.nature-table td{padding:.4rem .75rem;border-bottom:1px solid #334155}
+.nature-table tr:last-child td{border-bottom:none}
+.nature-table td:first-child{color:var(--gold);font-family:Georgia,serif;font-size:.95rem}
+
+/* light mode toggle */
+.theme-toggle{
+  margin-left:auto;flex-shrink:0;background:none;border:1px solid #334155;
+  color:var(--muted);border-radius:20px;padding:.25rem .75rem;
+  font-size:.75rem;cursor:pointer;white-space:nowrap;
+}
+
+/* light mode */
+body.light{
+  background:#F8FAFC;color:#1E293B;
+  --navy2:#fff;--navy3:#E2E8F0;--text:#1E293B;--muted:#64748B;
+}
+body.light .poem-card{box-shadow:0 2px 24px rgba(0,0,0,.12)}
+body.light .meaning-item,body.light .theme-box,body.light .exam-q{background:#F1F5F9}
+body.light .top-nav{background:rgba(248,250,252,.95);border-bottom-color:#E2E8F0}
+
+/* Figurative devices reference */
+.devices-section{
+  scroll-snap-align:start;min-height:100vh;
+  padding:5rem 1rem 3rem;display:flex;flex-direction:column;align-items:center;
+}
+.devices-card{width:100%;max-width:780px;background:var(--navy2);border-radius:16px;padding:1.6rem;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem}
+.dev-item{background:#0F172A;border-radius:10px;padding:1rem}
+.dev-name{font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.3rem}
+.dev-def{font-family:'Nunito',sans-serif;font-size:.88rem;color:var(--muted);margin-bottom:.5rem;line-height:1.65}
+.dev-ex{font-family:'Lora',Georgia,serif;font-style:italic;font-size:.9rem;border-left:2px solid currentColor;padding-left:.6rem;line-height:1.6}
+
+@media(max-width:500px){
+  .poem-body{font-size:1rem;padding:0 1rem 1rem;margin:0 1rem 1rem}
+  .card-top{padding:1rem}
+  .poem-title{font-size:1.4rem}
+  .analysis-tabs{padding:0 1rem}
+  .apanel{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <a class="nav-home" href="index.html">← Overview</a>
+  <span class="nav-sep">|</span>
+  <a class="nav-pill pill-dreams" href="#dreams">Dreams</a>
+  <a class="nav-pill pill-pomegranate" href="#pomegranate">How to Cut a Pomegranate</a>
+  <a class="nav-pill pill-marathi" href="#marathi">कोणापासून काय घ्यावे?</a>
+  <a class="nav-pill pill-devices" href="#devices">📚 Devices Reference</a>
+  <button class="theme-toggle" onclick="document.body.classList.toggle('light')">☀ / 🌙</button>
+</nav>
+
+<!-- TOOLTIP (global) -->
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-type" id="tt-type"></div>
+  <div id="tt-body"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     POEM 1 — DREAMS (Langston Hughes)
+═══════════════════════════════════════════ -->
+<section class="poem-section" id="dreams">
+<div class="poem-card">
+  <div class="card-top">
+    <div class="poem-subject" style="color:var(--teal)">📗 English · Unit 3 — Poetry</div>
+    <h1 class="poem-title">Dreams</h1>
+    <div class="poem-author">Langston Hughes</div>
+    <div class="device-legend">
+      <span class="legend-chip chip-metaphor">Metaphor</span>
+      <span class="legend-chip chip-repetition">Repetition</span>
+      <span class="legend-chip chip-imagery">Imagery</span>
+    </div>
+  </div>
+
+  <div class="poem-body">
+    <div class="stanza">
+      <p><span class="hl-repetition" data-device="Repetition|'Hold fast to dreams' appears in both stanzas — creates urgency and reinforces the poem's core message">Hold fast to dreams</span></p>
+      <p>For if dreams die</p>
+      <p>Life is <span class="hl-metaphor" data-device="Metaphor|Life is directly compared to a broken-winged bird — without dreams, life cannot soar or rise">a <span class="hl-imagery" data-device="Imagery|A broken-winged bird evokes helplessness, sadness — something that should fly but cannot">broken-winged bird</span></span></p>
+      <p>That cannot fly.</p>
+    </div>
+    <div class="stanza">
+      <p><span class="hl-repetition" data-device="Repetition|Same opening line repeated — commands the reader, stresses importance">Hold fast to dreams</span></p>
+      <p>For when dreams go</p>
+      <p>Life is <span class="hl-metaphor" data-device="Metaphor|Life = a barren field. Without dreams, life becomes unproductive, lifeless, frozen">a <span class="hl-imagery" data-device="Imagery|A barren field frozen with snow — nothing can grow. Cold, desolate, hopeless — powerful contrast to what dreams could bring">barren field<br>&nbsp;&nbsp;Frozen with snow.</span></span></p>
+    </div>
+  </div>
+
+  <div class="analysis-tabs">
+    <button class="atab atab-meaning active" onclick="switchTab(this,'meanings-dreams')">Word Meanings</button>
+    <button class="atab atab-analysis" onclick="switchTab(this,'analysis-dreams')">Literary Devices</button>
+    <button class="atab atab-exam" onclick="switchTab(this,'exam-dreams')">Exam Questions</button>
+  </div>
+
+  <div id="meanings-dreams" class="apanel active">
+    <div class="meaning-grid">
+      <div class="meaning-item"><div class="meaning-word">hold fast</div><div class="meaning-def">grip tightly; never let go</div></div>
+      <div class="meaning-item"><div class="meaning-word">barren</div><div class="meaning-def">empty, infertile; nothing can grow</div></div>
+      <div class="meaning-item"><div class="meaning-word">broken-winged</div><div class="meaning-def">injured; unable to function properly</div></div>
+      <div class="meaning-item"><div class="meaning-word">frozen</div><div class="meaning-def">motionless, lifeless, cold — no hope</div></div>
+      <div class="meaning-item"><div class="meaning-word">rhyme scheme</div><div class="meaning-def">ABCB — lines 2 &amp; 4 rhyme (die/fly, go/snow)</div></div>
+    </div>
+    <div class="theme-box" style="margin-top:1rem">
+      <div class="theme-label">Central Theme</div>
+      Never give up on your dreams. Without dreams, life becomes helpless and hopeless — like a bird that cannot fly or a frozen field where nothing grows. Dreams give life meaning, direction and energy.
+    </div>
+  </div>
+
+  <div id="analysis-dreams" class="apanel">
+    <div class="device-row"><div class="device-quote">"Life is a broken-winged bird / That cannot fly"</div><span class="device-tag dtag-metaphor">Metaphor</span></div>
+    <div class="device-row"><div class="device-quote">"Life is a barren field / Frozen with snow"</div><span class="device-tag dtag-metaphor">Metaphor</span></div>
+    <div class="device-row"><div class="device-quote">"Hold fast to dreams" (appears twice)</div><span class="device-tag dtag-repetition">Repetition</span></div>
+    <div class="device-row"><div class="device-quote">"broken-winged bird", "barren field frozen with snow"</div><span class="device-tag dtag-imagery">Imagery</span></div>
+    <div class="device-row"><div class="device-quote">die / fly &nbsp;·&nbsp; go / snow</div><span class="device-tag dtag-alliter" style="background:rgba(99,102,241,.2);color:#818CF8">Rhyme ABCB</span></div>
+    <div class="theme-box" style="margin-top:.8rem">
+      <div class="theme-label">📌 Why two metaphors?</div>
+      Stanza 1's bird = freedom lost. Stanza 2's frozen field = complete barrenness. Together they escalate: first you lose the ability to rise, then nothing can grow at all. The progression intensifies the warning.
+    </div>
+  </div>
+
+  <div id="exam-dreams" class="apanel">
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">1. Name two metaphors from the poem with line references.</div><div class="exam-ans">(i) "Life is a broken-winged bird that cannot fly" — life without dreams compared to a crippled bird. (ii) "Life is a barren field frozen with snow" — life without dreams compared to a frozen, lifeless field.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">2. What does "Hold fast to dreams" repeated twice suggest?</div><div class="exam-ans">It is a Repetition device. Repeating the command creates urgency and stresses the importance of never letting go of your dreams — the poet feels strongly that this is essential advice.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">3. What does "barren field frozen with snow" suggest about a life without dreams?</div><div class="exam-ans">A barren field is infertile — nothing can grow. Snow freezes it further, making it motionless and cold. The image suggests that without dreams, life becomes completely unproductive, cold, and without hope or growth.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">4. What is the central message / theme of the poem?</div><div class="exam-ans">The central message is: never give up your dreams. Dreams are what give life purpose and the ability to rise. Without dreams, life is broken and lifeless.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">5. What is the rhyme scheme of the poem? Give an example.</div><div class="exam-ans">ABCB — lines 2 and 4 of each stanza rhyme. Example: "die" (line 2) rhymes with "fly" (line 4). Second stanza: "go" rhymes with "snow".</div></div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     POEM 2 — HOW TO CUT A POMEGRANATE
+═══════════════════════════════════════════ -->
+<section class="poem-section" id="pomegranate">
+<div class="poem-card">
+  <div class="card-top">
+    <div class="poem-subject" style="color:#A855F7">📗 English · Unit 3 — Poetry</div>
+    <h1 class="poem-title">How to Cut a Pomegranate</h1>
+    <div class="poem-author">Imtiaz Dharker</div>
+    <div class="device-legend">
+      <span class="legend-chip chip-metaphor">Metaphor</span>
+      <span class="legend-chip chip-person">Personification</span>
+      <span class="legend-chip chip-repetition">Repetition</span>
+      <span class="legend-chip chip-alliter">Alliteration</span>
+      <span class="legend-chip chip-simile">Simile</span>
+    </div>
+  </div>
+
+  <div class="poem-body">
+    <div class="stanza">
+      <p>"<span class="hl-repetition" data-device="Repetition|'Never cut' repeated — creates rhythm; the father's emphatic instruction">Never cut</span> a pomegranate</p>
+      <p>through the heart.</p>
+      <p>It will weep blood.</p>
+      <p>Treat it delicately, with respect."</p>
+    </div>
+    <div class="stanza">
+      <p>Just <span class="hl-alliter" data-device="Alliteration|Repetition of the 's' sound: 'slit', 'skin' — soft sound mirrors the delicate action">slit</span> the upper <span class="hl-alliter" data-device="Alliteration|'s' sound continues — alliteration throughout the instruction">skin</span></p>
+      <p>and <span class="hl-alliter" data-device="Alliteration|'t' sound: 'to tumble' — repetition creates gentle rhythm">to tumble</span> out those seeds.</p>
+      <p><span class="hl-metaphor" data-device="Metaphor|Seeds compared to jewels — emphasises their beauty, value and preciousness">Each one a jewel</span>,</p>
+      <p><span class="hl-metaphor" data-device="Metaphor|Seeds = crystals — reinforces their clarity, perfection, preciousness">ruby, garnet, a</span></p>
+      <p><span class="hl-metaphor" data-device="Metaphor|Inside of pomegranate compared to a universe — vast, beautiful, full of wonders hidden inside">whole universe</span></p>
+      <p>in a <span class="hl-metaphor" data-device="Metaphor|The pomegranate is 'this magic fruit' — extraordinary despite looking ordinary outside">magic fruit</span>.</p>
+    </div>
+    <div class="stanza">
+      <p><span class="hl-person" data-device="Personification|The pomegranate 'reminds' — a human quality; it speaks to memory and emotion">Pomegranate reminds</span> me</p>
+      <p>of <span class="hl-imagery" data-device="Imagery|Red juice = blood; connects the pomegranate to life, home, heritage — powerful emotional image">the colour of blood</span>,</p>
+      <p><span class="hl-metaphor" data-device="Metaphor|The juice 'tasted of gardens' — gardens represent home, belonging, culture; this is a metaphor for memory and homeland">the juice that tasted of gardens,</span></p>
+      <p>my teeth, <span class="hl-alliter" data-device="Alliteration|'my mouth' — 'm' sound soft and personal">my mouth</span>,</p>
+      <p><span class="hl-simile" data-device="Simile|'lit as if from inside' — using 'as if'; the pomegranate glows like a lantern, suggesting inner beauty and wonder">lit as if from inside.</span></p>
+    </div>
+    <div class="stanza">
+      <p>It <span class="hl-person" data-device="Personification|'it will weep blood' — the pomegranate weeps like a person; cutting it wrongly is like causing it pain">will weep blood</span>,</p>
+      <p>your fingers, <span class="hl-alliter" data-device="Alliteration|'my mouth' — repeated 'm' throughout the poem, intimate and sensory">my mouth</span>.</p>
+      <p>I didn't mind. I had never seen</p>
+      <p><span class="hl-metaphor" data-device="Metaphor|Pomegranate = home. It carries the memory of a place that was once home — most powerful metaphor in the poem, revealed at the end">anything more like home.</span></p>
+    </div>
+  </div>
+
+  <div class="analysis-tabs">
+    <button class="atab atab-meaning active" onclick="switchTab(this,'meanings-pom')">Word Meanings</button>
+    <button class="atab atab-analysis" onclick="switchTab(this,'analysis-pom')">Literary Devices</button>
+    <button class="atab atab-exam" onclick="switchTab(this,'exam-pom')">Exam Questions</button>
+  </div>
+
+  <div id="meanings-pom" class="apanel active">
+    <div class="meaning-grid">
+      <div class="meaning-item"><div class="meaning-word">jewel / ruby / garnet</div><div class="meaning-def">precious gemstones — seeds compared to gems for their beauty</div></div>
+      <div class="meaning-item"><div class="meaning-word">lustrous</div><div class="meaning-def">shining, gleaming with a soft glow</div></div>
+      <div class="meaning-item"><div class="meaning-word">delicately</div><div class="meaning-def">gently, with great care</div></div>
+      <div class="meaning-item"><div class="meaning-word">garnet / crimson</div><div class="meaning-def">deep red colours — intensify the importance of red in the poem</div></div>
+      <div class="meaning-item"><div class="meaning-word">narrator</div><div class="meaning-def">the person telling the poem — the daughter/speaker</div></div>
+    </div>
+    <div class="theme-box" style="margin-top:1rem">
+      <div class="theme-label">Central Theme</div>
+      Hidden beauty — like the pomegranate, things that look ordinary outside contain extraordinary beauty inside. The poem is also about memory, home and cultural heritage — the fruit reminds the narrator of a place they came from.
+    </div>
+    <div class="theme-box" style="margin-top:.6rem;border-left-color:var(--rose)">
+      <div class="theme-label" style="color:var(--rose)">🔑 Key insight (Q&amp;A from school)</div>
+      First 2 verses = father's perspective (his instructions). The rest = narrator/daughter's perspective. When cut open, red juice spills = "it will weep blood." Words for red used: blood, garnet, ruby, crimson — all intensify the beauty and value of the colour.
+    </div>
+  </div>
+
+  <div id="analysis-pom" class="apanel">
+    <div class="device-row"><div class="device-quote">"Each seed a jewel" / "ruby, garnet" / "whole universe in a magic fruit"</div><span class="device-tag dtag-metaphor">Metaphor</span></div>
+    <div class="device-row"><div class="device-quote">"It will weep blood" / "Pomegranate reminds me" / "Treat it delicately"</div><span class="device-tag dtag-person">Personification</span></div>
+    <div class="device-row"><div class="device-quote">"Never cut…never cut" / "each fruit…each seed" / "than…than" / "my fingers my mouth"</div><span class="device-tag dtag-repetition">Repetition</span></div>
+    <div class="device-row"><div class="device-quote">"will weep" (w) · "to tumble" (t) · "slit the skin" (s) · "my mouth" (m)</div><span class="device-tag dtag-alliter">Alliteration</span></div>
+    <div class="device-row"><div class="device-quote">"lit as if from inside" — using 'as if'</div><span class="device-tag dtag-simile">Simile</span></div>
+    <div class="device-row"><div class="device-quote">"the juice that tasted of gardens…anything more like home"</div><span class="device-tag dtag-imagery">Imagery / Memory</span></div>
+  </div>
+
+  <div id="exam-pom" class="apanel">
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">1. Name two metaphors showing the pomegranate's beauty.</div><div class="exam-ans">(i) "Each seed a jewel" — seeds compared to precious gems. (ii) "whole universe in a magic fruit" — the inside of the pomegranate is compared to an entire universe, suggesting infinite hidden beauty.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">2. Find one example of personification. What effect does it create?</div><div class="exam-ans">"It will weep blood" — the pomegranate is given human quality of crying. This shows how precious the fruit is — cutting it wrongly is like hurting a living being. It also makes the red juice more vivid and emotional.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">3. What does "lit as if from inside" tell us about the pomegranate?</div><div class="exam-ans">This is a simile using 'as if'. It suggests the pomegranate glows with an inner light — like a lamp. It tells us the fruit has extraordinary, hidden beauty that only becomes visible when you open it properly.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">4. What is the central theme of the poem?</div><div class="exam-ans">Hidden beauty and memory. The pomegranate looks ordinary outside but holds extraordinary beauty inside. The poem is also about home — the fruit carries the narrator's memories of a homeland, reminding them of where they came from.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">5. Why does the poet use so many words for the colour red?</div><div class="exam-ans">Blood, garnet, ruby, crimson — all intensify the importance and beauty of the colour. Red represents life, passion, and the richness of the culture the fruit comes from. The repetition of red imagery makes the pomegranate feel precious and deeply meaningful.</div></div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     POEM 3 — कोणापासून काय घ्यावे? (Marathi)
+═══════════════════════════════════════════ -->
+<section class="poem-section" id="marathi">
+<div class="poem-card">
+  <div class="card-top">
+    <div class="poem-subject" style="color:var(--orange)">📙 Marathi · पाठ 8 — कविता</div>
+    <h1 class="poem-title" style="font-family:Georgia,serif">कोणापासून काय घ्यावे?</h1>
+    <div class="poem-author">निलम माणगावे</div>
+    <div class="device-legend">
+      <span class="legend-chip chip-person">Personification</span>
+      <span class="legend-chip chip-imagery">Imagery</span>
+      <span class="legend-chip chip-repetition">Repetition</span>
+      <span class="legend-chip chip-alliter" style="background:rgba(245,158,11,.15);color:#FBBF24;border-color:rgba(245,158,11,.3)">Rhyme / Laya</span>
+    </div>
+
+    <!-- Language toggle -->
+    <div style="display:flex;gap:.5rem;margin-top:.5rem">
+      <button class="legend-chip" style="background:rgba(230,81,0,.2);color:var(--orange);border:1px solid rgba(230,81,0,.3)" onclick="showLang('mr')">मराठी</button>
+      <button class="legend-chip" style="background:#1E293B;color:var(--muted);border:1px solid #334155" onclick="showLang('en')">English Meaning</button>
+    </div>
+  </div>
+
+  <div class="poem-body" id="poem-mr">
+    <div class="stanza">
+      <p><span class="hl-person" data-device="Personification|सूर्य (sun) is treated as a teacher who gives colour — human quality of giving/teaching given to nature">सूर्यापासून</span> रंग घेउया / <span class="hl-person" data-device="Personification|Moon gives peace — calmness of moon personified as a gift it bestows">चंद्रापासून शांती</span>,</p>
+      <p><span class="hl-imagery" data-device="Imagery|'चमचमणाऱ्या' (twinkling/sparkling) — vivid sound-image of shining stars">चमचमणाऱ्या ताऱ्यापासून</span> / दिव्य घेउया <span class="hl-repetition" data-device="Repetition (Dwirukti)|'चमचम' is a dwirukti (reduplicated word) — creates sound imagery of sparkling">कांती</span>.</p>
+    </div>
+    <div class="stanza">
+      <p>फुलापासुनी गंध घेउया / कोकिळाठाकडून गाणे,</p>
+      <p><span class="hl-imagery" data-device="Imagery|'झुळझुळणाऱ्या' — the sound of a gurgling brook; onomatopoeia + dwirukti">झुळझुळणाऱ्या झऱ्यापासुनी</span> / घेऊ नवे तराणे.</p>
+    </div>
+    <div class="stanza">
+      <p>झाडापासून घेउ सावली / मातीपासून जगणे,</p>
+      <p><span class="hl-imagery" data-device="Imagery|'गडगडणाऱ्या' — the sound of thunder (dwirukti); rumbling clouds teaching life's rhythms">गडगडणाऱ्या ढगापासुनी</span> / घेउ जीवनगाणे.</p>
+    </div>
+    <div class="stanza">
+      <p>प्रभातकाळी एक शिकूया / जगवित जीव जगूया,</p>
+      <p>संध्यासमयी एक होउनी / सारे मित्र हसूया.</p>
+    </div>
+  </div>
+
+  <div class="poem-body" id="poem-en" style="display:none;font-size:1rem;color:var(--muted)">
+    <div class="stanza">
+      <p>From the sun let us take colour / From the moon, let us take peace,</p>
+      <p>From the twinkling stars above / Let us take divine radiance.</p>
+    </div>
+    <div class="stanza">
+      <p>From flowers, let us take fragrance / From the cuckoo, let us take song,</p>
+      <p>From the murmuring brook / Let us take a new melody.</p>
+    </div>
+    <div class="stanza">
+      <p>From trees, let us take shade / From the earth, let us take life,</p>
+      <p>From the rumbling clouds / Let us take the song of life.</p>
+    </div>
+    <div class="stanza">
+      <p>At dawn let us learn together / Living life, let us truly live,</p>
+      <p>At dusk, becoming one / Let all friends smile together.</p>
+    </div>
+  </div>
+
+  <div class="analysis-tabs">
+    <button class="atab atab-meaning active" onclick="switchTab(this,'meanings-mar')">शब्दार्थ</button>
+    <button class="atab atab-analysis" onclick="switchTab(this,'analysis-mar')">निसर्ग तक्ता</button>
+    <button class="atab atab-exam" onclick="switchTab(this,'exam-mar')">परीक्षा प्रश्न</button>
+  </div>
+
+  <div id="meanings-mar" class="apanel active">
+    <div class="meaning-grid">
+      <div class="meaning-item"><div class="meaning-word">कांती</div><div class="meaning-def">तेज / radiance / brightness</div></div>
+      <div class="meaning-item"><div class="meaning-word">प्रभातकाळ</div><div class="meaning-def">पहाट / dawn / early morning</div></div>
+      <div class="meaning-item"><div class="meaning-word">संध्यासमयी</div><div class="meaning-def">संध्याकाळी / at dusk / in the evening</div></div>
+      <div class="meaning-item"><div class="meaning-word">तराणे</div><div class="meaning-def">tune / melody / song</div></div>
+      <div class="meaning-item"><div class="meaning-word">जीवनगाणे</div><div class="meaning-def">the song of life / life's melody</div></div>
+      <div class="meaning-item"><div class="meaning-word">सावली</div><div class="meaning-def">shade / shadow</div></div>
+    </div>
+    <div style="margin-top:.8rem">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--orange);margin-bottom:.4rem">द्विरुक्ती शब्द (Reduplicated words — sound images)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+        <span style="background:#0F172A;padding:.3rem .6rem;border-radius:6px;font-size:.82rem">चमचम (sparkling)</span>
+        <span style="background:#0F172A;padding:.3rem .6rem;border-radius:6px;font-size:.82rem">झुळझुळ (gurgling)</span>
+        <span style="background:#0F172A;padding:.3rem .6rem;border-radius:6px;font-size:.82rem">गडगड (rumbling)</span>
+        <span style="background:#0F172A;padding:.3rem .6rem;border-radius:6px;font-size:.82rem">टपटप (dripping)</span>
+        <span style="background:#0F172A;padding:.3rem .6rem;border-radius:6px;font-size:.82rem">खळखळ (flowing)</span>
+      </div>
+    </div>
+    <div class="theme-box" style="margin-top:.8rem">
+      <div class="theme-label">कवितेचा विषय / Theme</div>
+      निसर्गातील प्रत्येक गोष्टीपासून काहीतरी शिकता येते. एकत्र राहणे आणि आनंदाने जगणे हाच संदेश. Every element of nature teaches us something — unity, learning, and joyful living is the message.
+    </div>
+  </div>
+
+  <div id="analysis-mar" class="apanel">
+    <table class="nature-table">
+      <tr><th>निसर्गातील घटक</th><th>काय घ्यावे</th><th>Meaning</th></tr>
+      <tr><td>सूर्य</td><td>रंग</td><td>colour</td></tr>
+      <tr><td>चंद्र</td><td>शांती</td><td>peace</td></tr>
+      <tr><td>तारा (चमचमणारा)</td><td>कांती</td><td>radiance / brightness</td></tr>
+      <tr><td>फूल</td><td>गंध</td><td>fragrance</td></tr>
+      <tr><td>कोकीळ</td><td>गाणे</td><td>song</td></tr>
+      <tr><td>झरा (झुळझुळणारा)</td><td>तराणे</td><td>melody / tune</td></tr>
+      <tr><td>झाड</td><td>सावली</td><td>shade</td></tr>
+      <tr><td>माती</td><td>जगणे</td><td>way of living</td></tr>
+      <tr><td>ढग (गडगडणारा)</td><td>जीवनगाणे</td><td>song of life</td></tr>
+    </table>
+  </div>
+
+  <div id="exam-mar" class="apanel">
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">1. कवितेची कवयित्री कोण?</div><div class="exam-ans">निलम माणगावे</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">2. सूर्यापासून काय घ्यावे?</div><div class="exam-ans">रंग</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">3. 'कांती' शब्दाचा अर्थ काय?</div><div class="exam-ans">तेज / brightness / radiance</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">4. कवितेतील कोणत्याही तीन द्विरुक्ती शब्द सांगा.</div><div class="exam-ans">चमचम (sparkling), झुळझुळ (gurgling), गडगड (rumbling)</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">5. कवितेतील प्रभातकाळ म्हणजे काय?</div><div class="exam-ans">पहाट / Dawn / Early morning</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">6. कवितेचा विषय / संदेश काय आहे?</div><div class="exam-ans">निसर्गातील प्रत्येक गोष्टीपासून काहीतरी शिकता येते. एकत्र राहणे आणि आनंदाने जगणे हाच कवितेचा संदेश आहे.</div></div>
+    <div class="exam-q"><div class="exam-q-text" onclick="toggleAns(this)">7. झऱ्यापासून काय घ्यावे?</div><div class="exam-ans">तराणे (नवे तराणे — a new melody)</div></div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FIGURATIVE DEVICES REFERENCE
+═══════════════════════════════════════════ -->
+<section class="devices-section" id="devices">
+<div class="devices-card">
+  <div class="poem-subject" style="color:var(--gold)">📚 Quick Reference</div>
+  <h2 style="font-size:1.5rem;font-weight:800;margin:.3rem 0 .2rem">Figurative Language Devices</h2>
+  <p style="font-size:.82rem;color:var(--muted)">Tap a card to see more examples from the poems</p>
+  <div class="dev-grid">
+
+    <div class="dev-item" style="border-left:3px solid var(--rose)">
+      <div class="dev-name" style="color:var(--rose)">Metaphor</div>
+      <div class="dev-def">A direct comparison — says something IS something else (no "like" or "as").</div>
+      <div class="dev-ex" style="border-color:var(--rose)">"Life is a broken-winged bird" · "Each seed a jewel" · "Time is money"</div>
+    </div>
+
+    <div class="dev-item" style="border-left:3px solid var(--gold)">
+      <div class="dev-name" style="color:var(--gold)">Simile</div>
+      <div class="dev-def">Comparison using "like" or "as". Easier to spot than metaphor.</div>
+      <div class="dev-ex" style="border-color:var(--gold)">"lit as if from inside" · "as brave as a lion" · "runs like the wind"</div>
+    </div>
+
+    <div class="dev-item" style="border-left:3px solid var(--cyan)">
+      <div class="dev-name" style="color:var(--cyan)">Personification</div>
+      <div class="dev-def">Giving human qualities to non-human things. Very common in poetry.</div>
+      <div class="dev-ex" style="border-color:var(--cyan)">"It will weep blood" · "सूर्यापासून रंग घेउया" · "The wind whispered"</div>
+    </div>
+
+    <div class="dev-item" style="border-left:3px solid var(--violet)">
+      <div class="dev-name" style="color:var(--violet)">Repetition</div>
+      <div class="dev-def">Repeating a word or phrase for emphasis, rhythm or emotional effect.</div>
+      <div class="dev-ex" style="border-color:var(--violet)">"Hold fast to dreams" (twice) · "Never cut…Never cut" · "each fruit…each seed"</div>
+    </div>
+
+    <div class="dev-item" style="border-left:3px solid var(--green)">
+      <div class="dev-name" style="color:var(--green)">Alliteration</div>
+      <div class="dev-def">Repetition of the same sound at the beginning of nearby words.</div>
+      <div class="dev-ex" style="border-color:var(--green)">"will weep" (w) · "slit the skin" (s) · "Peter Piper picked" (p)</div>
+    </div>
+
+    <div class="dev-item" style="border-left:3px solid var(--pink)">
+      <div class="dev-name" style="color:var(--pink)">Imagery</div>
+      <div class="dev-def">Language that creates vivid pictures, sounds, or feelings in the reader's mind.</div>
+      <div class="dev-ex" style="border-color:var(--pink)">"barren field frozen with snow" · "चमचमणाऱ्या ताऱ्यापासून" · "weep blood"</div>
+    </div>
+
+  </div>
+
+  <div class="theme-box" style="margin-top:1.2rem;border-color:var(--gold)">
+    <div class="theme-label" style="color:var(--gold)">💡 How to answer "identify the device" questions</div>
+    1. Quote the exact words. &nbsp;2. Name the device. &nbsp;3. Explain the effect/meaning.<br>
+    Example: <em>"Life is a broken-winged bird"</em> — Metaphor — life without dreams is compared to a bird that cannot fly, suggesting helplessness and the inability to achieve anything.
+  </div>
+
+  <div style="text-align:center;margin-top:1.5rem">
+    <a href="index.html" style="color:var(--muted);text-decoration:none;font-size:.8rem">← Back to Overview</a>
+    &nbsp;·&nbsp;
+    <a href="flashcards.html" style="color:var(--teal);text-decoration:none;font-size:.8rem">🃏 Flashcards</a>
+    &nbsp;·&nbsp;
+    <a href="diagrams.html" style="color:var(--gold);text-decoration:none;font-size:.8rem">🗺 Diagrams</a>
+  </div>
+</div>
+</section>
+
+<script>
+// Tab switching
+function switchTab(btn, panelId) {
+  const card = btn.closest('.poem-card');
+  card.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.apanel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// Exam Q toggle
+function toggleAns(el) {
+  el.classList.toggle('open');
+  const ans = el.nextElementSibling;
+  ans.classList.toggle('visible');
+}
+
+// Tooltip for highlighted spans
+const tooltip = document.getElementById('tooltip');
+const ttType = document.getElementById('tt-type');
+const ttBody = document.getElementById('tt-body');
+
+document.querySelectorAll('[data-device]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    const parts = el.dataset.device.split('|');
+    ttType.textContent = parts[0] || '';
+    ttBody.textContent = parts[1] || '';
+    tooltip.classList.add('visible');
+    // Position near element
+    const r = el.getBoundingClientRect();
+    let top = r.bottom + 8 + window.scrollY;
+    let left = Math.min(r.left, window.innerWidth - 280);
+    tooltip.style.top = top + 'px';
+    tooltip.style.left = Math.max(8, left) + 'px';
+  });
+});
+document.addEventListener('click', () => tooltip.classList.remove('visible'));
+
+// Marathi language toggle
+function showLang(lang) {
+  document.getElementById('poem-mr').style.display = lang === 'mr' ? '' : 'none';
+  document.getElementById('poem-en').style.display = lang === 'en' ? '' : 'none';
+}
+
+// Smooth scroll for nav pills
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
