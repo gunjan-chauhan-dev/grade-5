@@ -53,45 +53,95 @@ set_col_widths(ws1, [5, 28, 28, 38])
 
 r = 1
 hdr(ws1, r, 1, "मराठी - इयत्ता ५वी | Vol 2 पुनरावृत्ती", TEAL, size=14, colspan=4); rh(ws1, r, 36); r+=1
-hdr(ws1, r, 1, 'पाठ: "कोणापासून काय शिकावे?"', GREEN, size=12, colspan=4); rh(ws1, r, 30); r+=1
+hdr(ws1, r, 1, 'पाठ ८: "कोणापासून काय घ्यावे?" — निलम माणगावे', GREEN, size=12, colspan=4); rh(ws1, r, 30); r+=1
+
+# Full poem text
+hdr(ws1, r, 1, "संपूर्ण कविता (Full Poem)", PURPLE, colspan=4, size=11); rh(ws1, r, 28); r+=1
+poem_lines = (
+    "सूर्यापासून रंग घेउया / चंद्रापासून शांती,\n"
+    "चमचमणाऱ्या ताऱ्यापासून / दिव्य घेउया कांती.\n\n"
+    "फुलापासुनी गंध घेउया / कोकिळाठाकडून गाणे,\n"
+    "झुळझुळणाऱ्या झऱ्यापासुनी / घेऊ नवे तराणे.\n\n"
+    "झाडापासून घेउ सावली / मातीपासून जगणे,\n"
+    "गडगडणाऱ्या ढगापासुनी / घेउ जीवनगाणे.\n\n"
+    "प्रभातकाळी एक शिकूया / जगवित जीव जगूया,\n"
+    "संध्यासमयी एक होउनी / सारे मित्र हसूया."
+)
+c = ws1.cell(row=r, column=1, value=poem_lines)
+c.font = Font(bold=False, size=11, italic=True)
+c.fill = PatternFill("solid", fgColor=LIGHT_PURPLE)
+c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+ws1.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
+rh(ws1, r, 130); r+=1
+apply_border(ws1, r-1, 1, r-1, 4)
 
 # Theme box
+r+=1
 cell(ws1, r, 1, "मुख्य संदेश:", bg=LIGHT_GREEN, bold=True, size=10);
-cell(ws1, r, 2, "जगातील प्रत्येक गोष्टीपासून आपण काही ना काही शिकू शकतो।", bg=LIGHT_GREEN, colspan=3, size=10); rh(ws1, r, 36); r+=1
+cell(ws1, r, 2, "निसर्गातील प्रत्येक गोष्टीपासून आपण काहीतरी घेऊ शकतो — एकत्र राहूया, आनंदाने जगूया.", bg=LIGHT_GREEN, colspan=3, size=10); rh(ws1, r, 36); r+=1
 
 r+=1
 hdr(ws1, r, 1, "अ.क्र.", GREEN, size=10, color="FFFFFF");
-hdr(ws1, r, 2, "कोणापासून (From Whom/What)", GREEN, size=10);
-hdr(ws1, r, 3, "काय शिकावे (What to Learn)", GREEN, size=10);
-hdr(ws1, r, 4, "गुण / संदेश (Value / Message)", GREEN, size=10); rh(ws1, r, 30); r+=1
+hdr(ws1, r, 2, "निसर्गातील घटक (From Nature)", GREEN, size=10);
+hdr(ws1, r, 3, "काय घ्यावे (What to Take)", GREEN, size=10);
+hdr(ws1, r, 4, "भाव / अर्थ (Meaning)", GREEN, size=10); rh(ws1, r, 30); r+=1
 
 lessons = [
-    ("१", "खोडरबर (Eraser)", "चुका सुधारायला शिकावे", "चुकांपासून शिका आणि पुढे जा"),
-    ("२", "सैनिक (Soldier)", "धैर्य व देशभक्ती शिकावी", "धैर्य (Courage), देशभक्ती (Patriotism), बलिदान (Sacrifice)"),
-    ("३", "मेणबत्ती (Candle)", "परोपकार शिकावा", "स्वतः जळून दुसऱ्यांना प्रकाश देते – निःस्वार्थीपणा"),
-    ("४", "झाड (Tree)", "उदारता शिकावी", "सावली, फळे विनाशुल्क देते – उदारता (Generosity)"),
-    ("५", "घड्याळ (Clock)", "वेळेचे महत्त्व शिकावे", "वेळ व्यवस्थापन, शिस्त (Punctuality)"),
-    ("६", "नदी (River)", "निरंतर प्रवास शिकावा", "अडथळ्यांवर मात करून पुढे जाणे – चिकाटी (Persistence)"),
-    ("७", "शेतकरी (Farmer)", "कष्ट व संयम शिकावे", "मेहनत (Hard work), संयम (Patience)"),
-    ("८", "आई (Mother)", "प्रेम व त्याग शिकावे", "निःस्वार्थ प्रेम, काळजी, बलिदान (Love & Sacrifice)"),
+    ("१", "सूर्य (Sun)", "रंग (Colour)", "जीवनात रंग/चैतन्य आणणे"),
+    ("२", "चंद्र (Moon)", "शांती (Peace)", "मनाची शांतता"),
+    ("३", "तारा (Star)", "कांती/तेज (Brightness)", "तेजस्वी व चमकदार बनणे"),
+    ("४", "फूल (Flower)", "गंध (Fragrance)", "सुगंध / चांगुलपणा पसरवणे"),
+    ("५", "कोकीळ (Cuckoo)", "गाणे (Song)", "आनंद व सुर"),
+    ("६", "झरा (Stream)", "तराणे (New Tune)", "निरंतर वाहणे, नवीन सुर"),
+    ("७", "झाड (Tree)", "सावली (Shade)", "निःस्वार्थ सेवा, उदारता"),
+    ("८", "माती (Soil)", "जगणे (Life)", "जमिनीशी जोडलेले राहणे"),
+    ("९", "ढग (Cloud)", "जीवनगाणे (Life-song)", "गडगडाट म्हणजे जीवनाचा आवाज"),
 ]
 
-bgs = [LIGHT_TEAL, LIGHT_GREEN, LIGHT_ORANGE, LIGHT_PURPLE, LIGHT_BLUE, LIGHT_YELLOW, LIGHT_RED, LIGHT_TEAL]
+bgs = [LIGHT_TEAL, LIGHT_GREEN, LIGHT_ORANGE, LIGHT_PURPLE, LIGHT_BLUE, LIGHT_YELLOW, LIGHT_RED, LIGHT_TEAL, LIGHT_GREEN]
 for i, (num, who, what, value) in enumerate(lessons):
     bg = bgs[i % len(bgs)]
     cell(ws1, r, 1, num, bg=bg, align="center", bold=True);
     cell(ws1, r, 2, who, bg=bg, bold=True);
-    cell(ws1, r, 3, what, bg=bg);
-    cell(ws1, r, 4, value, bg=bg); rh(ws1, r, 36); r+=1
+    cell(ws1, r, 3, what, bg=bg, bold=True);
+    cell(ws1, r, 4, value, bg=bg); rh(ws1, r, 30); r+=1
 
-apply_border(ws1, 5, 1, r-1, 4)
+apply_border(ws1, 7, 1, r-1, 4)
+
+# Shabdartha
+r+=1
+hdr(ws1, r, 1, "शब्दार्थ (Word Meanings)", TEAL, colspan=4, size=11); rh(ws1, r, 28); r+=1
+hdr(ws1, r, 1, "शब्द", TEAL, size=10); hdr(ws1, r, 2, "अर्थ", TEAL, size=10);
+hdr(ws1, r, 3, "शब्द", TEAL, size=10); hdr(ws1, r, 4, "अर्थ", TEAL, size=10); rh(ws1, r, 25); r+=1
+shabda = [("कांती","तेज / brightness"),("प्रभातकाळ","पहाट / dawn"),("संध्यासमयी","संध्याकाळी / at dusk"),("तराणे","नवीन सुर / new tune")]
+for i in range(0, len(shabda), 2):
+    bg = LIGHT_TEAL if (i//2)%2==0 else WHITE
+    cell(ws1, r, 1, shabda[i][0], bg=bg, bold=True); cell(ws1, r, 2, shabda[i][1], bg=bg)
+    if i+1 < len(shabda):
+        cell(ws1, r, 3, shabda[i+1][0], bg=bg, bold=True); cell(ws1, r, 4, shabda[i+1][1], bg=bg)
+    rh(ws1, r, 25); r+=1
+apply_border(ws1, r-len(shabda)//2-1, 1, r-1, 4)
+
+# Dvirukt shabda
+r+=1
+hdr(ws1, r, 1, "द्विरुक्ती शब्द (Reduplicated Words)", ORANGE, colspan=4, size=11); rh(ws1, r, 28); r+=1
+cell(ws1, r, 1, "परिभाषा:", bg=LIGHT_ORANGE, bold=True);
+cell(ws1, r, 2, "एकाच शब्दाची पुनरावृत्ती करून बनवलेले शब्द — उदा. चमचम, झुळझुळ", bg=LIGHT_ORANGE, colspan=3); rh(ws1, r, 28); r+=1
+dvirukt = [("चमचम (sparkling)","झुळझुळ (rustling)","गडगड (rumbling)","टपटप (dripping)"),
+           ("भुरभुर (drizzling)","खळखळ (gurgling)","धडधड (thudding)","फडफड (fluttering)")]
+for row_data in dvirukt:
+    for ci, word in enumerate(row_data, 1):
+        cell(ws1, r, ci, word, bg=LIGHT_ORANGE if r%2==0 else WHITE, bold=True, size=11)
+    rh(ws1, r, 28); r+=1
+apply_border(ws1, r-3, 1, r-1, 4)
 
 r+=1
 hdr(ws1, r, 1, "कवितेचा सारांश (Poem Summary)", PURPLE, colspan=4, size=11); rh(ws1, r, 28); r+=1
-summary = ("या कवितेत कवी सांगतात की निसर्गातील प्रत्येक गोष्ट आपल्याला काहीतरी शिकवते। "
-           "खोडरबर आपल्याला चुका सुधारायला, सैनिक देशभक्ती, मेणबत्ती परोपकार, झाड उदारता, "
-           "घड्याळ वेळपालन, नदी चिकाटी, शेतकरी मेहनत आणि आई प्रेम व त्याग शिकवते।")
-cell(ws1, r, 1, summary, bg=LIGHT_PURPLE, colspan=4, size=10); rh(ws1, r, 72); r+=1
+summary = ("या कवितेत कवयित्री निलम माणगावे सांगतात की निसर्गातील प्रत्येक घटकापासून आपण काहीतरी घेऊ शकतो। "
+           "सूर्यापासून रंग, चंद्रापासून शांती, ताऱ्यापासून तेज, फुलापासून गंध, कोकिळाकडून गाणे, "
+           "झऱ्यापासून नवा सूर, झाडापासून सावली, मातीपासून जगणे आणि ढगापासून जीवनगाणे घ्यावे। "
+           "कवितेचा संदेश: एकत्र राहूया, आनंदाने जगूया.")
+cell(ws1, r, 1, summary, bg=LIGHT_PURPLE, colspan=4, size=10); rh(ws1, r, 80); r+=1
 apply_border(ws1, r-1, 1, r-1, 4)
 
 # ─────────────────────────────────────────────
@@ -102,8 +152,43 @@ set_col_widths(ws2, [5, 28, 25, 38])
 
 r = 1
 hdr(ws2, r, 1, "मराठी - इयत्ता ५वी | Vol 2 पुनरावृत्ती", TEAL, size=14, colspan=4); rh(ws2, r, 36); r+=1
-hdr(ws2, r, 1, 'पाठ: "गमतीदार पत्र" (Funny Letter)', ORANGE, size=12, colspan=4); rh(ws2, r, 30); r+=1
+hdr(ws2, r, 1, 'पाठ २०: "गमतीदार पत्र" (The Funny Letter)', ORANGE, size=12, colspan=4); rh(ws2, r, 30); r+=1
 
+# Story summary with correct details
+hdr(ws2, r, 1, "पाठाचा सारांश (Story Summary)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
+summary2 = ("मायाला तिच्या काकांचे पत्र येते — पण कागद पूर्णपणे कोरा (blank) आहे! "
+            "माया गोंधळते आणि मित्रीण रेश्माला दाखवते. "
+            "रेश्माला युक्ती माहीत असते — ती कागद मेणबत्तीच्या ज्योतीजवळ धरते, "
+            "आणि जादूने अक्षरे दिसू लागतात! "
+            "काकांनी **लिंबाच्या रसाने** पत्र लिहिले होते. "
+            "लिंबाचा रस सुकल्यावर दिसत नाही — पण उष्णतेने तो तपकिरी होतो आणि दिसतो.")
+cell(ws2, r, 1, summary2, bg=LIGHT_ORANGE, colspan=4, size=10); rh(ws2, r, 90); r+=1
+apply_border(ws2, r-1, 1, r-1, 4)
+
+# Characters table
+r+=1
+hdr(ws2, r, 1, "पात्रे (Characters)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
+hdr(ws2, r, 1, "पात्र", ORANGE, size=10); hdr(ws2, r, 2, "भूमिका", ORANGE, size=10);
+hdr(ws2, r, 3, "पात्र", ORANGE, size=10); hdr(ws2, r, 4, "भूमिका", ORANGE, size=10); rh(ws2, r, 25); r+=1
+cell(ws2, r, 1, "माया", bg=LIGHT_ORANGE, bold=True); cell(ws2, r, 2, "पत्र मिळवणारी मुलगी (receiver)", bg=LIGHT_ORANGE)
+cell(ws2, r, 3, "रेश्मा", bg=LIGHT_ORANGE, bold=True); cell(ws2, r, 4, "युक्ती माहीत असलेली मित्रीण (knows the trick)", bg=LIGHT_ORANGE); rh(ws2, r, 28); r+=1
+cell(ws2, r, 1, "काका", bg=WHITE, bold=True); cell(ws2, r, 2, "पत्र पाठवणारे (letter sender — used lemon juice)", bg=WHITE)
+cell(ws2, r, 3, "", bg=WHITE); cell(ws2, r, 4, "", bg=WHITE); rh(ws2, r, 28); r+=1
+apply_border(ws2, r-3, 1, r-1, 4)
+
+# Exam trap box
+r+=1
+c = ws2.cell(row=r, column=1, value="⚠ परीक्षेतील महत्त्वाचा प्रश्न (Exam Trap):\n"
+    "प्रश्न: गमतीदार पत्र मध्ये कोणती वैज्ञानिक गोष्ट आहे?\n"
+    "उत्तर: लिंबाच्या रसाने लिहिलेले अक्षर उष्णतेने (मेणबत्तीच्या ज्योतीने) दिसते — कारण लिंबाचा रस सुकल्यावर अदृश्य होतो पण उष्णतेने ऑक्सिडाइझ होतो.")
+c.font = Font(bold=True, size=11, color="C62828")
+c.fill = PatternFill("solid", fgColor="FFF9C4")
+c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
+ws2.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
+rh(ws2, r, 90); r+=1
+apply_border(ws2, r-1, 1, r-1, 4)
+
+# Parts of a letter
 r+=1
 hdr(ws2, r, 1, "पत्राचे भाग (Parts of a Letter)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
 hdr(ws2, r, 1, "अ.क्र.", ORANGE, size=10); hdr(ws2, r, 2, "भाग (Part)", ORANGE, size=10);
@@ -121,24 +206,15 @@ for i, (num, eng, mar, ex) in enumerate(parts):
     bg = LIGHT_ORANGE if i % 2 == 0 else WHITE
     cell(ws2, r, 1, num, bg=bg, align="center", bold=True); cell(ws2, r, 2, eng, bg=bg);
     cell(ws2, r, 3, mar, bg=bg, bold=True); cell(ws2, r, 4, ex, bg=bg); rh(ws2, r, 28); r+=1
-apply_border(ws2, 4, 1, r-1, 4)
+apply_border(ws2, r-6, 1, r-1, 4)
 
 r+=1
-hdr(ws2, r, 1, "पाठाचा सारांश (Story Summary)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
-summary2 = ("'गमतीदार पत्र' या पाठात एक मुलगा आपल्या मित्राला एक विनोदी पत्र लिहितो। "
-            "पत्रात तो मजेशीर प्रसंग, चुकीचे शब्द आणि गमतीशीर परिस्थिती वर्णन करतो। "
-            "या पाठातून आपल्याला पत्र लिहिण्याचे नियम, मराठी पत्राचे भाग आणि "
-            "औपचारिक व अनौपचारिक पत्रातील फरक शिकायला मिळतो।")
-cell(ws2, r, 1, summary2, bg=LIGHT_ORANGE, colspan=4, size=10); rh(ws2, r, 72); r+=1
-apply_border(ws2, r-1, 1, r-1, 4)
-
-r+=1
-hdr(ws2, r, 1, "शब्दसंग्रह (Vocabulary)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
+hdr(ws2, r, 1, "शब्दार्थ (Word Meanings)", ORANGE, colspan=4, size=11); rh(ws2, r, 28); r+=1
 hdr(ws2, r, 1, "मराठी शब्द", ORANGE, size=10); hdr(ws2, r, 2, "अर्थ (Meaning)", ORANGE, size=10);
 hdr(ws2, r, 3, "मराठी शब्द", ORANGE, size=10); hdr(ws2, r, 4, "अर्थ (Meaning)", ORANGE, size=10); rh(ws2, r, 28); r+=1
 
-vocab = [("पत्र", "Letter"), ("पाकीट", "Envelope"), ("टपाल", "Post/Mail"), ("पत्ता", "Address"),
-         ("टिकीट", "Stamp"), ("टपालपेटी", "Postbox"), ("पोस्टमन", "Postman"), ("दिनांक", "Date")]
+vocab = [("कोरा कागद", "Blank paper"), ("नवल", "आश्चर्य / wonder"), ("गुपित", "Secret / mystery"), ("लिंबाचा रस", "Lemon juice"),
+         ("पत्र", "Letter"), ("पाकीट", "Envelope"), ("टपाल", "Post/Mail"), ("दिनांक", "Date")]
 for i in range(0, len(vocab), 2):
     bg = LIGHT_ORANGE if (i//2) % 2 == 0 else WHITE
     cell(ws2, r, 1, vocab[i][0], bg=bg, bold=True); cell(ws2, r, 2, vocab[i][1], bg=bg)
@@ -335,6 +411,61 @@ quick_pts = [
 for pt in quick_pts:
     cell(ws5, r, 1, pt, bg=LIGHT_TEAL, colspan=5, size=10); rh(ws5, r, 25); r+=1
 apply_border(ws5, r-len(quick_pts), 1, r-1, 5)
+
+# ─────────────────────────────────────────────
+# SHEET 6: प्रामाणिक इस्त्रीवाला
+# ─────────────────────────────────────────────
+ws6 = wb.create_sheet("6. प्रामाणिक इस्त्रीवाला")
+set_col_widths(ws6, [5, 32, 50])
+
+r = 1
+hdr(ws6, r, 1, "मराठी - इयत्ता ५वी | Vol 2 पुनरावृत्ती", TEAL, size=14, colspan=3); rh(ws6, r, 36); r+=1
+hdr(ws6, r, 1, 'पाठ २३: "प्रामाणिक इस्त्रीवाला" (The Honest Ironing Man)', GREEN, size=12, colspan=3); rh(ws6, r, 30); r+=1
+
+cell(ws6, r, 1, "पाठाचा प्रकार:", bg=LIGHT_GREEN, bold=True);
+cell(ws6, r, 2, "गोष्ट (Story)", bg=LIGHT_GREEN, colspan=2); rh(ws6, r, 25); r+=1
+cell(ws6, r, 1, "मुख्य विषय:", bg=LIGHT_GREEN, bold=True);
+cell(ws6, r, 2, "प्रामाणिकपणा (Honesty)", bg=LIGHT_GREEN, colspan=2, bold=True, size=11); rh(ws6, r, 25); r+=1
+cell(ws6, r, 1, "📖 नोंद:", bg=LIGHT_YELLOW, bold=True);
+cell(ws6, r, 2, "या पाठाचा संपूर्ण मजकूर सुलभभारती पाठ्यपुस्तक पृष्ठ ४१–४३ वरून वाचा.", bg=LIGHT_YELLOW, colspan=2); rh(ws6, r, 28); r+=1
+apply_border(ws6, 3, 1, r-1, 3)
+
+r+=1
+hdr(ws6, r, 1, "महत्त्वाचे प्रश्न-उत्तरे (Expected Exam Q&A)", GREEN, colspan=3, size=11); rh(ws6, r, 28); r+=1
+hdr(ws6, r, 1, "अ.क्र.", GREEN, size=10); hdr(ws6, r, 2, "प्रश्न (Question)", GREEN, size=10);
+hdr(ws6, r, 3, "उत्तर (Answer)", GREEN, size=10); rh(ws6, r, 28); r+=1
+
+qa = [
+    ("१", "इस्त्रीवाला म्हणजे काय?", "कपडे इस्त्री करणारी व्यक्ती — ज्याचा व्यवसाय कपडे प्रेस करण्याचा असतो."),
+    ("२", "या पाठाचा विषय (मुख्य संदेश) काय आहे?", "प्रामाणिकपणा — इस्त्रीवाल्याने प्रामाणिकपणे वागून उत्तम उदाहरण घालून दिले."),
+    ("३", "प्रामाणिकपणा म्हणजे काय?", "प्रामाणिकपणा म्हणजे खरे बोलणे, खरे वागणे आणि दुसऱ्यांशी प्रामाणिक असणे — कोणतीही फसवणूक न करणे."),
+    ("४", "या पाठातून आपल्याला काय संदेश मिळतो?", "प्रामाणिकपणाने वागल्यामुळे समाजात मान-सन्मान मिळतो. प्रामाणिक माणूस नेहमी यशस्वी होतो."),
+    ("५", "इस्त्रीवाल्याने काय केले? (पाठ वाचल्यानंतर उत्तर द्या)", "पाठ्यपुस्तक पृष्ठ ४१–४३ वाचा आणि मुख्य प्रसंग लिहा."),
+]
+bgs_qa = [LIGHT_GREEN, WHITE, LIGHT_GREEN, WHITE, LIGHT_GREEN]
+for i, (num, q, a) in enumerate(qa):
+    bg = bgs_qa[i]
+    cell(ws6, r, 1, num, bg=bg, align="center", bold=True);
+    cell(ws6, r, 2, q, bg=bg, bold=True);
+    cell(ws6, r, 3, a, bg=bg); rh(ws6, r, 50); r+=1
+apply_border(ws6, 7, 1, r-1, 3)
+
+r+=1
+hdr(ws6, r, 1, "संबंधित शब्दसंग्रह (Related Vocabulary)", TEAL, colspan=3, size=11); rh(ws6, r, 28); r+=1
+hdr(ws6, r, 1, "शब्द", TEAL, size=10); hdr(ws6, r, 2, "अर्थ", TEAL, size=10);
+hdr(ws6, r, 3, "वाक्यात उपयोग", TEAL, size=10); rh(ws6, r, 25); r+=1
+vocab6 = [
+    ("प्रामाणिक", "Honest, Truthful", "प्रामाणिक माणूस नेहमी खरे बोलतो."),
+    ("प्रामाणिकपणा", "Honesty", "प्रामाणिकपणा हा सर्वोत्तम गुण आहे."),
+    ("इस्त्री", "Iron (clothes)", "त्याने कपड्यांना इस्त्री केली."),
+    ("व्यवसाय", "Profession/Business", "त्याचा व्यवसाय इस्त्री करण्याचा आहे."),
+    ("सन्मान", "Respect/Honor", "प्रामाणिक माणसाला सन्मान मिळतो."),
+]
+for i, (word, meaning, sentence) in enumerate(vocab6):
+    bg = LIGHT_TEAL if i%2==0 else WHITE
+    cell(ws6, r, 1, word, bg=bg, bold=True); cell(ws6, r, 2, meaning, bg=bg);
+    cell(ws6, r, 3, sentence, bg=bg); rh(ws6, r, 28); r+=1
+apply_border(ws6, r-5, 1, r-1, 3)
 
 OUT = "/Users/gchauhan/Downloads/Grade 5/Grade5_Marathi_Vol2_Revision_Notes.xlsx"
 wb.save(OUT)
