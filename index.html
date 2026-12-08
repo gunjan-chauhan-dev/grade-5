@@ -140,6 +140,70 @@
     .cards { grid-template-columns: 1fr; }
   }
 </style>
+<script>
+// Register service worker for offline caching (iPad-friendly)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(reg => {
+    // After SW is ready, check which files are already cached
+    navigator.serviceWorker.ready.then(() => updateCacheBadges());
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data?.type === 'CACHE_STATUS') applyCacheBadges(e.data.results);
+      if (e.data?.type === 'CACHE_DONE') { showToast('✅ Files saved for offline use'); updateCacheBadges(); }
+    });
+  }).catch(() => {});
+}
+
+function updateCacheBadges() {
+  if (!navigator.serviceWorker.controller) return;
+  const links = Array.from(document.querySelectorAll('a.file-link, a.res-link'));
+  const urls = links.map(a => a.getAttribute('href')).filter(Boolean);
+  navigator.serviceWorker.controller.postMessage({ type: 'CHECK_CACHED', urls });
+}
+
+function applyCacheBadges(results) {
+  document.querySelectorAll('a.file-link, a.res-link').forEach(a => {
+    const href = a.getAttribute('href');
+    if (!href) return;
+    const badge = a.querySelector('.cache-badge');
+    if (results[href]) {
+      if (!badge) {
+        const b = document.createElement('span');
+        b.className = 'cache-badge';
+        b.title = 'Saved on device';
+        b.textContent = '✓';
+        a.appendChild(b);
+      }
+    } else {
+      if (badge) badge.remove();
+    }
+  });
+}
+
+function saveAllFiles() {
+  if (!navigator.serviceWorker.controller) { showToast('⏳ Please wait a moment and try again'); return; }
+  const urls = Array.from(document.querySelectorAll('a.file-link, a.res-link'))
+    .map(a => a.getAttribute('href')).filter(Boolean);
+  showToast('⏳ Saving ' + urls.length + ' files for offline use…');
+  navigator.serviceWorker.controller.postMessage({ type: 'CACHE_URLS', urls });
+}
+
+function showToast(msg) {
+  let t = document.getElementById('sw-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'sw-toast';
+    t.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:.6rem 1.2rem;border-radius:24px;font-size:.85rem;z-index:9999;transition:opacity .3s;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 3500);
+}
+</script>
+<style>
+.cache-badge { margin-left:.4rem; font-size:.75rem; color:#2E7D32; font-weight:700; }
+</style>
 </head>
 <body>
 
@@ -147,6 +211,11 @@
   <h1>Grade 5 — Volume 2 Exam Prep</h1>
   <p>Empyrean School, Kharghar · December 2026</p>
   <div class="badge">All revision notes &amp; practice worksheets ready to download ↓</div>
+  <div style="margin-top:.7rem;">
+    <button onclick="saveAllFiles()" style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.5);color:white;padding:.4rem 1.1rem;border-radius:20px;font-size:.82rem;cursor:pointer;font-family:inherit;">
+      📥 Save all files for offline / iPad use
+    </button>
+  </div>
   <div style="margin-top:.8rem;">
     <a href="flashcards.html" style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.95);color:#1565C0;text-decoration:none;font-weight:700;font-size:.9rem;padding:.5rem 1.3rem;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
       🃏 Revision Flashcards — All 6 Subjects →
