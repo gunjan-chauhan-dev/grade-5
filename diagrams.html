@@ -891,72 +891,58 @@
         <text x="420" y="278" font-size="14" fill="#0277BD" font-weight="bold">Bengal</text>
         <text x="230" y="470" font-size="14" fill="#0277BD" font-weight="bold" text-anchor="middle">Indian Ocean</text>
 
-        <!-- INDIA — geographically accurate simplified outline
-             Traced from real lat/lon: NW Kashmir clockwise to Kerala then north -->
-        <path d="
-          M 165,82  L 180,68  L 207,65  L 234,71  L 260,75
-          L 284,79  L 302,89  L 320,100 L 340,112
-          L 353,132 L 358,152 L 345,172
-          L 353,194 L 340,212
-          L 328,202 L 318,219 L 325,240
-          L 322,262 L 314,286 L 300,312
-          L 282,334 L 264,356 L 247,379
-          L 234,406 L 222,420
-          L 210,407 L 194,381 L 177,350
-          L 162,318 L 150,285 L 142,251 L 136,220
-          L 126,207 L 113,197 L 103,182
-          L 100,167 L 110,154 L 124,150
-          L 130,137 L 144,120 L 160,104 L 165,90 Z
-        " fill="#FFFDE7" stroke="#F9A825" stroke-width="2.5"/>
+        <!-- INDIA — Natural Earth 110m data, 136 points, real geographic outline -->
+        <path d="M 389.2,137.3 L 390.0,140.9 L 386.6,142.7 L 387.4,148.6 L 380.5,146.8 L 368.1,153.5 L 368.4,158.9 L 363.1,167.0 L 362.7,171.6 L 358.4,179.5 L 350.9,177.4 L 350.5,187.3 L 348.4,190.5 L 349.4,194.6 L 344.6,196.9 L 339.6,181.7 L 336.9,181.7 L 335.4,187.8 L 330.1,182.9 L 333.1,177.4 L 337.4,176.9 L 341.8,168.8 L 336.3,167.1 L 327.4,167.3 L 318.3,165.9 L 317.4,159.3 L 312.9,158.8 L 305.3,154.7 L 301.9,161.2 L 308.8,166.2 L 302.8,169.8 L 300.7,173.3 L 306.6,175.9 L 305.0,181.6 L 308.3,188.9 L 309.8,196.7 L 308.4,200.2 L 301.9,200.1 L 290.1,202.1 L 290.6,209.3 L 285.5,215.0 L 271.7,221.4 L 261.0,232.7 L 253.8,238.7 L 244.2,245.0 L 244.2,249.4 L 239.5,251.8 L 230.8,255.2 L 226.3,255.7 L 223.5,263.0 L 225.5,275.5 L 226.0,283.4 L 221.9,292.5 L 221.9,308.8 L 216.9,309.3 L 212.6,316.6 L 215.5,319.7 L 206.7,322.5 L 203.5,329.0 L 199.7,331.7 L 190.6,322.8 L 186.2,309.4 L 182.5,299.7 L 179.1,295.2 L 174.0,286.0 L 171.7,274.0 L 170.0,268.0 L 161.3,254.8 L 157.3,236.3 L 154.5,224.0 L 154.5,212.4 L 152.6,203.4 L 138.7,209.2 L 131.9,208.0 L 119.4,196.4 L 124.0,193.0 L 121.2,189.2 L 110.0,181.1 L 116.3,174.7 L 137.4,174.7 L 135.5,166.5 L 130.1,161.6 L 129.1,154.2 L 122.8,149.9 L 133.3,139.9 L 144.5,140.6 L 154.5,130.6 L 160.5,120.9 L 169.8,111.2 L 169.6,104.4 L 177.8,98.9 L 170.1,94.1 L 166.8,87.7 L 163.4,79.3 L 168.1,75.1 L 182.6,77.5 L 193.3,76.1 L 202.5,68.0 L 212.8,79.2 L 211.8,87.0 L 215.7,91.9 L 215.3,96.8 L 208.5,95.6 L 211.2,106.1 L 220.6,112.2 L 233.9,118.9 L 227.8,123.2 L 224.1,132.2 L 233.4,135.8 L 242.4,140.5 L 254.9,145.9 L 268.0,147.1 L 273.5,152.0 L 280.9,152.9 L 292.5,155.1 L 300.5,155.0 L 301.6,151.2 L 300.3,145.1 L 301.0,141.0 L 306.9,139.0 L 307.7,146.5 L 307.9,148.4 L 316.6,152.1 L 322.6,150.6 L 330.7,151.2 L 338.5,150.9 L 339.2,145.0 L 335.3,142.0 L 343.0,140.8 L 351.7,133.7 L 362.8,127.6 L 370.8,129.9 L 377.6,125.9 L 382.1,131.8 L 378.9,135.9 Z"
+              fill="#FFFDE7" stroke="#F9A825" stroke-width="2"/>
 
-        <!-- India label -->
-        <text x="248" y="278" font-size="18" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
+        <!-- India label — centroid ≈ lat 22°N lon 80°E -->
+        <text x="248" y="210" font-size="17" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
 
-        <!-- ═══ NEIGHBOUR BADGES with leader lines ═══ -->
-        <!-- Afghanistan (NW) -->
-        <line x1="82" y1="90" x2="165" y2="90" stroke="#E65100" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="20" y="78" width="84" height="22" rx="5" fill="#FFCC80" stroke="#E65100" stroke-width="1.5"/>
-        <text x="62" y="93" font-size="12" fill="#BF360C" text-anchor="middle" font-weight="bold">Afghanistan</text>
+        <!-- ═══ NEIGHBOUR BADGES — positions from actual border contacts ═══ -->
+        <!-- Afghanistan: border contact (~120,116) -->
+        <line x1="104" y1="108" x2="120" y2="116" stroke="#E65100" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="20" y="97" width="84" height="22" rx="5" fill="#FFCC80" stroke="#E65100" stroke-width="1.5"/>
+        <text x="62" y="112" font-size="12" fill="#BF360C" text-anchor="middle" font-weight="bold">Afghanistan</text>
 
-        <!-- Pakistan (W) -->
-        <line x1="90" y1="162" x2="124" y2="152" stroke="#D84315" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="22" y="151" width="68" height="22" rx="5" fill="#FFAB91" stroke="#D84315" stroke-width="1.5"/>
-        <text x="56" y="166" font-size="12" fill="#BF360C" text-anchor="middle" font-weight="bold">Pakistan</text>
+        <!-- Pakistan: border contact (~110,178) -->
+        <line x1="90" y1="174" x2="110" y2="178" stroke="#D84315" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="20" y="163" width="68" height="22" rx="5" fill="#FFAB91" stroke="#D84315" stroke-width="1.5"/>
+        <text x="54" y="178" font-size="12" fill="#BF360C" text-anchor="middle" font-weight="bold">Pakistan</text>
 
-        <!-- China (N) -->
-        <line x1="230" y1="52" x2="265" y2="73" stroke="#6A1B9A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="204" y="38" width="52" height="22" rx="5" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.5"/>
-        <text x="230" y="53" font-size="12" fill="#4A148C" text-anchor="middle" font-weight="bold">China</text>
+        <!-- China: border contact (~262,130) — wide spread across top -->
+        <line x1="248" y1="52" x2="262" y2="130" stroke="#6A1B9A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="220" y="38" width="52" height="22" rx="5" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.5"/>
+        <text x="246" y="53" font-size="12" fill="#4A148C" text-anchor="middle" font-weight="bold">China</text>
 
-        <!-- Nepal (N-centre) -->
-        <line x1="296" y1="52" x2="285" y2="78" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="268" y="38" width="56" height="22" rx="5" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.5"/>
-        <text x="296" y="53" font-size="12" fill="#1B5E20" text-anchor="middle" font-weight="bold">Nepal</text>
+        <!-- Nepal: border contact (~262,137) -->
+        <line x1="302" y1="52" x2="275" y2="137" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="276" y="38" width="52" height="22" rx="5" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="302" y="53" font-size="12" fill="#1B5E20" text-anchor="middle" font-weight="bold">Nepal</text>
 
-        <!-- Bhutan (NE) -->
-        <line x1="358" y1="80" x2="340" y2="112" stroke="#00838F" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="330" y="66" width="56" height="22" rx="5" fill="#80DEEA" stroke="#00838F" stroke-width="1.5"/>
-        <text x="358" y="81" font-size="12" fill="#006064" text-anchor="middle" font-weight="bold">Bhutan</text>
+        <!-- Bhutan: border contact (~319,147) -->
+        <line x1="360" y1="62" x2="332" y2="147" stroke="#00838F" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="336" y="48" width="56" height="22" rx="5" fill="#80DEEA" stroke="#00838F" stroke-width="1.5"/>
+        <text x="364" y="63" font-size="12" fill="#006064" text-anchor="middle" font-weight="bold">Bhutan</text>
 
-        <!-- Bangladesh (E) -->
-        <line x1="412" y1="212" x2="340" y2="212" stroke="#F9A825" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="412" y="201" width="90" height="22" rx="5" fill="#FFF59D" stroke="#F9A825" stroke-width="1.5"/>
-        <text x="457" y="216" font-size="12" fill="#F57F17" text-anchor="middle" font-weight="bold">Bangladesh</text>
+        <!-- Bangladesh: border contact (~338,188) -->
+        <line x1="413" y1="192" x2="348" y2="192" stroke="#F9A825" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="413" y="181" width="90" height="22" rx="5" fill="#FFF59D" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="458" y="196" font-size="12" fill="#F57F17" text-anchor="middle" font-weight="bold">Bangladesh</text>
 
-        <!-- Myanmar (NE-E) -->
-        <line x1="412" y1="162" x2="358" y2="152" stroke="#795548" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="412" y="151" width="72" height="22" rx="5" fill="#BCAAA4" stroke="#795548" stroke-width="1.5"/>
-        <text x="448" y="166" font-size="12" fill="#4E342E" text-anchor="middle" font-weight="bold">Myanmar</text>
+        <!-- Myanmar: border contact (~389,137) -->
+        <line x1="413" y1="142" x2="390" y2="142" stroke="#795548" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="413" y="131" width="72" height="22" rx="5" fill="#BCAAA4" stroke="#795548" stroke-width="1.5"/>
+        <text x="449" y="146" font-size="12" fill="#4E342E" text-anchor="middle" font-weight="bold">Myanmar</text>
 
-        <!-- Sri Lanka (island, south of tip) -->
-        <line x1="244" y1="440" x2="236" y2="422" stroke="#C62828" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
-        <rect x="210" y="440" width="80" height="22" rx="5" fill="#EF9A9A" stroke="#C62828" stroke-width="1.5"/>
-        <text x="250" y="455" font-size="12" fill="#B71C1C" text-anchor="middle" font-weight="bold">Sri Lanka 🏝</text>
+        <!-- Sri Lanka island (south of Kanyakumari ~199,332) -->
+        <line x1="208" y1="348" x2="204" y2="334" stroke="#C62828" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+        <rect x="172" y="348" width="80" height="22" rx="5" fill="#EF9A9A" stroke="#C62828" stroke-width="1.5"/>
+        <text x="212" y="363" font-size="12" fill="#B71C1C" text-anchor="middle" font-weight="bold">Sri Lanka 🏝</text>
 
-        <!-- Maldives (island, SW) -->
-        <circle cx="145" cy="438" r="6" fill="#80CBC4" stroke="#00695C" stroke-width="1.5"/>
-        <circle cx="150" cy="449" r="4" fill="#80CBC4" stroke="#00695C" stroke-width="1"/>
-        <text x="145" y="462" font-size="12" fill="#004D40" text-anchor="middle" font-weight="bold">Maldives 🏝</text>
+        <!-- Maldives island (SW) -->
+        <circle cx="130" cy="352" r="5" fill="#80CBC4" stroke="#00695C" stroke-width="1.5"/>
+        <circle cx="134" cy="361" r="3.5" fill="#80CBC4" stroke="#00695C" stroke-width="1"/>
+        <text x="130" y="374" font-size="12" fill="#004D40" text-anchor="middle" font-weight="bold">Maldives 🏝</text>
 
         <!-- Compass Rose -->
         <g transform="translate(508,30)">
@@ -1070,19 +1056,10 @@
         <!-- Sea background -->
         <rect x="0" y="0" width="400" height="340" fill="#E1F5FE" opacity="0.5"/>
 
-        <!-- India — geographically accurate simplified outline (scaled to fit monsoon viewBox) -->
-        <path d="
-          M 174,27  L 186,17  L 205,15  L 223,20  L 242,23  L 258,26
-          L 271,33  L 284,41  L 298,50  L 306,65  L 310,81  L 301,96
-          L 306,112 L 298,126 L 289,118 L 282,131 L 286,147
-          L 285,164 L 279,182 L 270,202 L 257,219 L 244,236
-          L 233,253 L 223,274 L 215,286
-          L 207,276 L 195,255 L 184,232 L 173,207
-          L 165,182 L 159,156 L 155,134
-          L 149,124 L 139,116 L 132,105 L 130,93
-          L 137,83  L 146,80  L 151,71  L 160,58  L 172,46  L 174,35 Z
-        " fill="#FFF9C4" stroke="#F9A825" stroke-width="2"/>
-        <text x="218" y="155" font-size="14" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
+        <!-- India — Natural Earth 110m, scaled for monsoon viewBox 400x340 -->
+        <path d="M 297.0,49.4 L 297.4,51.7 L 295.3,52.9 L 295.8,56.6 L 291.4,55.5 L 283.4,59.8 L 283.6,63.3 L 280.2,68.4 L 279.9,71.4 L 277.2,76.5 L 272.4,75.1 L 272.2,81.4 L 270.8,83.5 L 271.4,86.1 L 268.4,87.6 L 265.2,77.9 L 263.5,77.9 L 262.5,81.8 L 259.1,78.6 L 261.0,75.1 L 263.7,74.8 L 266.6,69.6 L 263.0,68.5 L 257.3,68.6 L 251.5,67.8 L 250.9,63.5 L 248.0,63.2 L 243.2,60.6 L 241.0,64.7 L 245.4,68.0 L 241.6,70.3 L 240.2,72.5 L 244.0,74.1 L 242.9,77.8 L 245.1,82.5 L 246.0,87.5 L 245.2,89.8 L 241.0,89.7 L 233.4,91.0 L 233.8,95.6 L 230.5,99.2 L 221.6,103.3 L 214.8,110.6 L 210.2,114.4 L 204.0,118.5 L 204.0,121.3 L 201.0,122.8 L 195.4,125.0 L 192.6,125.3 L 190.7,130.0 L 192.0,138.0 L 192.3,143.1 L 189.7,148.9 L 189.7,159.3 L 186.5,159.6 L 183.7,164.3 L 185.6,166.3 L 180.0,168.1 L 177.9,172.3 L 175.5,174.0 L 169.7,168.3 L 166.8,159.7 L 164.5,153.5 L 162.3,150.6 L 159.0,144.7 L 157.5,137.0 L 156.5,133.2 L 150.9,124.8 L 148.3,112.9 L 146.5,105.0 L 146.5,97.6 L 145.3,91.8 L 136.4,95.5 L 132.1,94.7 L 124.0,87.3 L 127.0,85.1 L 125.2,82.7 L 118.0,77.5 L 122.1,73.4 L 135.6,73.4 L 134.4,68.1 L 130.9,65.0 L 130.2,60.3 L 126.2,57.5 L 133.0,51.1 L 140.1,51.5 L 146.5,45.1 L 150.4,38.9 L 156.3,32.7 L 156.2,28.3 L 161.5,24.8 L 156.5,21.8 L 154.4,17.6 L 152.2,12.2 L 155.2,9.6 L 164.5,11.1 L 171.4,10.2 L 177.3,5.0 L 183.9,12.2 L 183.3,17.2 L 185.7,20.3 L 185.5,23.5 L 181.1,22.7 L 182.8,29.4 L 188.9,33.3 L 197.4,37.6 L 193.5,40.4 L 191.1,46.1 L 197.1,48.5 L 202.9,51.5 L 210.9,54.9 L 219.3,55.7 L 222.8,58.8 L 227.6,59.4 L 235.0,60.9 L 240.1,60.7 L 240.8,58.3 L 240.0,54.4 L 240.4,51.8 L 244.2,50.5 L 244.7,55.3 L 244.8,56.5 L 250.4,58.9 L 254.3,57.9 L 259.5,58.3 L 264.5,58.1 L 264.9,54.4 L 262.4,52.4 L 267.3,51.6 L 272.9,47.1 L 280.0,43.2 L 285.2,44.7 L 289.5,42.1 L 292.4,45.9 L 290.3,48.5 Z"
+              fill="#FFF9C4" stroke="#F9A825" stroke-width="1.8"/>
+        <text x="200" y="112" font-size="13" fill="#E65100" text-anchor="middle" font-weight="bold">INDIA</text>
 
         <!-- Arabian Sea label -->
         <text x="62" y="180" font-size="14" fill="#0277BD" font-weight="bold" transform="rotate(-15,62,180)">Arabian</text>
@@ -1098,8 +1075,8 @@
             <path d="M0,0 L8,4 L0,8 Z" fill="#1565C0"/>
           </marker>
         </defs>
-        <path d="M 25,218 Q 72,182 134,148" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
-        <path d="M 25,242 Q 62,255 100,230" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
+        <path d="M 22,195 Q 68,160 128,110" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
+        <path d="M 22,225 Q 60,235 112,135" fill="none" stroke="#1565C0" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrB)"/>
         <!-- rain cloud symbol near arrow -->
         <ellipse cx="70" cy="200" rx="14" ry="8" fill="#90CAF9"/>
         <ellipse cx="60" cy="205" rx="10" ry="7" fill="#90CAF9"/>
@@ -1119,8 +1096,8 @@
             <path d="M0,0 L8,4 L0,8 Z" fill="#C62828"/>
           </marker>
         </defs>
-        <path d="M 375,130 Q 342,110 310,90" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
-        <path d="M 375,195 Q 345,195 302,178" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
+        <path d="M 378,100 Q 348,82 302,68" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
+        <path d="M 378,155 Q 348,148 298,108" fill="none" stroke="#C62828" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#marrC)"/>
         <!-- rain cloud symbol -->
         <ellipse cx="345" cy="175" rx="14" ry="8" fill="#EF9A9A"/>
         <ellipse cx="335" cy="180" rx="10" ry="7" fill="#EF9A9A"/>
@@ -1134,11 +1111,11 @@
         <text x="328" y="263" font-size="13" fill="#C62828" text-anchor="middle" font-weight="bold">Bay of Bengal Branch</text>
         <text x="328" y="274" font-size="13" fill="#555" text-anchor="middle">arrives June (E coast + NE)</text>
 
-        <!-- Meeting point in central India -->
-        <circle cx="218" cy="158" r="6" fill="#2E7D32"/>
-        <line x1="218" y1="158" x2="218" y2="193" stroke="#2E7D32" stroke-width="1.5"/>
-        <text x="218" y="208" font-size="13" fill="#2E7D32" text-anchor="middle" font-weight="bold">Branches merge</text>
-        <text x="218" y="219" font-size="13" fill="#2E7D32" text-anchor="middle">over central India</text>
+        <!-- Meeting point in central India (lat~20N lon~79E → x:184,y:94) -->
+        <circle cx="192" cy="98" r="6" fill="#2E7D32"/>
+        <line x1="192" y1="98" x2="192" y2="133" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="192" y="148" font-size="13" fill="#2E7D32" text-anchor="middle" font-weight="bold">Branches merge</text>
+        <text x="192" y="161" font-size="13" fill="#2E7D32" text-anchor="middle">over central India</text>
 
         <!-- Title -->
         <rect x="90" y="300" width="225" height="22" rx="4" fill="#E3F2FD"/>

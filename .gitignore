@@ -1,0 +1,8 @@
+.DS_Store
+~$*.xlsx
+*.webp
+*.jpeg
+*.jpg
+*.png
+*.gif
+google_classroom/**/*.rtfd/
