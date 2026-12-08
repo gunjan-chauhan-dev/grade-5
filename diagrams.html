@@ -526,78 +526,130 @@
     <!-- Heart -->
     <div class="diagram-card">
       <div class="diagram-card-title" style="color:var(--blue);">Diagram 7: Heart — 4 Chambers</div>
-      <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 545 490" xmlns="http://www.w3.org/2000/svg">
         <title>Heart 4 Chambers</title>
         <defs>
-          <marker id="arrowB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#1565C0"/>
+          <marker id="hArrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#1565C0"/>
           </marker>
-          <marker id="arrowR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#C62828"/>
+          <marker id="hArrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#C62828"/>
           </marker>
+          <marker id="hArrW" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(255,255,255,0.92)"/>
+          </marker>
+          <!-- Clip heart outline for chamber fills -->
+          <clipPath id="hClip">
+            <path d="M 192,406 C 120,358 72,298 72,222 C 72,152 112,118 155,118 C 180,118 200,130 220,150 C 242,128 268,100 312,100 C 358,100 406,142 406,210 C 406,282 358,338 260,390 Z"/>
+          </clipPath>
         </defs>
 
-        <!-- Legend bar -->
-        <rect x="10" y="8" width="195" height="26" rx="5" fill="#BBDEFB"/>
-        <text x="107" y="25" font-size="13" fill="#1565C0" text-anchor="middle" font-weight="bold">🔵 Right Side — deoxygenated</text>
-        <rect x="295" y="8" width="195" height="26" rx="5" fill="#FFCDD2"/>
-        <text x="393" y="25" font-size="13" fill="#C62828" text-anchor="middle" font-weight="bold">🔴 Left Side — oxygenated</text>
+        <!-- Heart base (outer shape, light pink) -->
+        <path d="M 192,406 C 120,358 72,298 72,222 C 72,152 112,118 155,118 C 180,118 200,130 220,150 C 242,128 268,100 312,100 C 358,100 406,142 406,210 C 406,282 358,338 260,390 Z"
+              fill="#F8BBD9" stroke="#880E4F" stroke-width="3.5"/>
 
-        <!-- Vessels at top -->
-        <!-- Vena Cava (RA inlet, viewer-left) -->
-        <rect x="62" y="38" width="96" height="26" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.5"/>
-        <text x="110" y="55" font-size="12" fill="#1565C0" text-anchor="middle" font-weight="bold">Vena Cava ↓</text>
-        <!-- Pulmonary Artery (RV outlet, viewer-left) -->
-        <rect x="62" y="68" width="96" height="22" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.5"/>
-        <text x="110" y="83" font-size="12" fill="#1565C0" text-anchor="middle" font-weight="bold">Pulm. Artery →lungs</text>
+        <!-- Right side (viewer's LEFT = anatomical RIGHT = deoxygenated = BLUE) -->
+        <rect x="72" y="100" width="154" height="315" fill="#90CAF9" clip-path="url(#hClip)" opacity="0.7"/>
 
-        <!-- Pulmonary Vein (LA inlet, viewer-right) -->
-        <rect x="342" y="38" width="96" height="26" rx="4" fill="#FFCDD2" stroke="#C62828" stroke-width="1.5"/>
-        <text x="390" y="55" font-size="12" fill="#C62828" text-anchor="middle" font-weight="bold">Pulm. Vein ↓</text>
-        <!-- Aorta (LV outlet, viewer-right) -->
-        <rect x="342" y="68" width="96" height="22" rx="4" fill="#FFCDD2" stroke="#C62828" stroke-width="1.5"/>
-        <text x="390" y="83" font-size="12" fill="#C62828" text-anchor="middle" font-weight="bold">Aorta →body</text>
+        <!-- Left ventricle shading (thicker muscle wall, slightly deeper pink) -->
+        <path d="M 226,228 Q 406,218 406,228 L 406,285 Q 360,348 258,392 L 192,406 Q 192,290 226,228 Z"
+              fill="#F06292" clip-path="url(#hClip)" opacity="0.38"/>
 
-        <!-- Heart shape (outer) -->
-        <path d="M250,370 C160,310 65,250 65,170 C65,120 100,92 138,92 C170,92 202,110 250,138 C298,110 330,92 362,92 C400,92 435,120 435,170 C435,250 340,310 250,370Z"
-              fill="#FFE4E4" stroke="#B71C1C" stroke-width="3"/>
+        <!-- Heart outline on top of fills -->
+        <path d="M 192,406 C 120,358 72,298 72,222 C 72,152 112,118 155,118 C 180,118 200,130 220,150 C 242,128 268,100 312,100 C 358,100 406,142 406,210 C 406,282 358,338 260,390 Z"
+              fill="none" stroke="#880E4F" stroke-width="3.5"/>
 
-        <!-- Septum -->
-        <line x1="250" y1="104" x2="250" y2="358" stroke="#B71C1C" stroke-width="3" stroke-dasharray="8,5"/>
+        <!-- Septum (wall between right and left) -->
+        <line x1="224" y1="123" x2="192" y2="406" stroke="#880E4F" stroke-width="3"/>
 
-        <!-- AV valve divider -->
-        <path d="M 85,188 Q 250,172 415,188" fill="none" stroke="#B71C1C" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <!-- AV valve boundary (atria / ventricle) -->
+        <path d="M 76,228 Q 230,215 405,228" fill="none" stroke="#880E4F" stroke-width="2" stroke-dasharray="6,4"/>
 
-        <!-- Right Atrium fill (viewer-left top) -->
-        <path d="M 86,170 Q 86,186 250,180 L 250,104 C 190,104 100,120 86,170 Z" fill="#BBDEFB" opacity="0.85"/>
-        <text x="162" y="138" font-size="15" fill="#1565C0" text-anchor="middle" font-weight="bold">Right Atrium</text>
-        <text x="162" y="155" font-size="12" fill="#1565C0" text-anchor="middle">receives blood</text>
-        <text x="162" y="169" font-size="12" fill="#1565C0" text-anchor="middle">FROM BODY</text>
+        <!-- ═══ VESSELS ═══ -->
 
-        <!-- Left Atrium fill (viewer-right top) -->
-        <path d="M 414,170 Q 414,186 250,180 L 250,104 C 310,104 400,120 414,170 Z" fill="#FFCDD2" opacity="0.85"/>
-        <text x="338" y="138" font-size="15" fill="#C62828" text-anchor="middle" font-weight="bold">Left Atrium</text>
-        <text x="338" y="155" font-size="12" fill="#C62828" text-anchor="middle">receives blood</text>
-        <text x="338" y="169" font-size="12" fill="#C62828" text-anchor="middle">FROM LUNGS</text>
+        <!-- Superior Vena Cava (SVC): blue tube, top-left, entering right atrium from above -->
+        <rect x="93" y="38" width="30" height="82" rx="10" fill="#90CAF9" stroke="#1565C0" stroke-width="2.5"/>
 
-        <!-- Right Ventricle fill (viewer-left bottom) -->
-        <path d="M 85,190 Q 65,280 250,365 Q 148,330 148,190 Z" fill="#90CAF9" opacity="0.85"/>
-        <text x="140" y="252" font-size="15" fill="#1565C0" text-anchor="middle" font-weight="bold">Right</text>
-        <text x="140" y="269" font-size="15" fill="#1565C0" text-anchor="middle" font-weight="bold">Ventricle</text>
-        <text x="140" y="288" font-size="12" fill="#1565C0" text-anchor="middle">pumps to</text>
-        <text x="140" y="302" font-size="12" fill="#1565C0" text-anchor="middle">LUNGS</text>
+        <!-- Inferior Vena Cava (IVC): blue tube, bottom-left, exits right atrium going down -->
+        <rect x="93" y="290" width="30" height="90" rx="10" fill="#90CAF9" stroke="#1565C0" stroke-width="2.5"/>
 
-        <!-- Left Ventricle fill (viewer-right bottom) — thicker border -->
-        <path d="M 415,190 Q 435,280 250,365 Q 352,330 352,190 Z" fill="#EF9A9A" opacity="0.85"/>
-        <text x="360" y="252" font-size="15" fill="#C62828" text-anchor="middle" font-weight="bold">Left</text>
-        <text x="360" y="269" font-size="15" fill="#C62828" text-anchor="middle" font-weight="bold">Ventricle</text>
-        <text x="360" y="288" font-size="12" fill="#C62828" text-anchor="middle">pumps to</text>
-        <text x="360" y="302" font-size="12" fill="#C62828" text-anchor="middle">BODY</text>
-        <text x="360" y="318" font-size="12" fill="#880E4F" text-anchor="middle" font-weight="bold">★ thickest wall</text>
+        <!-- Pulmonary Artery: blue, exits right ventricle going up → lungs -->
+        <rect x="150" y="38" width="30" height="82" rx="10" fill="#90CAF9" stroke="#1565C0" stroke-width="2.5"/>
+
+        <!-- Aorta: large pink arch from left ventricle up and over (matches reference) -->
+        <path d="M 268,102 C 268,54 318,24 368,42"
+              fill="none" stroke="#C62828" stroke-width="22" stroke-linecap="round"/>
+        <path d="M 268,102 C 268,54 318,24 368,42"
+              fill="none" stroke="#F8BBD9" stroke-width="11" stroke-linecap="round"/>
+
+        <!-- Pulmonary Veins: two pink tubes from both lungs → entering left atrium (right side) -->
+        <rect x="405" y="142" width="52" height="20" rx="8" fill="#F48FB1" stroke="#C62828" stroke-width="2"/>
+        <rect x="405" y="172" width="52" height="20" rx="8" fill="#F48FB1" stroke="#C62828" stroke-width="2"/>
+
+        <!-- ═══ CHAMBER LABELS ═══ -->
+        <text x="144" y="162" font-size="14" fill="#0D47A1" text-anchor="middle" font-weight="800">Right</text>
+        <text x="144" y="180" font-size="14" fill="#0D47A1" text-anchor="middle" font-weight="800">Atrium</text>
+        <text x="140" y="286" font-size="14" fill="#0D47A1" text-anchor="middle" font-weight="800">Right</text>
+        <text x="140" y="304" font-size="14" fill="#0D47A1" text-anchor="middle" font-weight="800">Ventricle</text>
+
+        <text x="318" y="162" font-size="14" fill="#880E4F" text-anchor="middle" font-weight="800">Left</text>
+        <text x="318" y="180" font-size="14" fill="#880E4F" text-anchor="middle" font-weight="800">Atrium</text>
+        <text x="324" y="295" font-size="14" fill="#880E4F" text-anchor="middle" font-weight="800">Left</text>
+        <text x="324" y="313" font-size="14" fill="#880E4F" text-anchor="middle" font-weight="800">Ventricle</text>
+        <text x="324" y="332" font-size="12" fill="#AD1457" text-anchor="middle">★ thickest wall</text>
+
+        <!-- ═══ EXTERNAL LABELS WITH LEADER LINES ═══ -->
+
+        <!-- SVC label (left side) -->
+        <line x1="93" y1="70" x2="72" y2="70" stroke="#1565C0" stroke-width="1.5" marker-end="url(#hArrB)"/>
+        <text x="4" y="62" font-size="12" fill="#0D47A1" font-weight="bold">Superior</text>
+        <text x="4" y="77" font-size="12" fill="#0D47A1" font-weight="bold">vena cava</text>
+        <!-- To upper body -->
+        <line x1="108" y1="38" x2="108" y2="30" stroke="#888" stroke-width="1.5"/>
+        <text x="108" y="22" font-size="11" fill="#444" text-anchor="middle">↑ To upper body</text>
+
+        <!-- IVC label (left side) -->
+        <line x1="93" y1="335" x2="72" y2="335" stroke="#1565C0" stroke-width="1.5" marker-end="url(#hArrB)"/>
+        <text x="4" y="328" font-size="12" fill="#0D47A1" font-weight="bold">Inferior</text>
+        <text x="4" y="343" font-size="12" fill="#0D47A1" font-weight="bold">vena cava</text>
+        <!-- From lower body -->
+        <line x1="108" y1="383" x2="108" y2="390" stroke="#888" stroke-width="1.5"/>
+        <text x="108" y="398" font-size="11" fill="#444" text-anchor="middle">↑ From lower body</text>
+
+        <!-- Pulmonary artery label (top-centre) -->
+        <line x1="168" y1="38" x2="192" y2="28" stroke="#1565C0" stroke-width="1.5" marker-end="url(#hArrB)"/>
+        <text x="196" y="20" font-size="12" fill="#0D47A1" font-weight="bold">Pulmonary artery</text>
+        <text x="196" y="34" font-size="11" fill="#444">→ to lungs</text>
+
+        <!-- Aorta label (top-right) -->
+        <text x="378" y="22" font-size="12" fill="#880E4F" font-weight="bold">Aorta</text>
+        <text x="378" y="37" font-size="11" fill="#444">→ to body</text>
+
+        <!-- Pulmonary veins label (right side) -->
+        <line x1="457" y1="152" x2="472" y2="145" stroke="#C62828" stroke-width="1.5" marker-end="url(#hArrR)"/>
+        <text x="466" y="140" font-size="12" fill="#880E4F" font-weight="bold">Pulmonary</text>
+        <text x="466" y="155" font-size="12" fill="#880E4F" font-weight="bold">veins</text>
+        <text x="466" y="170" font-size="11" fill="#444">← from lungs</text>
+
+        <!-- ═══ BLOOD FLOW ARROWS (white, inside chambers) ═══ -->
+        <!-- RA → RV -->
+        <path d="M 150,168 L 150,205" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" marker-end="url(#hArrW)"/>
+        <!-- RV pump arc -->
+        <path d="M 148,268 C 148,305 164,308 164,268" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" marker-end="url(#hArrW)"/>
+        <!-- LA → LV -->
+        <path d="M 318,168 L 318,205" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" marker-end="url(#hArrW)"/>
+        <!-- LV pump arc -->
+        <path d="M 325,282 C 325,320 342,322 342,282" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" marker-end="url(#hArrW)"/>
+
+        <!-- ═══ LEGEND ═══ -->
+        <rect x="10" y="430" width="230" height="26" rx="5" fill="#BBDEFB"/>
+        <text x="125" y="447" font-size="12.5" fill="#0D47A1" text-anchor="middle" font-weight="bold">🔵 Right side — deoxygenated</text>
+        <rect x="258" y="430" width="230" height="26" rx="5" fill="#FFCDD2"/>
+        <text x="373" y="447" font-size="12.5" fill="#880E4F" text-anchor="middle" font-weight="bold">🔴 Left side — oxygenated</text>
 
         <!-- Exam trap -->
-        <rect x="20" y="382" width="460" height="30" rx="5" fill="#FFEBEE" stroke="#E57373" stroke-width="1.5"/>
-        <text x="250" y="401" font-size="13" fill="#B71C1C" text-anchor="middle" font-weight="bold">⚠ Pulmonary ARTERY carries DEoxygenated blood — the ONLY artery that does!</text>
+        <rect x="10" y="460" width="522" height="24" rx="4" fill="#FCE4EC" stroke="#E57373" stroke-width="1.5"/>
+        <text x="271" y="476" font-size="12" fill="#B71C1C" text-anchor="middle" font-weight="bold">⚠ Pulmonary artery carries deoxygenated blood — the ONLY artery that does!</text>
       </svg>
       <div class="diagram-note">
         <b>Remember:</b> Right side = deoxygenated (blue); Left side = oxygenated (red). <span class="trap">⚠ The pulmonary artery is the ONLY artery that carries deoxygenated blood — a very common exam trap.</span>
