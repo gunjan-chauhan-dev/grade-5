@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 5 — Vol 2 Exam Prep | Empyrean School</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* === GLOBAL === */
+:root {
+  --teal:#1F7A8C;--green:#2E7D32;--orange:#E65100;
+  --purple:#6A1B9A;--blue:#1565C0;--red:#C62828;
+  --lt-teal:#E0F4F8;--lt-green:#E8F5E9;--lt-orange:#FFF3E0;
+  --lt-purple:#F3E5F5;--lt-blue:#E3F2FD;--lt-yellow:#FFFDE7;
+  --bg:#f5f7fa;--brown:#795548;--lt-brown:#EFEBE9;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Trebuchet MS',system-ui,sans-serif;background:#f5f7fa;color:#222;font-size:16px;}
+p,li,div{line-height:1.65;}
+
+/* === APP NAV === */
+#app-nav{
+  position:fixed;top:0;left:0;right:0;height:44px;z-index:9999;
+  background:#1a1a2e;display:flex;align-items:center;
+  border-bottom:2px solid #333;
+}
+.app-nav-btn{
+  flex:1;height:44px;border:none;background:transparent;
+  color:#aaa;font-family:'Nunito',sans-serif;font-size:.8rem;
+  font-weight:700;cursor:pointer;padding:0 .3rem;
+  border-bottom:3px solid transparent;transition:color .15s;
+}
+.app-nav-btn:hover{color:#fff;}
+.app-nav-btn.active{color:#fff;border-bottom-color:#64B5F6;}
+
+/* === PAGE MANAGEMENT === */
+.app-page{display:none;}
+.app-page.active-page{display:block;}
+
+/* === INDEX PAGE === */
+#pg-index{padding-top:44px;}
+#pg-index header{
+  background:linear-gradient(135deg,#1F7A8C 0%,#1565C0 100%);
+  color:white;padding:2rem 1.5rem 1.5rem;text-align:center;
+}
+#pg-index header h1{font-size:1.8rem;font-weight:700;margin-bottom:.3rem;}
+#pg-index header p{font-size:1rem;opacity:.9;}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:.25rem .9rem;font-size:.85rem;margin-top:.6rem;}
+#pg-index .container{max-width:960px;margin:0 auto;padding:1.5rem;}
+.schedule-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem;justify-content:center;}
+.exam-pill{border-radius:24px;padding:.45rem 1rem;font-size:.82rem;font-weight:600;color:white;white-space:nowrap;display:flex;align-items:center;gap:.4rem;}
+.exam-pill .date{opacity:.85;font-weight:400;font-size:.78rem;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.card-header{padding:1rem 1.2rem .8rem;display:flex;justify-content:space-between;align-items:flex-start;}
+.card-header h2{font-size:1.1rem;color:white;}
+.card-header .exam-date{font-size:.78rem;color:rgba(255,255,255,.85);margin-top:.15rem;}
+.card-header .day-label{background:rgba(255,255,255,.25);border-radius:8px;padding:.2rem .6rem;font-size:.75rem;color:white;font-weight:600;white-space:nowrap;}
+.card-body{padding:.8rem 1.2rem 1rem;}
+.topics{list-style:none;margin-bottom:.8rem;}
+.topics li{font-size:.85rem;padding:.2rem 0;display:flex;gap:.5rem;align-items:baseline;color:#444;}
+.topics li::before{content:"▸";flex-shrink:0;}
+.files{display:flex;flex-direction:column;gap:.4rem;}
+.file-link{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:500;transition:opacity .15s;}
+.file-link:hover{opacity:.8;}
+.file-link .icon{font-size:1rem;}
+.trap-box{margin-top:.8rem;border-radius:7px;padding:.6rem .8rem;font-size:.8rem;border-left:3px solid;}
+.trap-box strong{display:block;margin-bottom:.2rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;}
+.trap-box ul{padding-left:1rem;}
+.trap-box li{padding:.1rem 0;}
+.yt-links{margin-top:.75rem;display:flex;flex-direction:column;gap:.3rem;}
+.yt-links-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-bottom:.15rem;}
+.yt-link{display:flex;align-items:center;gap:.45rem;padding:.28rem .65rem;border-radius:5px;text-decoration:none;font-size:.8rem;background:#FEE2E2;color:#991B1B;transition:background .15s;}
+.yt-link:hover{background:#FECACA;}
+.yt-link .yt-icon{font-size:.95rem;flex-shrink:0;}
+.tips-section{background:white;border-radius:12px;padding:1.2rem 1.5rem;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:1.5rem;}
+.tips-section h2{font-size:1rem;font-weight:700;color:#333;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;}
+.tip{border-radius:8px;padding:.6rem .8rem;font-size:.82rem;}
+.tip strong{display:block;font-size:.78rem;margin-bottom:.15rem;}
+#pg-index footer{text-align:center;padding:1rem;font-size:.78rem;color:#888;}
+#pg-index footer a{color:#1F7A8C;text-decoration:none;}
+.sci .card-header{background:var(--blue);}
+.sci .file-link.notes{background:var(--lt-blue);color:var(--blue);}
+.sci .file-link.ws{background:var(--blue);color:white;}
+.sci .trap-box{background:#EEF5FF;border-color:var(--blue);color:#1a3a6e;}
+.sci .exam-pill,.exam-pill.sci{background:var(--blue);}
+.eng .card-header{background:var(--teal);}
+.eng .file-link.notes{background:var(--lt-teal);color:var(--teal);}
+.eng .file-link.ws{background:var(--teal);color:white;}
+.eng .trap-box{background:#E8F7FA;border-color:var(--teal);color:#0d4a57;}
+.eng .exam-pill,.exam-pill.eng{background:var(--teal);}
+.mar .card-header{background:var(--orange);}
+.mar .file-link.notes{background:var(--lt-orange);color:var(--orange);}
+.mar .file-link.ws{background:var(--orange);color:white;}
+.mar .trap-box{background:#FFF8F0;border-color:var(--orange);color:#7a3200;}
+.mar .exam-pill,.exam-pill.mar{background:var(--orange);}
+.mat .card-header{background:var(--green);}
+.mat .file-link.notes{background:var(--lt-green);color:var(--green);}
+.mat .file-link.ws{background:var(--green);color:white;}
+.mat .file-link.drill{background:#C8E6C9;color:#1b5e20;}
+.mat .trap-box{background:#EEF9EE;border-color:var(--green);color:#1b4a20;}
+.mat .exam-pill,.exam-pill.mat{background:var(--green);}
+.sst .card-header{background:#795548;}
+.sst .file-link.notes{background:#EFEBE9;color:#4e342e;}
+.sst .file-link.ws{background:#795548;color:white;}
+.sst .trap-box{background:#FBF5F3;border-color:#795548;color:#3e2723;}
+.sst .exam-pill,.exam-pill.sst{background:#795548;}
+.hin .card-header{background:var(--purple);}
+.hin .file-link.notes{background:var(--lt-purple);color:var(--purple);}
+.hin .file-link.ws{background:var(--purple);color:white;}
+.hin .trap-box{background:#F7F0FB;border-color:var(--purple);color:#420c78;}
+.hin .exam-pill,.exam-pill.hin{background:var(--purple);}
+.res-subject{margin-bottom:1.2rem;}
+.res-subject-title{font-size:.88rem;font-weight:700;padding:.35rem .8rem;border-radius:6px;color:white;display:inline-block;margin-bottom:.5rem;}
+.res-links{display:flex;flex-wrap:wrap;gap:.4rem;}
+.res-link{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .7rem;border-radius:5px;text-decoration:none;font-size:.78rem;font-weight:500;transition:opacity .15s;}
+.res-link:hover{opacity:.75;}
+.res-ppt{background:#FFF3E0;color:#BF360C;}
+.res-pdf{background:#E8F5E9;color:#1B5E20;}
+.res-ws{background:#E3F2FD;color:#0D47A1;}
+.res-key{background:#F3E5F5;color:#4A148C;}
+.res-pp{background:#FCE4EC;color:#880E4F;}
+@media(max-width:500px){
+  #pg-index header h1{font-size:1.4rem;}
+  .cards{grid-template-columns:1fr;}
+}
+
+/* === FLASHCARDS PAGE === */
+#pg-flashcards{padding-top:44px;}
+#pg-flashcards .fc-root{
+  --sci:#1565C0;--sci-lt:#E3F2FD;--eng:#1F7A8C;--eng-lt:#E0F4F8;
+  --mar:#E65100;--mar-lt:#FFF3E0;--mat:#2E7D32;--mat-lt:#E8F5E9;
+  --sst:#795548;--sst-lt:#EFEBE9;--hin:#6A1B9A;--hin-lt:#F3E5F5;
+  --accent:var(--sci);--sidebar-w:160px;
+  display:flex;min-height:calc(100vh - 44px);
+}
+#pg-flashcards .sidebar{
+  width:160px;flex-shrink:0;background:#1a1a2e;
+  position:sticky;top:44px;height:calc(100vh - 44px);overflow-y:auto;
+  display:flex;flex-direction:column;padding:.75rem .5rem;gap:.3rem;
+}
+#pg-flashcards .sidebar .back-link{color:#aaa;text-decoration:none;font-size:.75rem;padding:.4rem .5rem;border-radius:6px;display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;cursor:pointer;}
+#pg-flashcards .sidebar .back-link:hover{background:rgba(255,255,255,.08);}
+#pg-flashcards .sub-btn{display:flex;align-items:center;gap:.55rem;padding:.6rem .7rem;border-radius:8px;border:none;background:transparent;color:#ccc;font-size:.82rem;font-weight:600;cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s;}
+#pg-flashcards .sub-btn:hover{background:rgba(255,255,255,.08);}
+#pg-flashcards .sub-btn.active{color:#fff;}
+#pg-flashcards .sub-btn .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+#pg-flashcards .sub-btn .sub-label{flex:1;}
+#pg-flashcards .sub-btn .sub-date{font-size:.68rem;opacity:.7;font-weight:400;}
+#pg-flashcards .fc-content{flex:1;padding:1.5rem 1.5rem 3rem;max-width:900px;}
+#pg-flashcards .subject-panel{display:none;}
+#pg-flashcards .subject-panel.active{display:block;}
+#pg-flashcards .subj-header{margin-bottom:1.2rem;}
+#pg-flashcards .subj-header h1{font-size:1.5rem;font-weight:700;}
+#pg-flashcards .subj-header p{font-size:.85rem;color:#666;margin-top:.2rem;}
+#pg-flashcards .subj-progress{margin-top:.6rem;display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:#555;}
+#pg-flashcards .progress-bar{flex:1;max-width:200px;height:6px;background:#ddd;border-radius:3px;overflow:hidden;}
+#pg-flashcards .progress-fill{height:100%;border-radius:3px;transition:width .3s;}
+#pg-flashcards .topic-section{margin-bottom:1rem;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+#pg-flashcards .topic-header{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;cursor:pointer;user-select:none;font-weight:600;font-size:.9rem;}
+#pg-flashcards .topic-header:hover{filter:brightness(.96);}
+#pg-flashcards .topic-header .th-left{display:flex;align-items:center;gap:.6rem;}
+#pg-flashcards .count-badge{font-size:.72rem;font-weight:400;padding:.15rem .5rem;border-radius:10px;background:rgba(255,255,255,.3);}
+#pg-flashcards .topic-header .th-right{display:flex;align-items:center;gap:.6rem;}
+#pg-flashcards .toggle-btn{font-size:.75rem;padding:.2rem .6rem;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;background:transparent;color:inherit;cursor:pointer;font-weight:600;}
+#pg-flashcards .arrow{font-size:.7rem;transition:transform .2s;}
+#pg-flashcards .topic-section.collapsed .arrow{transform:rotate(-90deg);}
+#pg-flashcards .topic-body{background:#fff;padding:1rem;}
+#pg-flashcards .topic-section.collapsed .topic-body{display:none;}
+#pg-flashcards .topic-prog{font-size:.75rem;color:#888;margin-bottom:.7rem;}
+#pg-flashcards .cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;}
+#pg-flashcards .flip-card{height:120px;perspective:800px;cursor:pointer;outline:none;}
+#pg-flashcards .flip-card:focus .flip-inner{box-shadow:0 0 0 3px var(--accent);}
+#pg-flashcards .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .4s ease;border-radius:8px;}
+#pg-flashcards .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+#pg-flashcards .flip-front,#pg-flashcards .flip-back{position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:.8rem;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:.83rem;line-height:1.4;}
+#pg-flashcards .flip-front{background:#fff;border:1.5px solid #e0e0e0;color:#333;font-weight:600;}
+#pg-flashcards .flip-back{color:#fff;transform:rotateY(180deg);font-weight:500;}
+#pg-flashcards .flip-card.reviewed .flip-front::after{content:"✓";position:absolute;top:5px;right:7px;font-size:.75rem;color:#4CAF50;font-weight:700;}
+#pg-flashcards .mobile-tabs{display:none;overflow-x:auto;white-space:nowrap;padding:.5rem .75rem;background:#1a1a2e;gap:.4rem;scrollbar-width:none;}
+#pg-flashcards .mobile-tabs::-webkit-scrollbar{display:none;}
+#pg-flashcards .mobile-tab-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:20px;border:none;background:rgba(255,255,255,.1);color:#ccc;font-size:.8rem;font-weight:600;cursor:pointer;}
+#pg-flashcards .mobile-tab-btn.active{color:#fff;}
+#pg-flashcards .sci-theme .topic-header{background:#1565C0;color:#fff;}
+#pg-flashcards .sci-theme .flip-back{background:#1565C0;}
+#pg-flashcards .sci-theme .progress-fill,#pg-flashcards .sci-theme .sub-btn.active{background:#1565C0;}
+#pg-flashcards .eng-theme .topic-header{background:#1F7A8C;color:#fff;}
+#pg-flashcards .eng-theme .flip-back{background:#1F7A8C;}
+#pg-flashcards .eng-theme .progress-fill,#pg-flashcards .eng-theme .sub-btn.active{background:#1F7A8C;}
+#pg-flashcards .mar-theme .topic-header{background:#E65100;color:#fff;}
+#pg-flashcards .mar-theme .flip-back{background:#E65100;}
+#pg-flashcards .mar-theme .progress-fill,#pg-flashcards .mar-theme .sub-btn.active{background:#E65100;}
+#pg-flashcards .mat-theme .topic-header{background:#2E7D32;color:#fff;}
+#pg-flashcards .mat-theme .flip-back{background:#2E7D32;}
+#pg-flashcards .mat-theme .progress-fill,#pg-flashcards .mat-theme .sub-btn.active{background:#2E7D32;}
+#pg-flashcards .sst-theme .topic-header{background:#795548;color:#fff;}
+#pg-flashcards .sst-theme .flip-back{background:#795548;}
+#pg-flashcards .sst-theme .progress-fill,#pg-flashcards .sst-theme .sub-btn.active{background:#795548;}
+#pg-flashcards .hin-theme .topic-header{background:#6A1B9A;color:#fff;}
+#pg-flashcards .hin-theme .flip-back{background:#6A1B9A;}
+#pg-flashcards .hin-theme .progress-fill,#pg-flashcards .hin-theme .sub-btn.active{background:#6A1B9A;}
+@media(max-width:520px){#pg-flashcards .cards-grid{grid-template-columns:1fr;}}
+@media(max-width:680px){
+  #pg-flashcards .sidebar{display:none;}
+  #pg-flashcards .mobile-tabs{display:flex;}
+  #pg-flashcards .fc-content{padding:1rem .9rem 2rem;}
+  #pg-flashcards .subj-header h1{font-size:1.2rem;}
+  #pg-flashcards .flip-card{height:110px;}
+}
+
+/* === DIAGRAMS PAGE === */
+#pg-diagrams{padding-top:44px;}
+#pg-diagrams header{background:linear-gradient(135deg,#1F7A8C,#1565C0);color:white;padding:1.8rem 1.5rem 1.2rem;text-align:center;}
+#pg-diagrams header h1{font-size:1.8rem;font-weight:800;margin-bottom:.3rem;}
+#pg-diagrams header p{font-size:1rem;opacity:.88;}
+#pg-diagrams .back-btn{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.9);color:#1565C0;text-decoration:none;font-weight:700;font-size:.9rem;padding:.4rem 1rem;border-radius:20px;margin-top:.8rem;cursor:pointer;}
+#pg-diagrams .jump-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.9rem 1rem;background:white;border-bottom:1px solid #e0e0e0;position:sticky;top:44px;z-index:10;}
+#pg-diagrams .jump-nav a{padding:.35rem .9rem;border-radius:16px;font-size:.88rem;font-weight:700;text-decoration:none;color:white;}
+#pg-diagrams .container{max-width:1000px;margin:0 auto;padding:1.5rem;}
+#pg-diagrams .section{margin-bottom:2.5rem;}
+#pg-diagrams .section-title{font-size:1.4rem;font-weight:800;color:white;padding:.7rem 1.2rem;border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+#pg-diagrams .diagram-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:1.2rem;}
+#pg-diagrams .diagram-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.09);}
+#pg-diagrams .diagram-card-title{font-size:1rem;font-weight:700;padding:.6rem 1rem;border-bottom:1px solid #eee;}
+#pg-diagrams .diagram-card svg{width:100%;height:auto;display:block;}
+#pg-diagrams .diagram-note{font-size:.95rem;padding:.7rem 1rem;background:#f9f9f9;border-top:1px solid #eee;color:#444;line-height:1.65;}
+#pg-diagrams .diagram-note .trap{color:#C62828;font-weight:700;}
+#pg-diagrams .pv-wrap{padding:.9rem;}
+#pg-diagrams .pv-table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center;}
+#pg-diagrams .pv-table th,#pg-diagrams .pv-table td{border:1px solid #ccc;padding:.45rem .35rem;}
+#pg-diagrams .pv-table .whole{background:#C8E6C9;}
+#pg-diagrams .pv-table .dp{background:#FF8F00;color:white;font-weight:800;font-size:1.2rem;}
+#pg-diagrams .pv-table .dec{background:#BBDEFB;}
+#pg-diagrams .pv-table .digit{font-size:1.3rem;font-weight:800;}
+#pg-diagrams .pv-arrows{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.88rem;}
+#pg-diagrams .pv-arrows .arr{background:#E8F5E9;padding:.35rem .7rem;border-radius:5px;color:#1B5E20;font-weight:700;}
+#pg-diagrams .diag-floatnav{position:fixed;bottom:1.4rem;right:1.2rem;z-index:100;display:flex;align-items:center;gap:.4rem;background:rgba(25,25,35,.9);backdrop-filter:blur(10px);color:white;border-radius:2rem;padding:.4rem .9rem;font-size:.88rem;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.45);touch-action:manipulation;}
+#pg-diagrams .diag-floatnav button{background:none;border:none;color:white;font-size:1.4rem;cursor:pointer;padding:.05rem .35rem;border-radius:.4rem;line-height:1;transition:background .15s;font-family:inherit;}
+#pg-diagrams .diag-floatnav button:hover{background:rgba(255,255,255,.18);}
+#pg-diagrams .diag-floatnav button:disabled{opacity:.3;cursor:default;}
+#pg-diagrams #diag-count{min-width:5.8rem;text-align:center;white-space:nowrap;}
+#pg-diagrams footer{text-align:center;padding:1rem;font-size:.78rem;color:#888;border-top:1px solid #e0e0e0;margin-top:1rem;padding-bottom:4.5rem;}
+#pg-diagrams footer a{color:#1F7A8C;text-decoration:none;}
+@media(max-width:520px){
+  #pg-diagrams .diagram-grid{grid-template-columns:1fr;}
+  #pg-diagrams header h1{font-size:1.4rem;}
+}
+
+/* === POEMS PAGE === */
+#pg-poems{
+  --navy:#0F172A;--navy2:#1E293B;--navy3:#334155;
+  --teal-p:#1F7A8C;--lt-teal-p:#E0F4F8;--orange-p:#E65100;--lt-orange-p:#FFF3E0;
+  --gold:#F59E0B;--rose:#F43F5E;--cyan:#06B6D4;
+  --pg-green:#22C55E;--violet:#8B5CF6;--pink:#EC4899;
+  --text:#E2E8F0;--muted:#94A3B8;--white:#fff;
+  height:calc(100vh - 44px);overflow-y:scroll;scroll-snap-type:y mandatory;
+  background:var(--navy);color:var(--text);font-size:16px;
+}
+#pg-poems .top-nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid #334155;display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;overflow-x:auto;scrollbar-width:none;}
+#pg-poems .top-nav::-webkit-scrollbar{display:none;}
+#pg-poems .nav-home{color:var(--muted);text-decoration:none;font-size:.8rem;white-space:nowrap;flex-shrink:0;cursor:pointer;}
+#pg-poems .nav-home:hover{color:var(--white);}
+#pg-poems .nav-sep{color:var(--navy3);flex-shrink:0;}
+#pg-poems .nav-pill{padding:.3rem .85rem;border-radius:20px;font-size:.78rem;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0;border:none;cursor:pointer;transition:opacity .15s;}
+#pg-poems .nav-pill:hover{opacity:.8;}
+#pg-poems .pill-dreams{background:var(--teal-p);color:#fff;}
+#pg-poems .pill-pomegranate{background:#9333EA;color:#fff;}
+#pg-poems .pill-marathi{background:var(--orange-p);color:#fff;}
+#pg-poems .pill-devices{background:#1E293B;color:var(--gold);border:1px solid #334155;}
+#pg-poems .poem-section{scroll-snap-align:start;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:5rem 1rem 3rem;}
+#pg-poems .poem-card{width:100%;max-width:780px;background:var(--navy2);border-radius:16px;box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;}
+#pg-poems .card-top{padding:1.4rem 1.6rem 1rem;}
+#pg-poems .poem-subject{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem;}
+#pg-poems .poem-title{font-family:'Nunito',sans-serif;font-size:1.8rem;font-weight:800;line-height:1.1;margin-bottom:.2rem;}
+#pg-poems .poem-author{font-size:.9rem;color:var(--muted);font-style:italic;margin-bottom:1rem;font-family:'Lora',Georgia,serif;}
+#pg-poems .device-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+#pg-poems .legend-chip{font-size:.7rem;font-weight:700;padding:.2rem .65rem;border-radius:12px;border:none;cursor:pointer;transition:.15s;text-transform:uppercase;letter-spacing:.04em;}
+#pg-poems .legend-chip:hover{opacity:.75;}
+#pg-poems .chip-metaphor{background:rgba(244,63,94,.15);color:#F43F5E;border:1px solid rgba(244,63,94,.3);}
+#pg-poems .chip-simile{background:rgba(245,158,11,.15);color:#F59E0B;border:1px solid rgba(245,158,11,.3);}
+#pg-poems .chip-person{background:rgba(6,182,212,.15);color:#06B6D4;border:1px solid rgba(6,182,212,.3);}
+#pg-poems .chip-alliter{background:rgba(34,197,94,.15);color:#22C55E;border:1px solid rgba(34,197,94,.3);}
+#pg-poems .chip-repetition{background:rgba(139,92,246,.15);color:#8B5CF6;border:1px solid rgba(139,92,246,.3);}
+#pg-poems .chip-imagery{background:rgba(236,72,153,.15);color:#EC4899;border:1px solid rgba(236,72,153,.3);}
+#pg-poems .poem-body{font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.2rem;line-height:2.2;padding:0 1.6rem 1rem;border-left:3px solid #334155;margin:0 1.6rem 1.4rem;}
+#pg-poems .stanza{margin-bottom:1.4rem;}
+#pg-poems .stanza:last-child{margin-bottom:0;}
+#pg-poems [data-device]{cursor:pointer;position:relative;border-radius:3px;padding:0 2px;}
+#pg-poems .hl-metaphor{border-bottom:2px solid #F43F5E;color:inherit;}
+#pg-poems .hl-simile{border-bottom:2px solid #F59E0B;color:inherit;}
+#pg-poems .hl-person{border-bottom:2px solid #06B6D4;color:inherit;}
+#pg-poems .hl-alliter{border-bottom:2px solid #22C55E;color:inherit;}
+#pg-poems .hl-repetition{border-bottom:2px solid #8B5CF6;color:inherit;}
+#pg-poems .hl-imagery{border-bottom:2px dashed #EC4899;color:inherit;}
+#pg-poems .tooltip{display:none;position:fixed;z-index:200;background:#1E293B;border:1px solid #475569;color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;line-height:1.5;border-radius:8px;padding:.5rem .8rem;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;}
+#pg-poems .tooltip.visible{display:block;}
+#pg-poems .tooltip-type{font-weight:700;margin-bottom:.2rem;}
+#pg-poems .analysis-tabs{display:flex;gap:0;border-bottom:1px solid #334155;padding:0 1.6rem;}
+#pg-poems .atab{padding:.55rem 1rem;font-size:.85rem;font-weight:700;font-family:'Nunito',sans-serif;background:none;border:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+#pg-poems .atab.active{color:var(--white);border-bottom-color:currentColor;}
+#pg-poems .atab-meaning.active{color:#F59E0B;}
+#pg-poems .atab-analysis.active{color:#06B6D4;}
+#pg-poems .atab-exam.active{color:#F43F5E;}
+#pg-poems .apanel{display:none;padding:1.2rem 1.6rem 1.6rem;font-size:1rem;line-height:1.65;}
+#pg-poems .apanel.active{display:block;}
+#pg-poems .meaning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.5rem;}
+#pg-poems .meaning-item{background:#0F172A;border-radius:8px;padding:.5rem .75rem;}
+#pg-poems .meaning-word{font-weight:700;font-size:.88rem;color:#F59E0B;}
+#pg-poems .meaning-def{font-size:.82rem;color:var(--muted);margin-top:.1rem;line-height:1.5;}
+#pg-poems .device-row{display:flex;gap:.5rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid #1E293B;}
+#pg-poems .device-row:last-child{border-bottom:none;}
+#pg-poems .device-quote{font-family:'Lora',Georgia,serif;font-style:italic;flex:1;font-size:.9rem;color:var(--text);line-height:1.5;}
+#pg-poems .device-tag{font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:8px;white-space:nowrap;flex-shrink:0;}
+#pg-poems .dtag-metaphor{background:rgba(244,63,94,.2);color:#F43F5E;}
+#pg-poems .dtag-simile{background:rgba(245,158,11,.2);color:#F59E0B;}
+#pg-poems .dtag-person{background:rgba(6,182,212,.2);color:#06B6D4;}
+#pg-poems .dtag-alliter{background:rgba(34,197,94,.2);color:#22C55E;}
+#pg-poems .dtag-repetition{background:rgba(139,92,246,.2);color:#8B5CF6;}
+#pg-poems .dtag-imagery{background:rgba(236,72,153,.2);color:#EC4899;}
+#pg-poems .theme-box{background:#0F172A;border-left:3px solid #06B6D4;border-radius:8px;padding:.75rem 1rem;margin-bottom:.8rem;font-size:.95rem;line-height:1.65;font-family:'Nunito',sans-serif;}
+#pg-poems .theme-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#06B6D4;margin-bottom:.25rem;font-family:'Nunito',sans-serif;}
+#pg-poems .exam-q{padding:.6rem 0;border-bottom:1px solid #1E293B;}
+#pg-poems .exam-q:last-child{border-bottom:none;}
+#pg-poems .exam-q-text{font-size:.9rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;font-family:'Nunito',sans-serif;}
+#pg-poems .exam-q-text::after{content:'▾';color:var(--muted);flex-shrink:0;}
+#pg-poems .exam-q-text.open::after{content:'▴';}
+#pg-poems .exam-ans{display:none;font-size:.88rem;color:var(--muted);margin-top:.35rem;padding-left:.8rem;line-height:1.65;border-left:2px solid #334155;font-family:'Nunito',sans-serif;}
+#pg-poems .exam-ans.visible{display:block;}
+#pg-poems .nature-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+#pg-poems .nature-table th{background:#0F172A;color:#E65100;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .75rem;text-align:left;}
+#pg-poems .nature-table td{padding:.4rem .75rem;border-bottom:1px solid #334155;}
+#pg-poems .nature-table tr:last-child td{border-bottom:none;}
+#pg-poems .nature-table td:first-child{color:#F59E0B;font-family:Georgia,serif;font-size:.95rem;}
+#pg-poems .theme-toggle{margin-left:auto;flex-shrink:0;background:none;border:1px solid #334155;color:var(--muted);border-radius:20px;padding:.25rem .75rem;font-size:.75rem;cursor:pointer;white-space:nowrap;}
+#pg-poems.light{background:#F8FAFC;color:#1E293B;--navy2:#fff;--navy3:#E2E8F0;--text:#1E293B;--muted:#64748B;}
+#pg-poems.light .poem-card{box-shadow:0 2px 24px rgba(0,0,0,.12);}
+#pg-poems.light .meaning-item,#pg-poems.light .theme-box,#pg-poems.light .exam-q{background:#F1F5F9;}
+#pg-poems.light .top-nav{background:rgba(248,250,252,.95);border-bottom-color:#E2E8F0;}
+#pg-poems .devices-section{scroll-snap-align:start;min-height:100vh;padding:5rem 1rem 3rem;display:flex;flex-direction:column;align-items:center;}
+#pg-poems .devices-card{width:100%;max-width:780px;background:var(--navy2);border-radius:16px;padding:1.6rem;box-shadow:0 0 60px rgba(0,0,0,.5);}
+#pg-poems .dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem;}
+#pg-poems .dev-item{background:#0F172A;border-radius:10px;padding:1rem;}
+#pg-poems .dev-name{font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.3rem;}
+#pg-poems .dev-def{font-family:'Nunito',sans-serif;font-size:.88rem;color:var(--muted);margin-bottom:.5rem;line-height:1.65;}
+#pg-poems .dev-ex{font-family:'Lora',Georgia,serif;font-style:italic;font-size:.9rem;border-left:2px solid currentColor;padding-left:.6rem;line-height:1.6;}
+@media(max-width:500px){
+  #pg-poems .poem-body{font-size:1rem;padding:0 1rem 1rem;margin:0 1rem 1rem;}
+  #pg-poems .card-top{padding:1rem;}
+  #pg-poems .poem-title{font-size:1.4rem;}
+  #pg-poems .analysis-tabs{padding:0 1rem;}
+  #pg-poems .apanel{padding:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ APP NAV ══ -->
+<div id="app-nav">
+  <button class="app-nav-btn active" id="nav-index" onclick="showPage('index')">🏠 Home</button>
+  <button class="app-nav-btn" id="nav-flashcards" onclick="showPage('flashcards')">🃏 Flashcards</button>
+  <button class="app-nav-btn" id="nav-diagrams" onclick="showPage('diagrams')">🗺️ Diagrams</button>
+  <button class="app-nav-btn" id="nav-poems" onclick="showPage('poems')">🌸 Poems</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INDEX PAGE
+══════════════════════════════════════════ -->
+<div id="pg-index" class="app-page active-page">
+
+<header>
+  <h1>Grade 5 — Volume 2 Exam Prep</h1>
+  <p>Empyrean School, Kharghar · December 2026</p>
+  <div class="badge">All revision notes &amp; practice worksheets ready to download ↓</div>
+  <div style="margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;">
+    <a href="#" onclick="showPage('flashcards');return false;" style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.95);color:#1565C0;text-decoration:none;font-weight:700;font-size:.9rem;padding:.5rem 1.3rem;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+      🃏 Revision Flashcards — All 6 Subjects →
+    </a>
+    <a href="#" onclick="showPage('diagrams');return false;" style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.95);color:#1F7A8C;text-decoration:none;font-weight:700;font-size:.9rem;padding:.5rem 1.3rem;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+      🗺️ Diagrams &amp; Maps →
+    </a>
+    <a href="#" onclick="showPage('poems');return false;" style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.95);color:#9333EA;text-decoration:none;font-weight:700;font-size:.9rem;padding:.5rem 1.3rem;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+      🌸 Poems &amp; Literary Devices →
+    </a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="schedule-bar" style="margin-top:1.5rem;">
+    <div class="exam-pill sci">📘 Science <span class="date">Dec 15</span></div>
+    <div class="exam-pill eng">📗 English <span class="date">Dec 16</span></div>
+    <div class="exam-pill mar">📙 Marathi <span class="date">Dec 17</span></div>
+    <div class="exam-pill mat">📐 Maths <span class="date">Dec 18</span></div>
+    <div class="exam-pill sst" style="background:#795548;">🌍 SST <span class="date">Dec 21</span></div>
+    <div class="exam-pill hin">📕 Hindi <span class="date">Dec 22</span></div>
+  </div>
+
+  <div class="cards">
+    <!-- SCIENCE -->
+    <div class="card sci">
+      <div class="card-header"><div><h2>Science</h2><div class="exam-date">Monday, 15 December</div></div><div class="day-label">Day 1</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Electrical Circuits — series vs parallel, conductors/insulators</li>
+          <li>Reproduction — plants (pollination, seed dispersal, germination) &amp; animals (viviparous/oviparous, metamorphosis)</li>
+          <li>Circulatory System — heart chambers, blood vessels, blood components</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Science_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (5 sheets)</a>
+          <a class="file-link ws" href="Grade5_Science_Vol2_Revision.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>Seeds do NOT need light to germinate (need water + warmth + air)</li><li>Pulmonary artery carries deoxygenated blood (despite being an artery)</li><li>Wind-pollinated flowers have small, dull petals — not colourful</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=electrical+circuits+series+parallel+grade+5+kids"><span class="yt-icon">▶</span> Electrical Circuits — series &amp; parallel</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=reproduction+plants+pollination+seed+dispersal+grade+5"><span class="yt-icon">▶</span> Reproduction — pollination &amp; seed dispersal</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=circulatory+system+heart+blood+vessels+grade+5+kids"><span class="yt-icon">▶</span> Circulatory System — heart &amp; blood</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=metamorphosis+complete+incomplete+butterfly+grade+5"><span class="yt-icon">▶</span> Metamorphosis — complete vs incomplete</a>
+        </div>
+      </div>
+    </div>
+    <!-- ENGLISH -->
+    <div class="card eng">
+      <div class="card-header"><div><h2>English</h2><div class="exam-date">Tuesday, 16 December</div></div><div class="day-label">Day 2</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Story: <em>Eager</em> — comprehension, figurative language</li>
+          <li>Poem: <em>The Pomegranate Seeds</em> — poetic devices</li>
+          <li>Grammar: Compound adjectives, punctuation, homophones</li>
+          <li>Writing: Poetry composition</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_English_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (7 sheets)</a>
+          <a class="file-link ws" href="Grade5_English_Vol2_Practice_Worksheet.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>Compound adjectives need a hyphen: <em>well-known</em>, <em>ten-year-old</em></li><li>Homophones: there/their/they're; your/you're; its/it's</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=figurative+language+simile+metaphor+personification+grade+5"><span class="yt-icon">▶</span> Figurative language</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=compound+adjectives+hyphen+grammar+grade+5+english"><span class="yt-icon">▶</span> Compound adjectives &amp; hyphens</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=homophones+grade+5+their+there+they%27re+your+you%27re"><span class="yt-icon">▶</span> Homophones</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=how+to+write+a+poem+grade+5+poetry+tips"><span class="yt-icon">▶</span> How to write a poem</a>
+        </div>
+      </div>
+    </div>
+    <!-- MARATHI -->
+    <div class="card mar">
+      <div class="card-header"><div><h2>Marathi</h2><div class="exam-date">Wednesday, 17 December</div></div><div class="day-label">Day 3</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>कविता: कोणापासून काय घ्यावे? (निलम माणगावे)</li>
+          <li>गोष्ट: गमतीदार पत्र — invisible ink secret</li>
+          <li>गोष्ट: प्रामाणिक इस्त्रीवाला — honesty</li>
+          <li>व्याकरण: वचन, लिंग, नाम, विरामचिन्हे, समानार्थी/विरुद्धार्थी</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Marathi_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (6 sheets)</a>
+          <a class="file-link ws" href="Grade5_Marathi_Vol2_Practice_Worksheet.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>गमतीदार पत्र: लिंबाच्या रसाने लिहिलेले — उष्णतेने दिसते (lemon juice ink)</li><li>Poem: 9 nature sources — सूर्य/रंग, चंद्र/शांती, तारा/कांती…</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=marathi+vachan+ling+vyakaran+class+5"><span class="yt-icon">▶</span> वचन आणि लिंग</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=marathi+viram+chinh+grammar+class+5"><span class="yt-icon">▶</span> विरामचिन्हे</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/watch?v=1nfLqzUCuuI"><span class="yt-icon">▶</span> कोणापासून काय घ्यावे — कविता</a>
+        </div>
+      </div>
+    </div>
+    <!-- MATHS -->
+    <div class="card mat">
+      <div class="card-header"><div><h2>Maths</h2><div class="exam-date">Thursday, 18 December</div></div><div class="day-label">Day 4</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Decimal place value — thousandths, composing &amp; decomposing</li>
+          <li>Fractions — simplifying (HCF), equivalent, comparing</li>
+          <li>Coordinate grid — four quadrants, plotting, reflections</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Math_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (5 sheets)</a>
+          <a class="file-link ws" href="Grade5_Math_Vol2_Practice_Worksheet.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+          <a class="file-link drill" href="Grade5_Math_Vol2_Hodder_Drill.xlsx"><span class="icon">🔢</span> Hodder-style Drill (extra)</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>÷ 10/100/1000: decimal point moves LEFT (not digits moving right)</li><li>Simplify fully: 12/16 → 3/4 (not 6/8 — must reach lowest terms)</li><li>Quadrant II: x negative, y positive (−, +)</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=decimal+place+value+tenths+hundredths+thousandths+grade+5"><span class="yt-icon">▶</span> Decimal place value</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=simplifying+fractions+HCF+lowest+terms+grade+5"><span class="yt-icon">▶</span> Simplifying fractions using HCF</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=coordinate+grid+four+quadrants+plot+points+grade+5"><span class="yt-icon">▶</span> Coordinate grid — four quadrants</a>
+        </div>
+      </div>
+    </div>
+    <!-- SST -->
+    <div class="card sst">
+      <div class="card-header"><div><h2>Social Studies</h2><div class="exam-date">Sunday, 21 December</div></div><div class="day-label">Day 5</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>Weather &amp; Climate — difference, factors</li>
+          <li>Major Temperature Zones — Torrid, Temperate, Frigid</li>
+          <li>Climate Change — causes, effects, solutions</li>
+          <li>Grasslands &amp; Rainforests — flora, fauna, location</li>
+          <li>Climate of India — monsoon, 4 seasons, rainfall distribution</li>
+          <li>India &amp; Neighbours — 7 land + 2 island neighbours, map work</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_SST_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (7 sheets)</a>
+          <a class="file-link ws" href="Grade5_SST_Vol2_Practice_Worksheet.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>Mawsynram (Meghalaya) = highest rainfall in India — not Cherrapunji</li><li>SW Monsoon has two branches: Arabian Sea &amp; Bay of Bengal</li><li>Sri Lanka &amp; Maldives are island neighbours — not land neighbours</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=weather+climate+difference+temperature+zones+grade+5+social+science"><span class="yt-icon">▶</span> Weather vs Climate &amp; Temperature Zones</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=india+neighbouring+countries+map+class+5+social+science"><span class="yt-icon">▶</span> India &amp; its neighbours</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=monsoon+india+seasons+climate+class+5+geography"><span class="yt-icon">▶</span> Climate of India — monsoon &amp; four seasons</a>
+        </div>
+      </div>
+    </div>
+    <!-- HINDI -->
+    <div class="card hin">
+      <div class="card-header"><div><h2>Hindi</h2><div class="exam-date">Monday, 22 December</div></div><div class="day-label">Day 6</div></div>
+      <div class="card-body">
+        <ul class="topics">
+          <li>पाठ 6: पोते का पत्र दादाजी के नाम — Tawang, Monpa tribe, Losar</li>
+          <li>पाठ 3: मैं हूँ मुंबई — Mumbai personified</li>
+          <li>व्याकरण: विशेषण (4 types), क्रिया (सकर्मक/अकर्मक)</li>
+          <li>शब्द भंडार: श्रुतिसम भिन्नार्थक, अनेक शब्दों के लिए एक, विलोम</li>
+        </ul>
+        <div class="files">
+          <a class="file-link notes" href="Grade5_Hindi_Vol2_Revision_Notes.xlsx"><span class="icon">📋</span> Revision Notes (5 sheets)</a>
+          <a class="file-link ws" href="Grade5_Hindi_Vol2_Practice_Worksheet.xlsx"><span class="icon">✏️</span> Practice Worksheet</a>
+        </div>
+        <div class="trap-box"><strong>⚠ Exam Traps</strong><ul><li>गोम्पा = Buddhist monastery (not a festival or tribe)</li><li>सकर्मक = has object (क्या/किसको test); अकर्मक = no object</li><li>दिन (day) ≠ दीन (poor) — श्रुतिसम pairs are common MCQs</li></ul></div>
+        <div class="yt-links"><div class="yt-links-label">▶ Watch to revise</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=visheshan+hindi+grammar+class+5+four+types+adjectives"><span class="yt-icon">▶</span> विशेषण — चार प्रकार</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=kriya+sakarmark+akarmark+hindi+grammar+class+5"><span class="yt-icon">▶</span> क्रिया — सकर्मक और अकर्मक</a>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=tawang+arunachal+pradesh+monpa+tribe+losar+festival+hindi"><span class="yt-icon">▶</span> तवांग — मोनपा जनजाति</a>
+        </div>
+      </div>
+    </div>
+  </div><!-- /cards -->
+
+  <div class="tips-section">
+    <h2>💡 General Exam Tips</h2>
+    <div class="tips-grid">
+      <div class="tip" style="background:var(--lt-blue);"><strong style="color:var(--blue)">Read the question twice</strong>Underline key words — especially "not", "except", "always", "never".</div>
+      <div class="tip" style="background:var(--lt-green);"><strong style="color:var(--green)">MCQ strategy</strong>Eliminate 2 wrong answers first, then choose between remaining 2.</div>
+      <div class="tip" style="background:var(--lt-orange);"><strong style="color:var(--orange)">Short answers</strong>Start with the key term. 1 mark = 1 fact.</div>
+      <div class="tip" style="background:var(--lt-purple);"><strong style="color:var(--purple)">Diagrams</strong>Always label neatly. Draw with pencil, label in pen.</div>
+      <div class="tip" style="background:var(--lt-yellow);"><strong style="color:#5d4037">Time management</strong>Spend 1 min per mark. 30-mark paper = 30 min writing + 10 min check.</div>
+      <div class="tip" style="background:#FCE4EC;"><strong style="color:#880E4F">Night before</strong>Read only the "Quick Revision" sheet. No new topics. Sleep by 10pm.</div>
+    </div>
+  </div>
+
+  <div class="tips-section" style="margin-bottom:1.5rem;">
+    <h2>📚 Reference Books Used</h2>
+    <div style="font-size:.85rem;color:#555;line-height:1.7;">Hodder Cambridge Primary Science Workbook 5 · Hodder Cambridge Primary Maths Workbook 6 · 5th Std Marathi Sulabhbharati · Grade 5 Vocabulary Workbook · Empyrean School Exam Paper Patterns &amp; Portion Sheets (Vol 2, AY 2026–27)</div>
+  </div>
+
+  <div class="tips-section" style="margin-bottom:1.5rem;">
+    <h2>📂 Classwork Notes, PPTs &amp; Worksheets</h2>
+    <p style="font-size:.82rem;color:#666;margin-bottom:1rem;">All materials from Google Classroom, organised by subject.</p>
+    <div class="res-subject"><div class="res-subject-title" style="background:#1565C0;">📘 Science</div><div class="res-links">
+      <a class="res-link res-ppt" href="google_classroom/Electrical Circuit Unit 6_Gr5.pptx">📊 Electrical Circuits PPT</a>
+      <a class="res-link res-pdf" href="google_classroom/Notes-ElectricalcircuitGr5.pdf">📄 Electrical Circuit Notes</a>
+      <a class="res-link res-ws"  href="google_classroom/Grade5_Worksheet2Electricalcircuit.pdf">✏️ Circuit Worksheet</a>
+      <a class="res-link res-ws"  href="google_classroom/Revisionworksheet_Unit-6ElectricCircuit.pdf">✏️ Circuit Revision WS</a>
+      <a class="res-link res-ppt" href="google_classroom/Unit-2 Human Reproduction.pptx">📊 Reproduction PPT</a>
+      <a class="res-link res-pdf" href="google_classroom/ReproductionNotesandPracticequestionsgrade5.pdf">📄 Reproduction Notes &amp; Qs</a>
+      <a class="res-link res-ws"  href="google_classroom/SCIENCEWORKSHEETHumanReproduction.pdf">✏️ Human Reproduction WS</a>
+      <a class="res-link res-ppt" href="google_classroom/Circulatory System.pptx">📊 Circulatory System PPT</a>
+      <a class="res-link res-ws"  href="google_classroom/Vol2Practiceworksheet-Systemanddiseases.pdf">✏️ Systems Practice WS</a>
+      <a class="res-link res-ws"  href="google_classroom/Vol2Revisionworksheet-Systemanddiseases.pdf">✏️ Systems Revision WS</a>
+      <a class="res-link res-pp"  href="google_classroom/Science- Paper pattern Volume 2 - Classroom.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#1F7A8C;">📗 English</div><div class="res-links">
+      <a class="res-link res-pdf" href="google_classroom/FigurativeLangNBW.pdf">📄 Figurative Language Notes</a>
+      <a class="res-link res-ws"  href="google_classroom/FigurativeLangCWWorksheet.pdf">✏️ Figurative Language CW</a>
+      <a class="res-link res-pdf" href="google_classroom/CompoundAdjectivesNBW.pdf">📄 Compound Adjectives Notes</a>
+      <a class="res-link res-ws"  href="google_classroom/CompoundAdjectivesCWWorksheet.pdf">✏️ Compound Adjectives CW</a>
+      <a class="res-link res-ws"  href="google_classroom/CompoundAdjectivesHWWorksheet.pdf">✏️ Compound Adjectives HW</a>
+      <a class="res-link res-pdf" href="google_classroom/PunctuationRulesNBW.pdf">📄 Punctuation Notes</a>
+      <a class="res-link res-ws"  href="google_classroom/PunctuationRulesCWWorksheet.pdf">✏️ Punctuation CW</a>
+      <a class="res-link res-ws"  href="google_classroom/Worksheet2-FigurativeLanguageCompoundAdjectivesPunctuationRules.pdf">✏️ Combined WS 2</a>
+      <a class="res-link res-key" href="google_classroom/AnswerKeyWorksheet2-FigurativeLanguageCompoundAdjectivesPunctuationRules.pdf">🔑 Answer Key WS 2</a>
+      <a class="res-link res-pdf" href="google_classroom/HowtoCutaPomegranateNotebookwork1.pdf">📄 Pomegranate Poem NB Work</a>
+      <a class="res-link res-pp"  href="google_classroom/Volume2EnglishPaperPattern.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#E65100;">📙 Marathi</div><div class="res-links">
+      <a class="res-link res-pdf" href="google_classroom/CopyofGr5--.docx.pdf">📄 गमतीदार पत्र — शब्दार्थ</a>
+      <a class="res-link res-key" href="google_classroom/CopyofGr5-..-Que-Ans.docx.pdf">🔑 गमतीदार पत्र — Que-Ans</a>
+      <a class="res-link res-pp"  href="google_classroom/Gr5-PT2-PaperPattern-Marathi-2026-27.docx.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#2E7D32;">📐 Maths</div><div class="res-links">
+      <a class="res-link res-ws"  href="google_classroom/Unit 13 _ Worksheet 1 ( More about place value) - Classroom.pdf">✏️ Place Value WS 1</a>
+      <a class="res-link res-ws"  href="google_classroom/Unit _13 Number (Worksheet 2) - Classroom.pdf">✏️ Number WS 2</a>
+      <a class="res-link res-ws"  href="google_classroom/Unit 13_ Number ( Worksheet 3) - Classroom.pdf">✏️ Number WS 3</a>
+      <a class="res-link res-pdf" href="google_classroom/Unit5-FractionsdecimalspercentagesratioandproportionNotesWorksheet1-AY-26-27.docx.pdf">📄 Fractions Notes &amp; WS 1</a>
+      <a class="res-link res-pdf" href="google_classroom/Gr5-Unit814-ThecoordinategridNotesWorksheet1-AY-26-27.docx.pdf">📄 Coordinate Grid Notes &amp; WS 1</a>
+      <a class="res-link res-ws"  href="google_classroom/Gr5-Unit814-ThecoordinategridNotesWorksheet2-AY-26-27.docx.pdf">✏️ Coordinate Grid WS 2</a>
+      <a class="res-link res-pp"  href="google_classroom/Gr-5-Math-PaperPattern-AY-26-27.docx1.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#795548;">🌍 Social Studies</div><div class="res-links">
+      <a class="res-link res-ppt" href="google_classroom/Weatherandclimate1.pptx1.pdf">📊 Weather &amp; Climate PPT</a>
+      <a class="res-link res-pdf" href="google_classroom/TheMajorTemperatureZones2.pdf">📄 Temperature Zones Notes</a>
+      <a class="res-link res-ws"  href="google_classroom/sst_CaseStudy3.pdf">✏️ Case Study WS</a>
+      <a class="res-link res-pp"  href="google_classroom/SOCIALSCIENCE_PAPERPATTERNGrade5VOL.Assessment22026-27.docx.docx.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#6A1B9A;">📕 Hindi</div><div class="res-links">
+      <a class="res-link res-ws"  href="google_classroom/ptekapatrworksheet.pdf">✏️ पोते का पत्र Worksheet</a>
+      <a class="res-link res-key" href="google_classroom/answerkeyofpotekapatrworksheet.pdf">🔑 पोते का पत्र Answer Key</a>
+      <a class="res-link res-ws"  href="google_classroom/hindi_visheshan_gr5.pdf">✏️ विशेषण Worksheet</a>
+      <a class="res-link res-ws"  href="google_classroom/hindi_vyakaran_kriya_1.pdf">✏️ क्रिया Worksheet</a>
+      <a class="res-link res-pp"  href="google_classroom/Hindipaperpateerngr5-Copy-Copy.pdf">📋 Paper Pattern</a>
+    </div></div>
+    <div class="res-subject"><div class="res-subject-title" style="background:#455A64;">📌 General</div><div class="res-links">
+      <a class="res-link res-pp"  href="google_classroom/Grade5-VolumeAssessment2Portion_AY2026-27.pdf">📋 Vol 2 Exam Portion</a>
+      <a class="res-link res-pp"  href="google_classroom/Volume Assessment 2 Exam Timetable - Classroom.pdf">📋 Exam Timetable</a>
+      <a class="res-link res-pdf" href="google_classroom/Grade5-DecemberMonthlyPlan1.pdf">📄 December Plan</a>
+    </div></div>
+  </div>
+
+</div><!-- /container -->
+<footer><p>Prepared for Empyrean School, Kharghar · Grade 5 · Volume 2 Exams Dec 2026</p></footer>
+</div><!-- /pg-index -->
+
+<!-- ══════════════════════════════════════════
+     FLASHCARDS PAGE
+══════════════════════════════════════════ -->
+<div id="pg-flashcards" class="app-page">
+
+<div class="mobile-tabs fc-mobile-tabs" id="fc-mobile-tabs">
+  <button class="mobile-tab-btn active" onclick="fcShowSubject('sci')" style="color:#64B5F6;">📘 Science</button>
+  <button class="mobile-tab-btn" onclick="fcShowSubject('eng')" style="color:#4DD0E1;">📗 English</button>
+  <button class="mobile-tab-btn" onclick="fcShowSubject('mar')" style="color:#FFB74D;">📙 Marathi</button>
+  <button class="mobile-tab-btn" onclick="fcShowSubject('mat')" style="color:#81C784;">📐 Maths</button>
+  <button class="mobile-tab-btn" onclick="fcShowSubject('sst')" style="color:#BCAAA4;">🌍 SST</button>
+  <button class="mobile-tab-btn" onclick="fcShowSubject('hin')" style="color:#CE93D8;">📕 Hindi</button>
+</div>
+
+<div class="fc-root">
+  <nav class="sidebar">
+    <div class="back-link" onclick="showPage('index')">← Home</div>
+    <button class="sub-btn active" id="fc-btn-sci" onclick="fcShowSubject('sci')"><div class="dot" style="background:#1565C0"></div><div><div class="sub-label">Science</div><div class="sub-date">Dec 15</div></div></button>
+    <button class="sub-btn" id="fc-btn-eng" onclick="fcShowSubject('eng')"><div class="dot" style="background:#1F7A8C"></div><div><div class="sub-label">English</div><div class="sub-date">Dec 16</div></div></button>
+    <button class="sub-btn" id="fc-btn-mar" onclick="fcShowSubject('mar')"><div class="dot" style="background:#E65100"></div><div><div class="sub-label">Marathi</div><div class="sub-date">Dec 17</div></div></button>
+    <button class="sub-btn" id="fc-btn-mat" onclick="fcShowSubject('mat')"><div class="dot" style="background:#2E7D32"></div><div><div class="sub-label">Maths</div><div class="sub-date">Dec 18</div></div></button>
+    <button class="sub-btn" id="fc-btn-sst" onclick="fcShowSubject('sst')"><div class="dot" style="background:#795548"></div><div><div class="sub-label">SST</div><div class="sub-date">Dec 21</div></div></button>
+    <button class="sub-btn" id="fc-btn-hin" onclick="fcShowSubject('hin')"><div class="dot" style="background:#6A1B9A"></div><div><div class="sub-label">Hindi</div><div class="sub-date">Dec 22</div></div></button>
+  </nav>
+
+  <main class="fc-content">
+
+    <!-- SCIENCE -->
+    <div class="subject-panel active sci-theme" id="fc-sci">
+      <div class="subj-header">
+        <h1 style="color:#1565C0">📘 Science</h1>
+        <p>Electrical Circuits · Reproduction · Circulatory System</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="sci-prog" style="width:0%;background:#1565C0"></div></div><span id="sci-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section sci-theme" id="ts-circuits">
+        <div class="topic-header" onclick="fcToggle('ts-circuits')"><div class="th-left">⚡ Electrical Circuits <span class="count-badge">12 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-circuits')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-circuits"></div>
+          <div class="cards-grid" data-topic="circuits">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is an electric circuit?</div><div class="flip-back">A complete, closed path through which electric current flows — from power source through components and back.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Series circuit</div><div class="flip-back">Components connected in ONE path. If one breaks, all go off. Same current flows through all.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Parallel circuit</div><div class="flip-back">Components connected in MULTIPLE paths. If one breaks, others stay on. Each gets same voltage.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Conductor vs Insulator</div><div class="flip-back">Conductor: allows electricity to flow (copper, iron, water). Insulator: blocks flow (rubber, plastic, wood, dry air).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is a switch?</div><div class="flip-back">A device that opens or closes a circuit. Open switch = broken circuit = no current. Closed switch = complete circuit = current flows.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why are household circuits parallel?</div><div class="flip-back">So each appliance works independently — turning off TV doesn't turn off lights. Each device gets full voltage.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is a fuse?</div><div class="flip-back">A safety device — thin wire that melts and breaks the circuit if current is too high. Prevents fires.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Symbol for a battery in a circuit diagram</div><div class="flip-back">Long thin line (+) next to short thick line (−). Two or more cells = battery.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What happens to brightness of bulbs in series when you add more bulbs?</div><div class="flip-back">Each bulb gets dimmer — the voltage is shared equally between all bulbs.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What happens to brightness in parallel when you add more bulbs?</div><div class="flip-back">Brightness stays the same — each bulb gets the full voltage from the battery.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Name 3 good conductors</div><div class="flip-back">Copper wire, aluminium, iron/steel, silver, gold. (Copper is most used because cheap + good conductor.)</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Name 3 good insulators</div><div class="flip-back">Rubber, plastic, glass, wood, dry air, ceramic. (Rubber is used to cover wires for safety.)</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section sci-theme" id="ts-reproduction">
+        <div class="topic-header" onclick="fcToggle('ts-reproduction')"><div class="th-left">🌸 Reproduction <span class="count-badge">18 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-reproduction')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-reproduction"></div>
+          <div class="cards-grid" data-topic="reproduction">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Pollination</div><div class="flip-back">Transfer of pollen from anther (male part) to stigma (female part) of a flower.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Cross-pollination vs Self-pollination</div><div class="flip-back">Self: pollen moves within same flower. Cross: pollen moves to a different plant's flower (insects, wind, water, birds).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Wind-pollinated flowers: 3 features</div><div class="flip-back">1. Small dull petals (no need to attract insects) 2. Lots of light pollen 3. Feathery stigma to catch pollen. E.g. grass, wheat.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Insect-pollinated flowers: 3 features</div><div class="flip-back">1. Large bright petals 2. Nectar and scent 3. Sticky pollen. E.g. rose, sunflower.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">5 methods of seed dispersal</div><div class="flip-back">1. Wind (dandelion, maple) 2. Water (coconut) 3. Animals — eaten (berries) 4. Animals — hooks (burdock) 5. Explosion (pea pod).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Conditions for germination</div><div class="flip-back">Water, warmth, and air (oxygen). NOT light — seeds germinate underground in dark.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Viviparous animals</div><div class="flip-back">Give birth to live young (baby develops inside mother). E.g. humans, dogs, whales, elephants.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Oviparous animals</div><div class="flip-back">Lay eggs. E.g. birds, reptiles, fish, insects, amphibians, platypus.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Complete metamorphosis (4 stages)</div><div class="flip-back">Egg → Larva (caterpillar) → Pupa (chrysalis) → Adult. E.g. butterfly, moth, beetle, fly.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Incomplete metamorphosis (3 stages)</div><div class="flip-back">Egg → Nymph (looks like small adult) → Adult. E.g. grasshopper, cockroach, dragonfly, locust.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Parts of a flower (5)</div><div class="flip-back">Petal, Sepal, Stamen (anther + filament), Pistil (stigma + style + ovary), Receptacle.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is fertilisation in plants?</div><div class="flip-back">When pollen (male) fuses with ovule (female) inside the ovary → forms a seed. Ovary becomes the fruit.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Vegetative reproduction (3 examples)</div><div class="flip-back">Reproducing without seeds: Bulbs (onion, tulip), Runners (strawberry), Tubers (potato). New plant is a clone.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is a nymph?</div><div class="flip-back">The juvenile stage in incomplete metamorphosis — looks like a small wingless version of the adult.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why do fruits form?</div><div class="flip-back">After fertilisation, the ovary wall swells to become the fruit — it protects the seed and helps dispersal.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Which part of the stamen produces pollen?</div><div class="flip-back">The anther (held up by the filament).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Which part of the pistil receives pollen?</div><div class="flip-back">The stigma (sticky top of the pistil).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why do some seeds have hooks or spines?</div><div class="flip-back">To attach to animal fur or clothing — the animal carries the seed and drops it far away (animal dispersal).</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section sci-theme" id="ts-circulatory">
+        <div class="topic-header" onclick="fcToggle('ts-circulatory')"><div class="th-left">❤️ Circulatory System <span class="count-badge">14 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-circulatory')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-circulatory"></div>
+          <div class="cards-grid" data-topic="circulatory">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">4 chambers of the heart</div><div class="flip-back">Right Atrium, Right Ventricle (pump to lungs), Left Atrium, Left Ventricle (pump to body). Ventricles have thicker walls.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What do arteries carry?</div><div class="flip-back">Blood AWAY from the heart. Usually oxygenated (except pulmonary artery). Thick elastic walls. No valves.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What do veins carry?</div><div class="flip-back">Blood TOWARDS the heart. Usually deoxygenated (except pulmonary vein). Thinner walls. Have valves to prevent backflow.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Pulmonary artery — exam trap!</div><div class="flip-back">Carries DEOXYGENATED blood from right ventricle to the lungs. The only artery that carries deoxygenated blood.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Pulmonary vein — exam trap!</div><div class="flip-back">Carries OXYGENATED blood from lungs to left atrium. The only vein that carries oxygenated blood.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">4 components of blood</div><div class="flip-back">1. Red Blood Cells (carry O₂) 2. White Blood Cells (fight infection) 3. Platelets (clotting) 4. Plasma (liquid — transports everything).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is haemoglobin?</div><div class="flip-back">Red pigment in RBCs that binds to oxygen. Oxyhaemoglobin = bright red. Deoxyhaemoglobin = dark red.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What are capillaries?</div><div class="flip-back">Tiny blood vessels connecting arteries and veins. Only one cell thick — allow exchange of oxygen and nutrients with cells.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Double circulation</div><div class="flip-back">Blood passes through the heart TWICE per round trip: once to lungs (pulmonary) and once to body (systemic).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Function of plasma</div><div class="flip-back">Yellow liquid that carries blood cells, digested food (glucose, amino acids), hormones, CO₂, and waste products.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What do platelets do?</div><div class="flip-back">Help blood clot when you have a cut — they clump together and form a plug to stop bleeding.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Aorta</div><div class="flip-back">The largest artery — carries oxygenated blood from the left ventricle to the rest of the body.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Vena cava</div><div class="flip-back">The largest vein — carries deoxygenated blood from the body back to the right atrium. Has two parts: SVC (upper body) and IVC (lower body).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is pulse rate?</div><div class="flip-back">Number of heartbeats per minute. Normal resting rate = 60–100 bpm for adults, ~80–100 bpm for children. Increases during exercise.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /sci -->
+
+    <!-- ENGLISH -->
+    <div class="subject-panel eng-theme" id="fc-eng">
+      <div class="subj-header">
+        <h1 style="color:#1F7A8C">📗 English</h1>
+        <p>Figurative Language · Compound Adjectives · Homophones · Poem</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="eng-prog" style="width:0%;background:#1F7A8C"></div></div><span id="eng-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section eng-theme" id="ts-figurative">
+        <div class="topic-header" onclick="fcToggle('ts-figurative')"><div class="th-left">🎨 Figurative Language <span class="count-badge">14 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-figurative')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-figurative"></div>
+          <div class="cards-grid" data-topic="figurative">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Simile</div><div class="flip-back">Comparison using "like" or "as". E.g. "Her eyes were like stars." "He was as brave as a lion."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Metaphor</div><div class="flip-back">Direct comparison — says something IS something else. E.g. "Life is a journey." "He is a lion in battle."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Personification</div><div class="flip-back">Giving human qualities to non-human things. E.g. "The wind whispered through the trees." "The sun smiled down."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Alliteration</div><div class="flip-back">Repetition of the same consonant sound at the start of nearby words. E.g. "Peter Piper picked a peck of pickled peppers."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Onomatopoeia</div><div class="flip-back">Word that imitates the sound it describes. E.g. buzz, hiss, crash, sizzle, murmur, bang.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Hyperbole</div><div class="flip-back">Extreme exaggeration for effect. E.g. "I've told you a million times!" "I'm so hungry I could eat a horse."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Imagery</div><div class="flip-back">Language that creates a vivid picture by appealing to the senses (sight, sound, smell, touch, taste).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Identify the device: "The stars danced in the night sky."</div><div class="flip-back">Personification — stars (non-human) are given the human action of dancing.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Identify the device: "His voice was as smooth as velvet."</div><div class="flip-back">Simile — comparison using "as…as".</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Identify the device: "The classroom was a zoo."</div><div class="flip-back">Metaphor — direct comparison (not using like/as).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Identify: "Sally sells seashells by the seashore."</div><div class="flip-back">Alliteration — repeated 's' sound at start of words.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Identify: "The bees buzzed and hummed lazily."</div><div class="flip-back">Onomatopoeia — "buzzed" and "hummed" imitate the sounds bees make.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is a stanza?</div><div class="flip-back">A group of lines in a poem, separated by a blank line — like a paragraph in prose. Also called a verse.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is rhyme scheme?</div><div class="flip-back">The pattern of rhyming lines, labelled with letters. E.g. ABAB = lines 1&3 rhyme, 2&4 rhyme. AABB = couplets.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section eng-theme" id="ts-compound-adj">
+        <div class="topic-header" onclick="fcToggle('ts-compound-adj')"><div class="th-left">🔗 Compound Adjectives <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-compound-adj')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-compound-adj"></div>
+          <div class="cards-grid" data-topic="compound-adj">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is a compound adjective?</div><div class="flip-back">Two or more words joined by a hyphen to modify a noun. E.g. a well-known author, a ten-year-old child.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">When do you hyphenate a compound adjective?</div><div class="flip-back">When it comes BEFORE the noun. E.g. "a well-known author" (hyphen) but "the author is well known" (no hyphen after noun).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Write the compound adjective: "a journey lasting five hours"</div><div class="flip-back">a five-hour journey</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Write the compound adjective: "a bridge made of stone"</div><div class="flip-back">a stone-built bridge</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Write the compound adjective: "a smile full of kindness"</div><div class="flip-back">a kind-hearted smile / a warmhearted person</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Compound adjective examples (5)</div><div class="flip-back">well-known, old-fashioned, heart-warming, money-saving, award-winning, thought-provoking, never-ending.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Comma rule: items in a list</div><div class="flip-back">Use commas between all items. Put "and" before the last item. E.g. "I bought apples, bananas, and oranges."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Apostrophe for possession</div><div class="flip-back">Singular: add 's (dog's bowl). Plural ending in s: add ' only (dogs' bowls). Irregular plural: add 's (children's books).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Apostrophe for contraction</div><div class="flip-back">Replaces missing letters: it's = it is, they're = they are, can't = cannot, wouldn't = would not.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">its vs it's — exam trap</div><div class="flip-back">its = possessive pronoun (The cat licked its paw). it's = it is or it has (It's raining / It's been a long day).</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section eng-theme" id="ts-homophones">
+        <div class="topic-header" onclick="fcToggle('ts-homophones')"><div class="th-left">🔊 Homophones <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-homophones')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-homophones"></div>
+          <div class="cards-grid" data-topic="homophones">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">there / their / they're</div><div class="flip-back">there = place ("over there"). their = belonging to them ("their books"). they're = they are ("they're coming").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">your / you're</div><div class="flip-back">your = belonging to you ("your bag"). you're = you are ("you're late").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">to / too / two</div><div class="flip-back">to = direction/infinitive ("going to school"). too = also or excessively ("me too", "too hot"). two = the number 2.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">hear / here</div><div class="flip-back">hear = to listen (has "ear" in it). here = this place ("come here").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">wear / where / ware</div><div class="flip-back">wear = clothing ("wear a hat"). where = location ("where are you?"). ware = goods ("hardware store").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">allowed / aloud</div><div class="flip-back">allowed = permitted ("you are allowed in"). aloud = out loud, with sound ("read it aloud").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">affect / effect</div><div class="flip-back">affect = verb (to influence: "Rain affects the game"). effect = noun (result: "The effect was huge"). Trick: RAVEN — Remember Affect Verb Effect Noun.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">accept / except</div><div class="flip-back">accept = to receive/agree ("I accept the gift"). except = excluding ("everyone except me").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">principal / principle</div><div class="flip-back">principal = head of a school OR main/primary. principle = a rule or belief ("moral principles").</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">stationery / stationary</div><div class="flip-back">stationERY = paper/pens (has "er" like "letter"). statIONARY = not moving (has "ar" like "parked car").</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /eng -->
+
+    <!-- MARATHI -->
+    <div class="subject-panel mar-theme" id="fc-mar">
+      <div class="subj-header">
+        <h1 style="color:#E65100">📙 Marathi</h1>
+        <p>कविता · गोष्टी · व्याकरण</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="mar-prog" style="width:0%;background:#E65100"></div></div><span id="mar-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section mar-theme" id="ts-mar-kavita">
+        <div class="topic-header" onclick="fcToggle('ts-mar-kavita')"><div class="th-left">🌿 कविता — कोणापासून काय घ्यावे? <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-mar-kavita')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-mar-kavita"></div>
+          <div class="cards-grid" data-topic="mar-kavita">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">कवयित्री कोण?</div><div class="flip-back">निलम माणगावे</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">सूर्यापासून काय घ्यावे?</div><div class="flip-back">रंग — सूर्यासारखे रंगीत व्हावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">चंद्रापासून काय घ्यावे?</div><div class="flip-back">शांती — चंद्रासारखे शांत व्हावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">ताऱ्यांपासून काय घ्यावे?</div><div class="flip-back">कांती (चमक) — ताऱ्यांसारखे चमकावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">नदीपासून काय घ्यावे?</div><div class="flip-back">गती — नदीसारखे वाहत राहावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">झाडापासून काय घ्यावे?</div><div class="flip-back">सावली — झाडासारखे इतरांना सावली द्यावी.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">मातीपासून काय घ्यावे?</div><div class="flip-back">नम्रता — मातीसारखे नम्र असावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">पक्ष्यांपासून काय घ्यावे?</div><div class="flip-back">गाणे — पक्ष्यांसारखे गावे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">फुलांपासून काय घ्यावे?</div><div class="flip-back">सुगंध — फुलांसारखे सुगंध पसरवावा.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">कवितेचा मुख्य संदेश</div><div class="flip-back">निसर्गातील प्रत्येक गोष्टीकडून चांगल्या गुणांचे अनुकरण करावे — रंग, शांती, कांती, गती, सावली, नम्रता, गाणे, सुगंध.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section mar-theme" id="ts-mar-goshti">
+        <div class="topic-header" onclick="fcToggle('ts-mar-goshti')"><div class="th-left">📖 गोष्टी <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-mar-goshti')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-mar-goshti"></div>
+          <div class="cards-grid" data-topic="mar-goshti">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">गमतीदार पत्र — कोणाचे पत्र?</div><div class="flip-back">दूरदेशावरून आलेल्या मित्राचे पत्र — त्यात लिंबाच्या रसाने गुप्त संदेश लिहिलेला होता.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">लिंबाच्या रसाने लिहिलेले दिसत नाही — कसे दिसते?</div><div class="flip-back">उष्णतेने (मेणबत्ती/बल्बजवळ धरल्यावर) — लिंबाचा रस तपकिरी होतो आणि लिखाण दिसते.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">प्रामाणिक इस्त्रीवाला — मुख्य पात्र</div><div class="flip-back">रामजी — प्रामाणिक इस्त्रीवाला जो सापडलेले पैसे मालकाला परत करतो.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">इस्त्रीवाल्याला काय सापडले?</div><div class="flip-back">कपड्यांच्या खिशात पैसे आणि मौल्यवान वस्तू सापडल्या.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">इस्त्रीवाल्याने काय केले?</div><div class="flip-back">सापडलेल्या वस्तू प्रामाणिकपणे मालकाला परत केल्या — प्रामाणिकपणा हा या गोष्टीचा संदेश आहे.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">वचन म्हणजे काय?</div><div class="flip-back">एकवचन (एक) आणि अनेकवचन (अनेक). E.g. मुलगा → मुले; फूल → फुले.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">लिंग म्हणजे काय?</div><div class="flip-back">पुल्लिंग (masculine), स्त्रीलिंग (feminine), नपुंसकलिंग (neuter). E.g. मुलगा (पुल्लिंग), मुलगी (स्त्रीलिंग), फूल (नपुंसकलिंग).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">समानार्थी शब्द — आकाश</div><div class="flip-back">नभ, गगन, अंबर, अम्बर, व्योम.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">विरुद्धार्थी शब्द — आनंद</div><div class="flip-back">दुःख</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">विरामचिन्हे — पूर्णविराम कुठे?</div><div class="flip-back">वाक्याच्या शेवटी. ( । ) — Marathi full stop is a vertical line. E.g. राम शाळेत जातो ।</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /mar -->
+
+    <!-- MATHS -->
+    <div class="subject-panel mat-theme" id="fc-mat">
+      <div class="subj-header">
+        <h1 style="color:#2E7D32">📐 Maths</h1>
+        <p>Decimal Place Value · Fractions · Coordinate Grid</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="mat-prog" style="width:0%;background:#2E7D32"></div></div><span id="mat-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section mat-theme" id="ts-decimals">
+        <div class="topic-header" onclick="fcToggle('ts-decimals')"><div class="th-left">🔢 Decimal Place Value <span class="count-badge">12 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-decimals')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-decimals"></div>
+          <div class="cards-grid" data-topic="decimals">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Place value positions (whole to thousandths)</div><div class="flip-back">Thousands | Hundreds | Tens | Ones . Tenths | Hundredths | Thousandths. Each place is 10× the place to its right.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is the value of 7 in 3.072?</div><div class="flip-back">7 hundredths = 7/100 = 0.07</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">× 10 / ÷ 10 rule</div><div class="flip-back">× 10: digits move one place LEFT (number gets bigger). ÷ 10: digits move one place RIGHT (number gets smaller). The decimal point stays still.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">3.45 × 100 = ?</div><div class="flip-back">345. Digits shift 2 places left. 3.45 → 34.5 → 345</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">67 ÷ 1000 = ?</div><div class="flip-back">0.067. Digits shift 3 places right. 6 goes to hundredths, 7 to thousandths.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Write 4.368 in expanded form</div><div class="flip-back">4 + 0.3 + 0.06 + 0.008 OR 4 ones + 3 tenths + 6 hundredths + 8 thousandths.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Compare: 3.45 vs 3.450</div><div class="flip-back">They are EQUAL. Trailing zeros after a decimal don't change value. 3.45 = 3.450 = 3.4500.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Order: 2.3, 2.03, 2.33, 2.303</div><div class="flip-back">Smallest to largest: 2.03, 2.3, 2.303, 2.33. Compare digit by digit from left.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Round 4.567 to nearest hundredth</div><div class="flip-back">4.57 — look at thousandths digit (7 ≥ 5), so round up hundredths 6 → 7.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Round 8.345 to nearest tenth</div><div class="flip-back">8.3 — look at hundredths digit (4 &lt; 5), so keep tenths digit as 3.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">0.5 + 0.05 + 0.005 = ?</div><div class="flip-back">0.555</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is 1 thousandth as a decimal?</div><div class="flip-back">0.001 — it goes in the thousandths place (3rd place after decimal point).</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section mat-theme" id="ts-fractions">
+        <div class="topic-header" onclick="fcToggle('ts-fractions')"><div class="th-left">½ Fractions <span class="count-badge">12 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-fractions')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-fractions"></div>
+          <div class="cards-grid" data-topic="fractions">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">How to simplify a fraction</div><div class="flip-back">Divide numerator AND denominator by their HCF (Highest Common Factor). E.g. 18/24 ÷ 6/6 = 3/4.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Simplify 24/36</div><div class="flip-back">HCF of 24 and 36 = 12. 24÷12 / 36÷12 = 2/3.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Equivalent fractions</div><div class="flip-back">Fractions with the same value. Multiply/divide numerator and denominator by the same number. E.g. 1/2 = 2/4 = 3/6 = 50/100.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Compare ¾ and ⅔</div><div class="flip-back">Common denominator = 12. 3/4 = 9/12, 2/3 = 8/12. So 3/4 > 2/3.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Mixed number to improper fraction: 2¾</div><div class="flip-back">(2 × 4) + 3 = 11, denominator stays 4. Answer: 11/4.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Improper to mixed: 17/5</div><div class="flip-back">17 ÷ 5 = 3 remainder 2. Answer: 3 and 2/5.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Add: 1/4 + 2/3</div><div class="flip-back">LCD = 12. 3/12 + 8/12 = 11/12.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Subtract: 5/6 − 1/4</div><div class="flip-back">LCD = 12. 10/12 − 3/12 = 7/12.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Fraction to decimal: 3/4</div><div class="flip-back">3 ÷ 4 = 0.75. Useful to remember: 1/4=0.25, 1/2=0.5, 3/4=0.75, 1/5=0.2, 1/8=0.125.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Decimal to fraction: 0.35</div><div class="flip-back">35/100 → simplify by HCF 5 → 7/20.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is HCF?</div><div class="flip-back">Highest Common Factor — the largest number that divides exactly into both numbers. E.g. HCF(12,18) = 6.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is LCM?</div><div class="flip-back">Lowest Common Multiple — smallest number both values divide into. E.g. LCM(4,6) = 12. Used for adding/subtracting fractions.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section mat-theme" id="ts-coordinates">
+        <div class="topic-header" onclick="fcToggle('ts-coordinates')"><div class="th-left">📍 Coordinate Grid <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-coordinates')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-coordinates"></div>
+          <div class="cards-grid" data-topic="coordinates">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is an ordered pair?</div><div class="flip-back">(x, y) — x is horizontal (across), y is vertical (up/down). Always x first, then y. "Walk before you fly."</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">4 Quadrants — signs</div><div class="flip-back">I: (+,+) | II: (−,+) | III: (−,−) | IV: (+,−). Go anticlockwise from top right.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What quadrant is (−3, 5)?</div><div class="flip-back">Quadrant II — x is negative, y is positive.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What quadrant is (4, −2)?</div><div class="flip-back">Quadrant IV — x is positive, y is negative.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Reflect (3, 4) in the y-axis</div><div class="flip-back">(−3, 4) — reflecting in y-axis changes the sign of x only.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Reflect (3, 4) in the x-axis</div><div class="flip-back">(3, −4) — reflecting in x-axis changes the sign of y only.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is the origin?</div><div class="flip-back">Point (0, 0) — where x-axis and y-axis cross.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Translate (2, 3) by (+4, −1)</div><div class="flip-back">(2+4, 3+(−1)) = (6, 2). Add translation vector to coordinates.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is the x-axis?</div><div class="flip-back">Horizontal line. Positive direction is right, negative is left. Points ON the x-axis have y=0.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is the y-axis?</div><div class="flip-back">Vertical line. Positive direction is up, negative is down. Points ON the y-axis have x=0.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /mat -->
+
+    <!-- SST -->
+    <div class="subject-panel sst-theme" id="fc-sst">
+      <div class="subj-header">
+        <h1 style="color:#795548">🌍 Social Studies</h1>
+        <p>Weather &amp; Climate · Temperature Zones · India's Climate · Neighbours</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="sst-prog" style="width:0%;background:#795548"></div></div><span id="sst-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section sst-theme" id="ts-weather">
+        <div class="topic-header" onclick="fcToggle('ts-weather')"><div class="th-left">🌦️ Weather &amp; Climate <span class="count-badge">12 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-weather')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-weather"></div>
+          <div class="cards-grid" data-topic="weather">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Weather vs Climate</div><div class="flip-back">Weather = short-term atmospheric conditions (day to day). Climate = average weather over a long time (30+ years) in a region.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">3 Temperature Zones</div><div class="flip-back">1. Torrid Zone (tropical) — between tropics (hot). 2. Temperate Zones — between tropics and polar circles (mild). 3. Frigid Zones — polar circles to poles (cold).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why is it hotter near the equator?</div><div class="flip-back">Sun's rays hit directly (more concentrated heat). At poles, rays hit at an angle (spread over larger area = less heat).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What causes climate change?</div><div class="flip-back">Burning fossil fuels, deforestation, industry, farming → release greenhouse gases (CO₂, methane) → trap heat → global warming.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">3 effects of climate change</div><div class="flip-back">1. Rising sea levels (ice melts) 2. More extreme weather (floods, droughts) 3. Loss of biodiversity / coral bleaching.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Tropical Rainforest climate</div><div class="flip-back">Hot and wet all year. Temperature ~27°C. Rainfall &gt;2000mm/year. Near equator (Amazon, Congo, SE Asia). Biodiversity hotspot.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Tropical Grasslands (Savanna) climate</div><div class="flip-back">Hot with distinct wet and dry seasons. 500–1500mm rainfall. E.g. African savanna. Acacia trees, tall grasses.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">India's 4 seasons</div><div class="flip-back">1. Winter (Dec–Feb) 2. Summer/Pre-monsoon (Mar–May) 3. South-West Monsoon (Jun–Sep) 4. Retreating Monsoon/Post-monsoon (Oct–Nov).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">SW Monsoon — 2 branches</div><div class="flip-back">1. Arabian Sea branch — hits Western Ghats, Kerala, Maharashtra. 2. Bay of Bengal branch — enters northeast India and Bangladesh.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Highest rainfall in India — exam trap!</div><div class="flip-back">Mawsynram, Meghalaya — not Cherrapunji (they're nearby; Mawsynram holds the record). Both in the northeast.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why is Rajasthan a desert?</div><div class="flip-back">Rain shadow effect — Aravalli mountains are low and don't block winds well. SW monsoon loses moisture before reaching Rajasthan.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Greenhouse effect (natural vs enhanced)</div><div class="flip-back">Natural GHE: keeps Earth warm (~15°C) — without it Earth would be −18°C. Enhanced GHE: human pollution increases greenhouse gases → too much warming.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section sst-theme" id="ts-india-neighbours">
+        <div class="topic-header" onclick="fcToggle('ts-india-neighbours')"><div class="th-left">🗺️ India &amp; Neighbours <span class="count-badge">10 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-india-neighbours')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-india-neighbours"></div>
+          <div class="cards-grid" data-topic="india-neighbours">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">India's 7 land neighbours</div><div class="flip-back">Pakistan (NW), Afghanistan (NW), China (N), Nepal (N), Bhutan (NE), Bangladesh (E), Myanmar (E).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">India's 2 island neighbours</div><div class="flip-back">Sri Lanka (south, separated by Palk Strait) and Maldives (southwest, in Indian Ocean). NOT land neighbours.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What separates India and Sri Lanka?</div><div class="flip-back">Palk Strait — narrow strip of water between Tamil Nadu (India) and Sri Lanka.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">India's total area</div><div class="flip-back">About 3.29 million sq km — 7th largest country in the world.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Which seas surround India?</div><div class="flip-back">Arabian Sea (west), Bay of Bengal (east), Indian Ocean (south). India is a peninsula.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">What is the Tropic of Cancer?</div><div class="flip-back">Latitude 23.5°N — passes through India (through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Which is India's northernmost state?</div><div class="flip-back">Jammu &amp; Kashmir (UT) or Ladakh (UT) — the northernmost point of India is Indira Col in Ladakh.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Which is India's southernmost tip?</div><div class="flip-back">Kanyakumari (Cape Comorin) — where Arabian Sea, Bay of Bengal and Indian Ocean meet.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Standard Meridian of India</div><div class="flip-back">82.5°E longitude — passes through Mirzapur, UP. Used as IST (Indian Standard Time = UTC +5:30).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">Why does India have different climates?</div><div class="flip-back">Large latitudinal extent (8°N to 37°N), varied terrain (Himalayas, Deccan, coast), distance from sea (continental vs maritime).</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /sst -->
+
+    <!-- HINDI -->
+    <div class="subject-panel hin-theme" id="fc-hin">
+      <div class="subj-header">
+        <h1 style="color:#6A1B9A">📕 Hindi</h1>
+        <p>पोते का पत्र · मैं हूँ मुंबई · व्याकरण</p>
+        <div class="subj-progress"><div class="progress-bar"><div class="progress-fill" id="hin-prog" style="width:0%;background:#6A1B9A"></div></div><span id="hin-prog-text">0 / 0 reviewed</span></div>
+      </div>
+
+      <div class="topic-section hin-theme" id="ts-pote-ka-patr">
+        <div class="topic-header" onclick="fcToggle('ts-pote-ka-patr')"><div class="th-left">📜 पोते का पत्र दादाजी के नाम <span class="count-badge">12 cards</span></div><div class="th-right"><button class="toggle-btn" onclick="event.stopPropagation();fcMarkAll('ts-pote-ka-patr')">Mark all ✓</button><span class="arrow">▾</span></div></div>
+        <div class="topic-body">
+          <div class="topic-prog" id="tp-pote-ka-patr"></div>
+          <div class="cards-grid" data-topic="pote-ka-patr">
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">तवांग कहाँ है?</div><div class="flip-back">अरुणाचल प्रदेश में — भारत के पूर्वोत्तर में, चीन और भूटान की सीमा के पास.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">मोनपा जनजाति</div><div class="flip-back">तवांग क्षेत्र की जनजाति — बौद्ध धर्म को मानते हैं. गोम्पा में पूजा करते हैं.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">गोम्पा क्या है?</div><div class="flip-back">बौद्ध मठ (Buddhist monastery) — तवांग में बड़ा गोम्पा है.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">लोसार क्या है?</div><div class="flip-back">मोनपा जनजाति का नया साल — बौद्ध कैलेंडर के अनुसार मनाया जाता है.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">याक का उपयोग</div><div class="flip-back">दूध, मांस, ऊन, और बोझ ढोने के लिए. ठंडे पहाड़ी क्षेत्रों में उपयोगी पशु.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">तवांग का मुख्य व्यवसाय</div><div class="flip-back">खेती (ऊँचाई पर), पशुपालन (याक), और हस्तशिल्प (ऊनी कपड़े, कालीन).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">विशेषण के 4 प्रकार</div><div class="flip-back">1. गुणवाचक (quality: अच्छा) 2. परिमाणवाचक (quantity: थोड़ा) 3. संख्यावाचक (number: तीन) 4. सार्वनामिक (pronoun-adj: यह, वह).</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">सकर्मक क्रिया</div><div class="flip-back">जिस क्रिया का कर्म हो — "क्या?" या "किसको?" से पूछने पर उत्तर मिले. E.g. राम ने आम खाया. (खाया = सकर्मक, आम = कर्म)</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">अकर्मक क्रिया</div><div class="flip-back">जिस क्रिया का कर्म न हो. E.g. बच्चा रोया. (रोया = अकर्मक — "क्या रोया?" का उत्तर नहीं मिलता)</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">श्रुतिसम भिन्नार्थक — दिन/दीन</div><div class="flip-back">दिन = day (दिन रात). दीन = poor/humble (दीन-हीन). Same sound, different meaning and spelling.</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">श्रुतिसम — सुत/सूत</div><div class="flip-back">सुत = son (पुत्र). सूत = thread/charioteer. ध्यान से लिखें!</div></div></div>
+            <div class="flip-card" tabindex="0" onclick="fcFlip(this)"><div class="flip-inner"><div class="flip-front">मैं हूँ मुंबई — मुख्य विचार</div><div class="flip-back">मुंबई की व्यक्तिरूप में कहानी — मुंबई अपने बारे में बताती है: बंदरगाह, फ़िल्म उद्योग, अनेक भाषाएँ, चेतना की नगरी.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /hin -->
+
+  </main>
+</div><!-- /fc-root -->
+</div><!-- /pg-flashcards -->
+
+<!-- ══════════════════════════════════════════
+     DIAGRAMS PAGE
+══════════════════════════════════════════ -->
+<div id="pg-diagrams" class="app-page">
+
+<header>
+  <h1>🗺️ Diagrams &amp; Maps</h1>
+  <p>Science · Maths · Social Studies — All 13 Diagrams</p>
+  <div class="back-btn" onclick="showPage('index')">← Back to Home</div>
+</header>
+
+<nav class="jump-nav">
+  <a href="#diag-science" style="background:#1565C0;">📘 Science</a>
+  <a href="#diag-maths" style="background:#2E7D32;">📐 Maths</a>
+  <a href="#diag-sst" style="background:#795548;">🌍 SST</a>
+</nav>
+
+<div class="container">
+
+<!-- SCIENCE SECTION -->
+<div class="section" id="diag-science">
+  <div class="section-title" style="background:#1565C0;">📘 Science Diagrams</div>
+  <div class="diagram-grid">
+
+    <!-- Electric Circuit -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#1565C0">⚡ Electrical Circuits — Series vs Parallel</div>
+      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="background:#f8f9ff;">
+        <text x="10" y="20" font-size="13" font-weight="bold" fill="#1565C0">SERIES CIRCUIT</text>
+        <!-- battery -->
+        <rect x="20" y="80" width="30" height="50" rx="4" fill="#FFD54F" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="27" y="100" font-size="9" fill="#333">BAT</text>
+        <line x1="50" y1="105" x2="80" y2="105" stroke="#222" stroke-width="2"/>
+        <!-- bulb 1 -->
+        <circle cx="95" cy="105" r="14" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="88" y="109" font-size="10" fill="#555">💡</text>
+        <line x1="109" y1="105" x2="135" y2="105" stroke="#222" stroke-width="2"/>
+        <!-- bulb 2 -->
+        <circle cx="150" cy="105" r="14" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="143" y="109" font-size="10" fill="#555">💡</text>
+        <line x1="164" y1="105" x2="200" y2="105" stroke="#222" stroke-width="2"/>
+        <!-- top wire back -->
+        <line x1="200" y1="105" x2="200" y2="50" stroke="#222" stroke-width="2"/>
+        <line x1="200" y1="50" x2="20" y2="50" stroke="#222" stroke-width="2"/>
+        <line x1="20" y1="50" x2="20" y2="80" stroke="#222" stroke-width="2"/>
+        <!-- x mark (broken) -->
+        <line x1="100" y1="130" x2="140" y2="130" stroke="#C62828" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="92" y="145" font-size="10" fill="#C62828">One breaks = all off</text>
+
+        <text x="260" y="20" font-size="13" font-weight="bold" fill="#2E7D32">PARALLEL CIRCUIT</text>
+        <!-- battery -->
+        <rect x="260" y="30" width="30" height="50" rx="4" fill="#FFD54F" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="267" y="52" font-size="9" fill="#333">BAT</text>
+        <!-- top rail -->
+        <line x1="290" y1="40" x2="460" y2="40" stroke="#222" stroke-width="2"/>
+        <!-- bottom rail -->
+        <line x1="290" y1="75" x2="460" y2="75" stroke="#222" stroke-width="2"/>
+        <line x1="460" y1="40" x2="460" y2="75" stroke="#222" stroke-width="2"/>
+        <!-- bulb branches -->
+        <line x1="330" y1="40" x2="330" y2="55" stroke="#222" stroke-width="1.5"/>
+        <circle cx="330" cy="63" r="10" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="324" y="66" font-size="8" fill="#555">💡</text>
+        <line x1="330" y1="73" x2="330" y2="75" stroke="#222" stroke-width="1.5"/>
+        <line x1="380" y1="40" x2="380" y2="55" stroke="#222" stroke-width="1.5"/>
+        <circle cx="380" cy="63" r="10" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="374" y="66" font-size="8" fill="#555">💡</text>
+        <line x1="380" y1="73" x2="380" y2="75" stroke="#222" stroke-width="1.5"/>
+        <line x1="430" y1="40" x2="430" y2="55" stroke="#222" stroke-width="1.5"/>
+        <circle cx="430" cy="63" r="10" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="424" y="66" font-size="8" fill="#555">💡</text>
+        <line x1="430" y1="73" x2="430" y2="75" stroke="#222" stroke-width="1.5"/>
+        <text x="265" y="100" font-size="10" fill="#2E7D32">One breaks = others stay on ✓</text>
+        <!-- labels -->
+        <text x="10" y="175" font-size="10" fill="#444">Bulb dims if more added</text>
+        <text x="10" y="190" font-size="10" fill="#444">Same current through all</text>
+        <text x="260" y="175" font-size="10" fill="#444">Same brightness always</text>
+        <text x="260" y="190" font-size="10" fill="#444">Each gets full voltage</text>
+      </svg>
+      <div class="diagram-note"><span class="trap">⚠ Exam Trap:</span> In series, current is same throughout but voltage is shared. In parallel, voltage is same but current splits.</div>
+    </div>
+
+    <!-- Flower Anatomy -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#E65100">🌸 Flower Anatomy</div>
+      <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" style="background:#fff9f0;">
+        <!-- stem -->
+        <line x1="180" y1="240" x2="180" y2="170" stroke="#4CAF50" stroke-width="6"/>
+        <!-- sepals -->
+        <ellipse cx="160" cy="175" rx="18" ry="8" fill="#66BB6A" transform="rotate(-30,160,175)"/>
+        <ellipse cx="200" cy="175" rx="18" ry="8" fill="#66BB6A" transform="rotate(30,200,175)"/>
+        <ellipse cx="180" cy="168" rx="8" ry="18" fill="#66BB6A"/>
+        <!-- petals -->
+        <ellipse cx="140" cy="130" rx="22" ry="40" fill="#FF8A65" opacity=".85" transform="rotate(-25,140,130)"/>
+        <ellipse cx="220" cy="130" rx="22" ry="40" fill="#FF8A65" opacity=".85" transform="rotate(25,220,130)"/>
+        <ellipse cx="180" cy="100" rx="22" ry="40" fill="#FF8A65" opacity=".85"/>
+        <ellipse cx="155" cy="110" rx="20" ry="38" fill="#FFB74D" opacity=".75" transform="rotate(-55,155,110)"/>
+        <ellipse cx="205" cy="110" rx="20" ry="38" fill="#FFB74D" opacity=".75" transform="rotate(55,205,110)"/>
+        <!-- receptacle -->
+        <ellipse cx="180" cy="162" rx="20" ry="10" fill="#8D6E63"/>
+        <!-- ovary -->
+        <ellipse cx="180" cy="150" rx="14" ry="12" fill="#C8A45A" stroke="#8D6E63" stroke-width="1"/>
+        <text x="197" y="154" font-size="9" fill="#5D4037">Ovary</text>
+        <!-- style -->
+        <line x1="180" y1="138" x2="180" y2="122" stroke="#A1887F" stroke-width="2.5"/>
+        <!-- stigma -->
+        <ellipse cx="180" cy="118" rx="9" ry="5" fill="#E91E63"/>
+        <text x="192" y="121" font-size="9" fill="#880E4F">Stigma</text>
+        <!-- stamens -->
+        <line x1="162" y1="135" x2="155" y2="115" stroke="#FFC107" stroke-width="2"/>
+        <ellipse cx="153" cy="112" rx="5" ry="4" fill="#FF9800"/>
+        <text x="118" y="112" font-size="9" fill="#E65100">Anther</text>
+        <line x1="198" y1="135" x2="207" y2="115" stroke="#FFC107" stroke-width="2"/>
+        <ellipse cx="209" cy="112" rx="5" ry="4" fill="#FF9800"/>
+        <!-- labels -->
+        <text x="10" y="130" font-size="9" fill="#E65100">Petal</text>
+        <line x1="40" y1="128" x2="130" y2="128" stroke="#E65100" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="10" y="175" font-size="9" fill="#4CAF50">Sepal</text>
+        <line x1="45" y1="173" x2="145" y2="173" stroke="#4CAF50" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="10" y="155" font-size="9" fill="#795548">Receptacle</text>
+        <line x1="80" y1="153" x2="158" y2="162" stroke="#795548" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="230" y="155" font-size="9" fill="#A1887F">Style</text>
+        <line x1="230" y1="153" x2="195" y2="132" stroke="#A1887F" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="225" y="175" font-size="9" fill="#5D4037">Filament</text>
+        <line x1="225" y1="173" x2="207" y2="130" stroke="#5D4037" stroke-width="1" stroke-dasharray="3,2"/>
+      </svg>
+      <div class="diagram-note">Stamen = anther + filament (male). Pistil = stigma + style + ovary (female). Pollen made in <strong>anther</strong>, received by <strong>stigma</strong>.</div>
+    </div>
+
+    <!-- Butterfly Life Cycle -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#9C27B0">🦋 Complete Metamorphosis — Butterfly</div>
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" style="background:#fdf4ff;">
+        <!-- arrows in circle -->
+        <path d="M180,110 m-70,0 a70,70 0 0,1 70,-70" fill="none" stroke="#CE93D8" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+        <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#9C27B0"/></marker></defs>
+        <!-- Stage 1: Egg -->
+        <ellipse cx="180" cy="30" rx="22" ry="15" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="175" y="35" font-size="11">🥚</text>
+        <text x="168" y="20" font-size="11" font-weight="bold" fill="#2E7D32">Egg</text>
+        <!-- Stage 2: Larva -->
+        <rect x="295" y="80" width="50" height="25" rx="12" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.5"/>
+        <text x="300" y="97" font-size="13">🐛</text>
+        <text x="288" y="75" font-size="11" font-weight="bold" fill="#E65100">Larva</text>
+        <text x="288" y="120" font-size="8.5" fill="#E65100">(caterpillar)</text>
+        <!-- Stage 3: Pupa -->
+        <ellipse cx="180" cy="195" rx="25" ry="18" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+        <text x="174" y="200" font-size="13">🫘</text>
+        <text x="163" y="215" font-size="11" font-weight="bold" fill="#1565C0">Pupa</text>
+        <text x="155" y="185" font-size="8.5" fill="#1565C0">(chrysalis)</text>
+        <!-- Stage 4: Adult -->
+        <text x="22" y="100" font-size="30">🦋</text>
+        <text x="18" y="75" font-size="11" font-weight="bold" fill="#9C27B0">Adult</text>
+        <!-- arrows -->
+        <path d="M200,35 Q260,55 310,80" fill="none" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M315,110 Q300,160 210,190" fill="none" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M155,195 Q100,185 70,135" fill="none" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M55,90 Q100,50 155,38" fill="none" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arr)"/>
+      </svg>
+      <div class="diagram-note"><strong>Incomplete metamorphosis</strong> (grasshopper, cockroach): only 3 stages — Egg → Nymph → Adult. <span class="trap">No pupa stage!</span></div>
+    </div>
+
+    <!-- Seed Dispersal -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#2E7D32">🌱 Seed Dispersal Methods</div>
+      <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="background:#f0fdf4;">
+        <!-- 5 columns -->
+        <!-- Wind -->
+        <rect x="10" y="40" width="82" height="130" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1"/>
+        <text x="30" y="30" font-size="11" font-weight="bold" fill="#1565C0">🌬 Wind</text>
+        <text x="30" y="80" font-size="28">🌼</text>
+        <text x="12" y="110" font-size="9" fill="#444">Dandelion</text>
+        <text x="12" y="123" font-size="9" fill="#444">feathery</text>
+        <text x="12" y="136" font-size="9" fill="#444">parachute</text>
+        <text x="12" y="149" font-size="9" fill="#444">Maple —</text>
+        <text x="12" y="162" font-size="9" fill="#444">wing/samara</text>
+        <!-- Water -->
+        <rect x="102" y="40" width="82" height="130" rx="8" fill="#E0F4F8" stroke="#1F7A8C" stroke-width="1"/>
+        <text x="120" y="30" font-size="11" font-weight="bold" fill="#1F7A8C">💧 Water</text>
+        <text x="122" y="80" font-size="28">🥥</text>
+        <text x="104" y="110" font-size="9" fill="#444">Coconut</text>
+        <text x="104" y="123" font-size="9" fill="#444">floats on</text>
+        <text x="104" y="136" font-size="9" fill="#444">sea currents</text>
+        <text x="104" y="149" font-size="9" fill="#444">Waterproof</text>
+        <text x="104" y="162" font-size="9" fill="#444">outer shell</text>
+        <!-- Animals eaten -->
+        <rect x="194" y="40" width="82" height="130" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="1"/>
+        <text x="196" y="30" font-size="10" font-weight="bold" fill="#E65100">🐦 Eaten</text>
+        <text x="214" y="80" font-size="28">🍒</text>
+        <text x="196" y="110" font-size="9" fill="#444">Berries eaten</text>
+        <text x="196" y="123" font-size="9" fill="#444">by birds/</text>
+        <text x="196" y="136" font-size="9" fill="#444">animals. Seed</text>
+        <text x="196" y="149" font-size="9" fill="#444">passes out</text>
+        <text x="196" y="162" font-size="9" fill="#444">in droppings</text>
+        <!-- Animals hooks -->
+        <rect x="286" y="40" width="82" height="130" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1"/>
+        <text x="288" y="30" font-size="10" font-weight="bold" fill="#6A1B9A">🦔 Hooks</text>
+        <text x="306" y="80" font-size="28">🌾</text>
+        <text x="288" y="110" font-size="9" fill="#444">Burdock,</text>
+        <text x="288" y="123" font-size="9" fill="#444">grass — stick</text>
+        <text x="288" y="136" font-size="9" fill="#444">to fur/</text>
+        <text x="288" y="149" font-size="9" fill="#444">clothing</text>
+        <text x="288" y="162" font-size="9" fill="#444">via hooks</text>
+        <!-- Explosion -->
+        <rect x="378" y="40" width="82" height="130" rx="8" fill="#FCE4EC" stroke="#C62828" stroke-width="1"/>
+        <text x="380" y="30" font-size="10" font-weight="bold" fill="#C62828">💥 Explode</text>
+        <text x="398" y="80" font-size="28">🫘</text>
+        <text x="380" y="110" font-size="9" fill="#444">Pea pod,</text>
+        <text x="380" y="123" font-size="9" fill="#444">squirting</text>
+        <text x="380" y="136" font-size="9" fill="#444">cucumber —</text>
+        <text x="380" y="149" font-size="9" fill="#444">pod dries,</text>
+        <text x="380" y="162" font-size="9" fill="#444">bursts open</text>
+      </svg>
+      <div class="diagram-note">Why disperse? To avoid competition with parent plant for water/nutrients/sunlight. Each method matches the seed's shape/structure.</div>
+    </div>
+
+    <!-- Heart Diagram -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#C62828">❤️ Heart — 4 Chambers</div>
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="background:#fff5f5;">
+        <!-- body left = heart right (deoxygenated = blue) -->
+        <!-- Right side chambers -->
+        <path d="M120,80 Q80,80 65,120 Q55,160 70,195 Q90,230 130,240 Q155,245 175,235 L175,145 Q155,130 140,105 Z" fill="#90CAF9" stroke="#1565C0" stroke-width="2"/>
+        <!-- Left side chambers -->
+        <path d="M225,80 Q265,80 300,120 Q315,160 300,200 Q280,235 240,245 Q215,250 175,235 L175,145 Q200,130 215,105 Z" fill="#EF9A9A" stroke="#C62828" stroke-width="2"/>
+        <!-- Septum -->
+        <line x1="175" y1="85" x2="175" y2="240" stroke="#444" stroke-width="2.5"/>
+        <!-- Atria top -->
+        <ellipse cx="130" cy="90" rx="45" ry="30" fill="#64B5F6" stroke="#1565C0" stroke-width="1.5"/>
+        <ellipse cx="230" cy="90" rx="45" ry="30" fill="#E57373" stroke="#C62828" stroke-width="1.5"/>
+        <!-- Aorta arch -->
+        <path d="M210,65 Q220,30 240,25 Q270,20 275,50 Q278,70 265,80" fill="none" stroke="#C62828" stroke-width="8" stroke-linecap="round"/>
+        <text x="248" y="22" font-size="9" font-weight="bold" fill="#C62828">Aorta</text>
+        <!-- Pulmonary artery -->
+        <path d="M160,68 Q155,40 145,30 Q130,20 125,35 Q120,50 130,65" fill="none" stroke="#1565C0" stroke-width="6" stroke-linecap="round"/>
+        <text x="78" y="22" font-size="9" font-weight="bold" fill="#1565C0">Pulmonary A.</text>
+        <!-- SVC -->
+        <rect x="118" y="45" width="18" height="30" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.5"/>
+        <text x="92" y="43" font-size="9" fill="#1565C0">SVC</text>
+        <!-- IVC -->
+        <rect x="118" y="230" width="18" height="30" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.5"/>
+        <text x="92" y="265" font-size="9" fill="#1565C0">IVC</text>
+        <!-- Pulmonary veins -->
+        <line x1="265" y1="75" x2="250" y2="85" stroke="#E57373" stroke-width="5"/>
+        <line x1="275" y1="90" x2="258" y2="90" stroke="#E57373" stroke-width="5"/>
+        <text x="268" y="72" font-size="8" fill="#C62828">Pulm. V.</text>
+        <!-- Chamber labels -->
+        <text x="93" y="110" font-size="10" font-weight="bold" fill="#0D47A1">Right</text>
+        <text x="93" y="123" font-size="10" font-weight="bold" fill="#0D47A1">Atrium</text>
+        <text x="93" y="175" font-size="10" font-weight="bold" fill="#0D47A1">Right</text>
+        <text x="88" y="188" font-size="10" font-weight="bold" fill="#0D47A1">Ventricle</text>
+        <text x="224" y="110" font-size="10" font-weight="bold" fill="#B71C1C">Left</text>
+        <text x="220" y="123" font-size="10" font-weight="bold" fill="#B71C1C">Atrium</text>
+        <text x="224" y="180" font-size="10" font-weight="bold" fill="#B71C1C">Left</text>
+        <text x="219" y="193" font-size="10" font-weight="bold" fill="#B71C1C">Ventricle</text>
+        <!-- Flow indicators -->
+        <text x="30" y="140" font-size="8.5" fill="#1565C0">← Deoxygenated</text>
+        <text x="30" y="152" font-size="8.5" fill="#1565C0">blood from body</text>
+        <text x="285" y="150" font-size="8.5" fill="#C62828">Oxygenated →</text>
+        <text x="285" y="162" font-size="8.5" fill="#C62828">blood to body</text>
+        <!-- Note at bottom -->
+        <rect x="5" y="265" width="390" height="13" rx="3" fill="#FFF3E0"/>
+        <text x="10" y="275" font-size="9" fill="#E65100">⚠ Pulmonary artery = deoxygenated | Pulmonary vein = oxygenated (opposite to usual rule!)</text>
+      </svg>
+      <div class="diagram-note">Blood flow: Body → SVC/IVC → <strong>Right Atrium</strong> → <strong>Right Ventricle</strong> → Lungs → <strong>Left Atrium</strong> → <strong>Left Ventricle</strong> → Aorta → Body</div>
+    </div>
+
+    <!-- Blood Components -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#C62828">🩸 Blood Components</div>
+      <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="background:#fff5f5;">
+        <!-- tube -->
+        <rect x="40" y="20" width="80" height="170" rx="8" fill="#FFCDD2" stroke="#EF9A9A" stroke-width="2"/>
+        <!-- plasma (top 55%) -->
+        <rect x="40" y="20" width="80" height="90" rx="4" fill="#FFF9C4" stroke="none"/>
+        <text x="48" y="40" font-size="9" fill="#F9A825" font-weight="bold">PLASMA</text>
+        <text x="48" y="53" font-size="8" fill="#7B6914">55% of blood</text>
+        <text x="48" y="66" font-size="8" fill="#7B6914">Yellow liquid</text>
+        <text x="48" y="79" font-size="8" fill="#7B6914">carries cells,</text>
+        <text x="48" y="92" font-size="8" fill="#7B6914">nutrients, CO₂</text>
+        <!-- platelet layer -->
+        <rect x="40" y="110" width="80" height="20" fill="#FFCCBC" stroke="none"/>
+        <text x="48" y="124" font-size="8" fill="#BF360C">Platelets/WBC</text>
+        <!-- RBC (bottom) -->
+        <rect x="40" y="130" width="80" height="58" rx="0" fill="#E53935" stroke="none"/>
+        <rect x="40" y="168" width="80" height="22" rx="4" fill="#E53935" stroke="none"/>
+        <text x="48" y="150" font-size="9" fill="white" font-weight="bold">RED BLOOD</text>
+        <text x="48" y="163" font-size="9" fill="white" font-weight="bold">CELLS (45%)</text>
+        <!-- Legend boxes -->
+        <rect x="150" y="25" width="230" height="40" rx="6" fill="#FFF9C4" stroke="#F9A825" stroke-width="1"/>
+        <text x="158" y="40" font-size="9" font-weight="bold" fill="#E65100">🟡 Plasma</text>
+        <text x="158" y="57" font-size="8" fill="#444">Yellow liquid. Carries cells, glucose, CO₂, hormones, waste.</text>
+        <rect x="150" y="75" width="230" height="40" rx="6" fill="#FFCDD2" stroke="#EF9A9A" stroke-width="1"/>
+        <text x="158" y="90" font-size="9" font-weight="bold" fill="#C62828">🔴 Red Blood Cells</text>
+        <text x="158" y="107" font-size="8" fill="#444">Contain haemoglobin. Carry oxygen to all cells.</text>
+        <rect x="150" y="125" width="230" height="40" rx="6" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1"/>
+        <text x="158" y="140" font-size="9" font-weight="bold" fill="#2E7D32">⚪ White Blood Cells</text>
+        <text x="158" y="157" font-size="8" fill="#444">Fewer than RBCs. Fight infection and disease.</text>
+        <rect x="150" y="175" width="230" height="22" rx="6" fill="#FFF3E0" stroke="#FF9800" stroke-width="1"/>
+        <text x="158" y="190" font-size="9" font-weight="bold" fill="#E65100">🟠 Platelets — clotting (stop bleeding)</text>
+      </svg>
+      <div class="diagram-note">Haemoglobin gives RBCs their red colour. Oxyhaemoglobin = bright red (oxygenated). Deoxyhaemoglobin = dark red/purple (deoxygenated).</div>
+    </div>
+
+  </div><!-- /science grid -->
+</div><!-- /science section -->
+
+<!-- MATHS SECTION -->
+<div class="section" id="diag-maths">
+  <div class="section-title" style="background:#2E7D32;">📐 Maths Diagrams</div>
+  <div class="diagram-grid">
+
+    <!-- Place Value Table -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#2E7D32;">🔢 Decimal Place Value — 4.368</div>
+      <div class="pv-wrap">
+        <table class="pv-table">
+          <tr>
+            <th class="whole">Thousands</th><th class="whole">Hundreds</th><th class="whole">Tens</th><th class="whole">Ones</th>
+            <th class="dp">.</th>
+            <th class="dec">Tenths</th><th class="dec">Hundredths</th><th class="dec">Thousandths</th>
+          </tr>
+          <tr>
+            <td class="whole digit">0</td><td class="whole digit">0</td><td class="whole digit">0</td><td class="whole digit" style="font-weight:800;color:#2E7D32;">4</td>
+            <td class="dp">•</td>
+            <td class="dec digit" style="color:#1565C0;">3</td><td class="dec digit" style="color:#9C27B0;">6</td><td class="dec digit" style="color:#C62828;">8</td>
+          </tr>
+          <tr>
+            <td class="whole" colspan="4">× 1000, × 100, × 10, × 1</td>
+            <td class="dp"></td>
+            <td class="dec">÷ 10</td><td class="dec">÷ 100</td><td class="dec">÷ 1000</td>
+          </tr>
+        </table>
+        <div class="pv-arrows">
+          <div class="arr">← × 10 (get bigger)</div>
+          <div class="arr">÷ 10 → (get smaller)</div>
+        </div>
+        <div style="margin-top:.7rem;font-size:.85rem;color:#444;">
+          <strong>Expanded form:</strong> 4 + 0.3 + 0.06 + 0.008<br>
+          <strong>In words:</strong> Four and three hundred sixty-eight thousandths<br>
+          <strong style="color:#C62828;">⚠ The decimal point stays still — the DIGITS move!</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coordinate Grid -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#2E7D32;">📍 Four-Quadrant Coordinate Grid</div>
+      <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" style="background:#f0f9f0;">
+        <!-- Grid -->
+        <defs><pattern id="sg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30,0L0,0L0,30" fill="none" stroke="#C8E6C9" stroke-width=".8"/></pattern></defs>
+        <rect width="320" height="280" fill="url(#sg)"/>
+        <!-- Axes -->
+        <line x1="10" y1="140" x2="310" y2="140" stroke="#222" stroke-width="2.5" marker-end="url(#ax)"/>
+        <line x1="160" y1="270" x2="160" y2="10" stroke="#222" stroke-width="2.5" marker-end="url(#ax)"/>
+        <defs><marker id="ax" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#222"/></marker></defs>
+        <!-- Axis labels -->
+        <text x="300" y="155" font-size="12" fill="#222" font-weight="bold">x</text>
+        <text x="165" y="18" font-size="12" fill="#222" font-weight="bold">y</text>
+        <!-- Number labels -->
+        <text x="188" y="144" font-size="9" fill="#666">0</text>
+        <text x="219" y="154" font-size="9" fill="#666">1</text>
+        <text x="249" y="154" font-size="9" fill="#666">2</text>
+        <text x="279" y="154" font-size="9" fill="#666">3</text>
+        <text x="122" y="154" font-size="9" fill="#666">-1</text>
+        <text x="93" y="154" font-size="9" fill="#666">-2</text>
+        <text x="63" y="154" font-size="9" fill="#666">-3</text>
+        <text x="168" y="114" font-size="9" fill="#666">1</text>
+        <text x="168" y="84" font-size="9" fill="#666">2</text>
+        <text x="168" y="54" font-size="9" fill="#666">3</text>
+        <text x="168" y="174" font-size="9" fill="#666">-1</text>
+        <text x="168" y="204" font-size="9" fill="#666">-2</text>
+        <text x="168" y="234" font-size="9" fill="#666">-3</text>
+        <!-- Quadrant labels -->
+        <text x="230" y="80" font-size="11" font-weight="bold" fill="#2E7D32">Q I</text>
+        <text x="225" y="92" font-size="9" fill="#2E7D32">(+, +)</text>
+        <text x="80" y="80" font-size="11" font-weight="bold" fill="#1565C0">Q II</text>
+        <text x="77" y="92" font-size="9" fill="#1565C0">(−, +)</text>
+        <text x="77" y="195" font-size="11" font-weight="bold" fill="#9C27B0">Q III</text>
+        <text x="74" y="207" font-size="9" fill="#9C27B0">(−, −)</text>
+        <text x="225" y="195" font-size="11" font-weight="bold" fill="#E65100">Q IV</text>
+        <text x="221" y="207" font-size="9" fill="#E65100">(+, −)</text>
+        <!-- Sample points -->
+        <circle cx="250" cy="80" r="5" fill="#2E7D32"/>
+        <text x="255" y="77" font-size="9" fill="#2E7D32">(3,2)</text>
+        <circle cx="100" cy="80" r="5" fill="#1565C0"/>
+        <text x="62" y="77" font-size="9" fill="#1565C0">(-2,2)</text>
+        <circle cx="100" cy="200" r="5" fill="#9C27B0"/>
+        <text x="60" y="197" font-size="9" fill="#9C27B0">(-2,-2)</text>
+        <circle cx="250" cy="200" r="5" fill="#E65100"/>
+        <text x="255" y="197" font-size="9" fill="#E65100">(3,-2)</text>
+        <!-- Reflection example -->
+        <line x1="250" y1="80" x2="70" y2="80" stroke="#888" stroke-width="1" stroke-dasharray="4,2"/>
+        <text x="140" y="75" font-size="8" fill="#888">reflect in y-axis → x changes sign</text>
+      </svg>
+      <div class="diagram-note">Reflect in <strong>y-axis</strong>: change sign of x. Reflect in <strong>x-axis</strong>: change sign of y. Origin = (0,0). Always write (x, y) — across first, then up/down.</div>
+    </div>
+
+  </div><!-- /maths grid -->
+</div><!-- /maths section -->
+
+<!-- SST SECTION -->
+<div class="section" id="diag-sst">
+  <div class="section-title" style="background:#795548;">🌍 SST Diagrams</div>
+  <div class="diagram-grid">
+
+    <!-- Temperature Zones -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#795548;">🌡️ Major Temperature Zones of the Earth</div>
+      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="background:#f0f8ff;">
+        <!-- Earth oval -->
+        <ellipse cx="200" cy="120" rx="120" ry="110" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- Frigid zone (North) - blue -->
+        <path d="M200,10 Q320,10 320,55 Q200,55 80,55 Q80,10 200,10Z" fill="#BBDEFB" stroke="#1565C0" stroke-width="1"/>
+        <!-- Temperate zone (North) - green -->
+        <path d="M80,55 Q200,55 320,55 Q330,90 310,105 Q200,110 90,105 Q70,90 80,55Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1"/>
+        <!-- Torrid zone - orange -->
+        <path d="M90,105 Q200,110 310,105 Q320,135 310,155 Q200,160 90,155 Q80,135 90,105Z" fill="#FFE0B2" stroke="#E65100" stroke-width="1"/>
+        <!-- Temperate zone (South) - green -->
+        <path d="M90,155 Q200,160 310,155 Q325,180 315,200 Q200,205 85,200 Q75,180 90,155Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1"/>
+        <!-- Frigid zone (South) - blue -->
+        <path d="M85,200 Q200,205 315,200 Q315,230 200,230 Q85,230 85,200Z" fill="#BBDEFB" stroke="#1565C0" stroke-width="1"/>
+        <!-- Equator line -->
+        <line x1="82" y1="130" x2="318" y2="130" stroke="#C62828" stroke-width="2" stroke-dasharray="6,3"/>
+        <!-- Tropic of Cancer -->
+        <line x1="90" y1="105" x2="310" y2="105" stroke="#FF9800" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <!-- Tropic of Capricorn -->
+        <line x1="90" y1="155" x2="310" y2="155" stroke="#FF9800" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <!-- Arctic Circle -->
+        <line x1="80" y1="55" x2="320" y2="55" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <!-- Antarctic Circle -->
+        <line x1="85" y1="200" x2="315" y2="200" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <!-- Labels right -->
+        <text x="325" y="35" font-size="10" fill="#1565C0" font-weight="bold">Frigid</text>
+        <text x="325" y="47" font-size="10" fill="#1565C0">(Arctic)</text>
+        <text x="325" y="80" font-size="10" fill="#2E7D32" font-weight="bold">Temperate</text>
+        <text x="325" y="92" font-size="10" fill="#2E7D32">(North)</text>
+        <text x="325" y="130" font-size="10" fill="#E65100" font-weight="bold">Torrid</text>
+        <text x="325" y="142" font-size="10" fill="#E65100">(Tropical)</text>
+        <text x="325" y="175" font-size="10" fill="#2E7D32" font-weight="bold">Temperate</text>
+        <text x="325" y="187" font-size="10" fill="#2E7D32">(South)</text>
+        <text x="325" y="215" font-size="10" fill="#1565C0" font-weight="bold">Frigid</text>
+        <text x="325" y="227" font-size="10" fill="#1565C0">(Antarctic)</text>
+        <!-- Left labels -->
+        <text x="10" y="60" font-size="8" fill="#1565C0">Arctic Circle</text>
+        <text x="10" y="108" font-size="8" fill="#E65100">Tropic of Cancer</text>
+        <text x="10" y="133" font-size="8" fill="#C62828">Equator</text>
+        <text x="10" y="158" font-size="8" fill="#E65100">Tropic of Capricorn</text>
+        <text x="10" y="203" font-size="8" fill="#1565C0">Antarctic Circle</text>
+      </svg>
+      <div class="diagram-note">Torrid Zone (between tropics) = hot. Temperate Zones (between tropics and polar circles) = mild/seasonal. Frigid Zones (near poles) = extremely cold. India lies mostly in the <strong>Torrid Zone</strong> — Tropic of Cancer passes through it.</div>
+    </div>
+
+    <!-- India Map -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#795548;">🗺️ India — Neighbouring Countries</div>
+      <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" style="background:#cce5ff;">
+        <!-- India shape (simplified geographic) -->
+        <path d="
+          M155,30 L165,28 L175,25 L195,22 L215,22 L235,25 L250,30
+          L262,38 L270,48 L275,60 L278,75 L280,88
+          L285,100 L290,112 L295,125 L298,138
+          L300,150 L302,160 L304,172 L305,185
+          L304,198 L302,210 L298,222 L295,232
+          L290,244 L285,254 L280,262 L275,270
+          L270,278 L263,286 L255,294 L248,300
+          L240,308 L232,316 L225,324 L218,332
+          L212,340 L205,350 L200,360
+          L195,350 L188,340 L182,332 L175,324
+          L168,316 L160,308 L152,300 L143,294
+          L135,286 L128,278 L122,270 L117,262
+          L112,254 L107,244 L103,232 L100,222
+          L97,210 L95,198 L94,185 L95,172
+          L97,160 L100,148 L103,136 L107,124
+          L111,112 L116,100 L121,88 L124,75
+          L127,60 L132,48 L140,38 Z
+        " fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.8"/>
+        <!-- State boundary hints (Deccan) -->
+        <path d="M160,220 Q200,230 240,220" fill="none" stroke="#4CAF50" stroke-width=".8" stroke-dasharray="3,2"/>
+        <!-- Neighbour labels around -->
+        <text x="30" y="80" font-size="11" font-weight="bold" fill="#E65100">Pakistan</text>
+        <text x="30" y="94" font-size="9" fill="#666">(NW)</text>
+        <line x1="100" y1="85" x2="130" y2="90" stroke="#E65100" stroke-width="1.5"/>
+        <text x="22" y="40" font-size="11" font-weight="bold" fill="#795548">Afghanistan</text>
+        <text x="22" y="53" font-size="9" fill="#666">(NW tip)</text>
+        <line x1="98" y1="48" x2="150" y2="52" stroke="#795548" stroke-width="1.5"/>
+        <text x="230" y="40" font-size="11" font-weight="bold" fill="#C62828">China</text>
+        <text x="230" y="53" font-size="9" fill="#666">(North)</text>
+        <line x1="230" y1="48" x2="210" y2="52" stroke="#C62828" stroke-width="1.5"/>
+        <text x="310" y="80" font-size="11" font-weight="bold" fill="#2E7D32">Nepal</text>
+        <line x1="310" y1="82" x2="285" y2="88" stroke="#2E7D32" stroke-width="1.5"/>
+        <text x="318" y="115" font-size="11" font-weight="bold" fill="#6A1B9A">Bhutan</text>
+        <line x1="318" y1="118" x2="295" y2="118" stroke="#6A1B9A" stroke-width="1.5"/>
+        <text x="310" y="160" font-size="11" font-weight="bold" fill="#1F7A8C">Bangladesh</text>
+        <text x="310" y="173" font-size="9" fill="#666">(East)</text>
+        <line x1="310" y1="168" x2="295" y2="165" stroke="#1F7A8C" stroke-width="1.5"/>
+        <text x="318" y="210" font-size="11" font-weight="bold" fill="#795548">Myanmar</text>
+        <text x="318" y="223" font-size="9" fill="#666">(East)</text>
+        <line x1="318" y1="218" x2="300" y2="210" stroke="#795548" stroke-width="1.5"/>
+        <!-- Sri Lanka (island) -->
+        <ellipse cx="225" cy="400" rx="22" ry="15" fill="#FFCDD2" stroke="#C62828" stroke-width="1.5"/>
+        <text x="200" y="403" font-size="9" font-weight="bold" fill="#C62828">Sri Lanka</text>
+        <text x="193" y="420" font-size="8" fill="#666">(island neighbour)</text>
+        <!-- Maldives -->
+        <circle cx="145" cy="405" r="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+        <text x="118" y="405" font-size="9" font-weight="bold" fill="#1565C0">Maldives</text>
+        <text x="112" y="420" font-size="8" fill="#666">(island)</text>
+        <!-- Palk Strait -->
+        <text x="195" y="383" font-size="8" fill="#1565C0">Palk Strait</text>
+        <!-- Seas -->
+        <text x="12" y="300" font-size="10" font-weight="bold" fill="#1565C0">Arabian</text>
+        <text x="18" y="313" font-size="10" font-weight="bold" fill="#1565C0">Sea</text>
+        <text x="310" y="290" font-size="10" font-weight="bold" fill="#1565C0">Bay of</text>
+        <text x="310" y="303" font-size="10" font-weight="bold" fill="#1565C0">Bengal</text>
+        <text x="168" y="435" font-size="9" font-weight="bold" fill="#1565C0">Indian Ocean</text>
+        <!-- Compass -->
+        <text x="22" y="390" font-size="14" fill="#555">N↑</text>
+      </svg>
+      <div class="diagram-note"><span class="trap">⚠ Exam Trap:</span> Sri Lanka &amp; Maldives are <strong>island neighbours</strong>, not land neighbours. Total = 7 land + 2 island = 9 neighbours.</div>
+    </div>
+
+    <!-- SW Monsoon -->
+    <div class="diagram-card">
+      <div class="diagram-card-title" style="color:#1F7A8C;">🌧️ South-West Monsoon — Two Branches</div>
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="background:#e8f4fd;">
+        <!-- Simple India outline -->
+        <path d="M150,30 L250,30 L290,80 L300,160 L200,290 L100,160 L110,80 Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+        <!-- Arabian Sea -->
+        <text x="10" y="200" font-size="11" fill="#1565C0" font-weight="bold">Arabian</text>
+        <text x="20" y="215" font-size="11" fill="#1565C0" font-weight="bold">Sea</text>
+        <!-- Bay of Bengal -->
+        <text x="300" y="150" font-size="11" fill="#1565C0" font-weight="bold">Bay of</text>
+        <text x="303" y="165" font-size="11" fill="#1565C0" font-weight="bold">Bengal</text>
+        <!-- Arabian Sea branch -->
+        <path d="M50,220 Q70,180 100,160 Q120,145 140,130 Q155,115 160,90" fill="none" stroke="#1565C0" stroke-width="3" marker-end="url(#barr)" stroke-dasharray="8,3"/>
+        <defs><marker id="barr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#1565C0"/></marker></defs>
+        <text x="20" y="150" font-size="10" fill="#1565C0" font-weight="bold">Branch 1:</text>
+        <text x="12" y="163" font-size="9" fill="#1565C0">Arabian Sea</text>
+        <text x="12" y="175" font-size="9" fill="#1565C0">→ Western Ghats</text>
+        <text x="12" y="187" font-size="9" fill="#1565C0">→ Kerala, Mah.</text>
+        <!-- Bay of Bengal branch -->
+        <path d="M340,180 Q320,165 300,155 Q280,145 260,130 Q245,115 240,90" fill="none" stroke="#E65100" stroke-width="3" marker-end="url(#oarr)" stroke-dasharray="8,3"/>
+        <defs><marker id="oarr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#E65100"/></marker></defs>
+        <text x="295" y="195" font-size="10" fill="#E65100" font-weight="bold">Branch 2:</text>
+        <text x="288" y="208" font-size="9" fill="#E65100">Bay of Bengal</text>
+        <text x="286" y="220" font-size="9" fill="#E65100">→ NE India</text>
+        <text x="287" y="232" font-size="9" fill="#E65100">→ Bangladesh</text>
+        <!-- Western Ghats barrier -->
+        <path d="M120,80 L115,180" stroke="#795548" stroke-width="4" stroke-linecap="round"/>
+        <text x="68" y="100" font-size="8.5" fill="#795548">Western Ghats</text>
+        <text x="72" y="112" font-size="8.5" fill="#795548">(rain shadow)</text>
+        <!-- Mawsynram star -->
+        <text x="255" y="78" font-size="14">★</text>
+        <text x="260" y="77" font-size="8.5" fill="#C62828">Mawsynram</text>
+        <text x="260" y="88" font-size="8.5" fill="#C62828">highest rainfall</text>
+        <!-- Season label -->
+        <rect x="130" y="258" width="140" height="22" rx="5" fill="#1565C0"/>
+        <text x="142" y="273" font-size="10" fill="white" font-weight="bold">Jun → Sep (SW Monsoon)</text>
+      </svg>
+      <div class="diagram-note"><span class="trap">⚠ Mawsynram</span> (Meghalaya) = highest rainfall in India — not Cherrapunji. The Western Ghats block the Arabian Sea branch creating a <strong>rain shadow</strong> in the Deccan.</div>
+    </div>
+
+  </div><!-- /sst grid -->
+</div><!-- /sst section -->
+
+</div><!-- /container -->
+
+<!-- Floating diagram navigator -->
+<div class="diag-floatnav" id="diag-floatnav">
+  <button onclick="diagNav(-1)" id="diag-prev">‹</button>
+  <span id="diag-count">1 / 11</span>
+  <button onclick="diagNav(1)" id="diag-next">›</button>
+</div>
+
+<footer>
+  Empyrean School · Grade 5 · Volume 2 · December 2026 ·
+  <span onclick="showPage('index')" style="color:#1F7A8C;cursor:pointer;text-decoration:underline;">← Back to Home</span>
+</footer>
+</div><!-- /pg-diagrams -->
+
+<!-- ══════════════════════════════════════════
+     POEMS PAGE
+══════════════════════════════════════════ -->
+<div id="pg-poems" class="app-page">
+
+<nav class="top-nav">
+  <span class="nav-home" onclick="showPage('index')">← Home</span>
+  <span class="nav-sep">›</span>
+  <button class="nav-pill pill-dreams" onclick="poemScrollTo('p-dreams')">Dreams</button>
+  <button class="nav-pill pill-pomegranate" onclick="poemScrollTo('p-pomegranate')">Pomegranate</button>
+  <button class="nav-pill pill-marathi" onclick="poemScrollTo('p-marathi')">कोणापासून</button>
+  <button class="nav-pill pill-devices" onclick="poemScrollTo('p-devices')">📖 Devices</button>
+  <button class="theme-toggle" onclick="poemToggleTheme(this)">☀ Light</button>
+</nav>
+
+<!-- POEM 1: Dreams -->
+<section class="poem-section" id="p-dreams">
+  <div class="poem-card">
+    <div class="card-top">
+      <div class="poem-subject" style="color:#1F7A8C;">ENGLISH · POEM</div>
+      <div class="poem-title">Dreams</div>
+      <div class="poem-author">— Langston Hughes</div>
+      <div class="device-legend">
+        <button class="legend-chip chip-metaphor">Metaphor</button>
+        <button class="legend-chip chip-repetition">Repetition</button>
+        <button class="legend-chip chip-imagery">Imagery</button>
+      </div>
+    </div>
+
+    <div class="poem-body">
+      <div class="stanza">
+        <span data-device="repetition" data-tip="repetition|'Hold fast' is repeated to stress its importance — the imperative reinforces urgency." class="hl-repetition">Hold fast to dreams</span><br>
+        For if dreams die<br>
+        <span data-device="metaphor" data-tip="metaphor|Life without dreams is directly compared to a broken-winged bird — helpless, grounded, unable to fly." class="hl-metaphor">Life is a broken-winged bird</span><br>
+        That cannot fly.
+      </div>
+      <div class="stanza">
+        <span data-device="repetition" data-tip="repetition|'Hold fast' repeated at the start of both stanzas creates parallel structure — anaphora." class="hl-repetition">Hold fast to dreams</span><br>
+        For when dreams go<br>
+        <span data-device="metaphor" data-tip="metaphor|Life is a barren field, frozen with snow — a powerful image of desolation, cold emptiness, and lost potential." class="hl-metaphor">Life is a barren field</span><br>
+        <span data-device="imagery" data-tip="imagery|Visual + sensory image of a snow-covered, frozen wasteland — reinforces hopelessness and death of potential." class="hl-imagery">Frozen with snow.</span>
+      </div>
+    </div>
+
+    <div class="analysis-tabs">
+      <button class="atab atab-meaning active" onclick="poemTab(this,'dm-meaning')">Word Meanings</button>
+      <button class="atab atab-analysis" onclick="poemTab(this,'dm-analysis')">Devices</button>
+      <button class="atab atab-exam" onclick="poemTab(this,'dm-exam')">Exam Q&amp;A</button>
+    </div>
+    <div class="apanel active" id="dm-meaning">
+      <div class="meaning-grid">
+        <div class="meaning-item"><div class="meaning-word">Hold fast</div><div class="meaning-def">Grip tightly; don't let go — an imperative command.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Broken-winged</div><div class="meaning-def">Damaged wing — unable to do what one is meant to do (fly).</div></div>
+        <div class="meaning-item"><div class="meaning-word">Barren field</div><div class="meaning-def">Empty, unproductive land — nothing grows; lifeless.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Frozen with snow</div><div class="meaning-def">Covered in snow, motionless — cold and lifeless.</div></div>
+      </div>
+    </div>
+    <div class="apanel" id="dm-analysis">
+      <div class="device-row"><div class="device-quote">"Life is a broken-winged bird / That cannot fly."</div><div class="device-tag dtag-metaphor">Metaphor</div></div>
+      <div class="device-row"><div class="device-quote">"Life is a barren field / Frozen with snow."</div><div class="device-tag dtag-metaphor">Metaphor</div></div>
+      <div class="device-row"><div class="device-quote">"Hold fast to dreams" (repeated twice)</div><div class="device-tag dtag-repetition">Repetition / Anaphora</div></div>
+      <div class="device-row"><div class="device-quote">"Frozen with snow" — visual coldness, emptiness</div><div class="device-tag dtag-imagery">Imagery</div></div>
+    </div>
+    <div class="apanel" id="dm-exam">
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">What is the main theme of the poem?</div><div class="exam-ans">The poem urges people to hold onto their dreams because without dreams, life becomes meaningless and hopeless — like a bird that cannot fly or a frozen, barren field.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">Explain the metaphor: "Life is a broken-winged bird."</div><div class="exam-ans">Life without dreams is compared to a bird with a broken wing. Just as a bird with a broken wing cannot do what it was made to do (fly), a person without dreams cannot achieve their purpose or potential in life.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">Why does the poet repeat "Hold fast to dreams"?</div><div class="exam-ans">The repetition (anaphora) emphasises the importance of the message — it creates a sense of urgency, almost like a command or warning. It tells us this is the single most important thing the poet wants us to remember.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">How does the second stanza differ from the first?</div><div class="exam-ans">Both use metaphors for life without dreams, but the first focuses on helplessness (bird cannot fly), while the second focuses on emptiness and coldness (frozen, barren field). The second image is more desolate — suggesting complete loss of hope.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POEM 2: How to Cut a Pomegranate -->
+<section class="poem-section" id="p-pomegranate">
+  <div class="poem-card">
+    <div class="card-top">
+      <div class="poem-subject" style="color:#9333EA;">ENGLISH · POEM</div>
+      <div class="poem-title" style="font-size:1.5rem;">How to Cut a Pomegranate</div>
+      <div class="poem-author">— Imtiaz Dharker</div>
+      <div class="device-legend">
+        <button class="legend-chip chip-metaphor">Metaphor</button>
+        <button class="legend-chip chip-simile">Simile</button>
+        <button class="legend-chip chip-imagery">Imagery</button>
+        <button class="legend-chip chip-person">Personification</button>
+      </div>
+    </div>
+
+    <div class="poem-body">
+      <div class="stanza">
+        Never seen before, the whole fruit<br>
+        <span data-device="simile" data-tip="simile|The pomegranate's red interior is compared to jewels — simile showing its beauty and hidden richness." class="hl-simile">like a globe, a world</span> within your hand,<br>
+        <span data-device="imagery" data-tip="imagery|Visual imagery — blood-red juice, like a hidden world being revealed when cut open." class="hl-imagery">its bloody chambers</span> holding<br>
+        a universe of seeds.
+      </div>
+      <div class="stanza">
+        <span data-device="metaphor" data-tip="metaphor|Each seed is compared to a story — suggesting the pomegranate contains infinite potential, histories, lives." class="hl-metaphor">Each seed is a story,</span><br>
+        a world waiting to be told.<br>
+        In the cupola, the crown,<br>
+        <span data-device="person" data-tip="personification|The crown 'waiting' gives the pomegranate a human sense of patience and expectation." class="hl-person">waiting to be opened.</span>
+      </div>
+    </div>
+
+    <div class="analysis-tabs">
+      <button class="atab atab-meaning active" onclick="poemTab(this,'pm-meaning')">Word Meanings</button>
+      <button class="atab atab-analysis" onclick="poemTab(this,'pm-analysis')">Devices</button>
+      <button class="atab atab-exam" onclick="poemTab(this,'pm-exam')">Exam Q&amp;A</button>
+    </div>
+    <div class="apanel active" id="pm-meaning">
+      <div class="meaning-grid">
+        <div class="meaning-item"><div class="meaning-word">Pomegranate</div><div class="meaning-def">A fruit with many seeds inside red juice chambers.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Globe</div><div class="meaning-def">A sphere representing the Earth — suggesting the fruit contains a whole world.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Bloody chambers</div><div class="meaning-def">The red, juice-filled sections inside the pomegranate.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Universe of seeds</div><div class="meaning-def">Countless seeds — the exaggeration suggests infinite possibility.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Cupola</div><div class="meaning-def">The crown-like top of the pomegranate — the pointed tip.</div></div>
+        <div class="meaning-item"><div class="meaning-word">Crown</div><div class="meaning-def">The calyx (top) of the pomegranate resembles a crown — associated with royalty and dignity.</div></div>
+      </div>
+    </div>
+    <div class="apanel" id="pm-analysis">
+      <div class="device-row"><div class="device-quote">"like a globe, a world within your hand"</div><div class="device-tag dtag-simile">Simile</div></div>
+      <div class="device-row"><div class="device-quote">"its bloody chambers" — red juice sections</div><div class="device-tag dtag-imagery">Imagery (visual)</div></div>
+      <div class="device-row"><div class="device-quote">"Each seed is a story"</div><div class="device-tag dtag-metaphor">Metaphor</div></div>
+      <div class="device-row"><div class="device-quote">"waiting to be opened" — the fruit waiting</div><div class="device-tag dtag-person">Personification</div></div>
+    </div>
+    <div class="apanel" id="pm-exam">
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">What does "Each seed is a story" mean?</div><div class="exam-ans">This metaphor suggests that each seed contains potential — like a story waiting to be told or a life waiting to be lived. The pomegranate represents richness of culture, tradition, and possibility.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">What is the effect of "bloody chambers"?</div><div class="exam-ans">The imagery of "bloody chambers" creates a vivid, slightly dramatic visual of the red juice-filled sections. It also suggests sacrifice or life — the pomegranate's interior is vibrant and alive with colour.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">Why does the poet call the pomegranate "like a globe, a world"?</div><div class="exam-ans">This simile suggests the pomegranate contains a whole universe within it — just as the Earth contains many people and stories. It elevates the ordinary fruit into something profound and meaningful.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POEM 3: Marathi -->
+<section class="poem-section" id="p-marathi">
+  <div class="poem-card">
+    <div class="card-top">
+      <div class="poem-subject" style="color:#E65100;">MARATHI · कविता</div>
+      <div class="poem-title" style="font-family:'Nunito',sans-serif;">कोणापासून काय घ्यावे?</div>
+      <div class="poem-author">— निलम माणगावे</div>
+      <div class="device-legend">
+        <button class="legend-chip chip-repetition">Repetition</button>
+        <button class="legend-chip chip-person">Personification</button>
+        <button class="legend-chip chip-imagery">Imagery</button>
+      </div>
+    </div>
+
+    <div class="poem-body" style="font-family:'Nunito',sans-serif;font-size:1.05rem;line-height:2.4;">
+      <div class="stanza">
+        <span data-device="person" data-tip="personification|The sun is asked as if it can teach — personification." class="hl-person">सूर्यापासून घ्यावे रंग</span>,<br>
+        चंद्रापासून घ्यावी शांती,<br>
+        ताऱ्यांपासून घ्यावी कांती,<br>
+        नदीपासून घ्यावी <span data-device="imagery" data-tip="imagery|'गती' (motion) of a river — kinetic imagery showing constant movement and progress." class="hl-imagery">गती</span>.
+      </div>
+      <div class="stanza">
+        झाडापासून घ्यावी सावली,<br>
+        मातीपासून घ्यावी नम्रता,<br>
+        <span data-device="repetition" data-tip="repetition|Each line follows 'X पासून घ्यावे Y' — anaphora creating a rhythmic, instructive pattern." class="hl-repetition">पक्ष्यांपासून घ्यावे गाणे</span>,<br>
+        फुलांपासून घ्यावा सुगंध.
+      </div>
+    </div>
+
+    <div class="analysis-tabs">
+      <button class="atab atab-meaning active" onclick="poemTab(this,'mm-meaning')">अर्थ</button>
+      <button class="atab atab-analysis" onclick="poemTab(this,'mm-analysis')">काव्यसौंदर्य</button>
+      <button class="atab atab-exam" onclick="poemTab(this,'mm-exam')">Exam Q&amp;A</button>
+    </div>
+    <div class="apanel active" id="mm-meaning">
+      <table class="nature-table">
+        <tr><th>निसर्ग</th><th>गुण</th><th>अर्थ</th></tr>
+        <tr><td>सूर्य</td><td>रंग</td><td>सूर्यासारखे आपण रंगीत व्हावे — जीवनात उजेड पसरवावा.</td></tr>
+        <tr><td>चंद्र</td><td>शांती</td><td>चंद्रासारखे शांत, संयमी असावे.</td></tr>
+        <tr><td>तारे</td><td>कांती</td><td>ताऱ्यांसारखी चमक — आपला प्रकाश पसरवावा.</td></tr>
+        <tr><td>नदी</td><td>गती</td><td>नदीसारखे सतत वाहत राहावे — थांबू नये.</td></tr>
+        <tr><td>झाड</td><td>सावली</td><td>झाडासारखे इतरांना आश्रय, मदत द्यावी.</td></tr>
+        <tr><td>माती</td><td>नम्रता</td><td>मातीसारखे नम्र असावे — गर्व नसावा.</td></tr>
+        <tr><td>पक्षी</td><td>गाणे</td><td>पक्ष्यांसारखे आनंदाने गावे — प्रसन्न राहावे.</td></tr>
+        <tr><td>फुले</td><td>सुगंध</td><td>फुलांसारखा सुगंध पसरवावा — इतरांना आनंद द्यावा.</td></tr>
+      </table>
+    </div>
+    <div class="apanel" id="mm-analysis">
+      <div class="theme-box"><div class="theme-label">मुख्य संदेश</div>निसर्गातील प्रत्येक घटकाकडून एक गुण शिकावा — कवयित्री निलम माणगावे यांनी नऊ निसर्ग-स्रोतांचा उल्लेख केला आहे.</div>
+      <div class="device-row"><div class="device-quote">"सूर्यापासून घ्यावे… चंद्रापासून घ्यावी…" — प्रत्येक ओळीत एकच रचना</div><div class="device-tag dtag-repetition">Repetition / Anaphora</div></div>
+      <div class="device-row"><div class="device-quote">सूर्य, चंद्र, तारे — मानवी गुण देणे</div><div class="device-tag dtag-person">Personification</div></div>
+      <div class="device-row"><div class="device-quote">"नदीपासून घ्यावी गती" — नदीची हालचाल</div><div class="device-tag dtag-imagery">Imagery</div></div>
+    </div>
+    <div class="apanel" id="mm-exam">
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">कवितेचा विषय (theme) काय आहे?</div><div class="exam-ans">निसर्गातील प्रत्येक गोष्टीकडून एक चांगला गुण घेऊन माणसाने आदर्श जीवन जगावे — हा या कवितेचा मुख्य संदेश आहे.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">मातीपासून काय घ्यावे आणि का?</div><div class="exam-ans">मातीपासून नम्रता घ्यावी. माती सर्वांना आधार देते, कोणाशीही भेदभाव न करता. तसेच आपण नम्र, गर्वरहित असावे.</div></div>
+      <div class="exam-q"><div class="exam-q-text" onclick="poemToggleAns(this)">या कवितेत कोणता अलंकार आहे?</div><div class="exam-ans">अनुप्रास (Anaphora/Repetition) — प्रत्येक ओळीत "… पासून घ्यावे/घ्यावी" ही रचना वारंवार येते, त्यामुळे लय तयार होतो. तसेच मानवीकरण (Personification) — निसर्गातील घटकांना गुण देणारे मानवी गुणधर्म.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Literary Devices Reference -->
+<section class="devices-section" id="p-devices">
+  <div class="devices-card">
+    <div style="font-size:1.3rem;font-weight:800;margin-bottom:.3rem;font-family:'Nunito',sans-serif;">📖 Literary Devices — Quick Reference</div>
+    <div style="font-size:.88rem;color:#94A3B8;font-family:'Nunito',sans-serif;margin-bottom:1rem;">Hover/tap underlined words in poems to see explanations</div>
+    <div class="dev-grid">
+      <div class="dev-item"><div class="dev-name" style="color:#F43F5E;">Metaphor</div><div class="dev-def">Says X IS Y (without like/as). Direct comparison.</div><div class="dev-ex" style="border-color:#F43F5E;">"Life is a broken-winged bird."</div></div>
+      <div class="dev-item"><div class="dev-name" style="color:#F59E0B;">Simile</div><div class="dev-def">Compares using "like" or "as".</div><div class="dev-ex" style="border-color:#F59E0B;">"Like a globe, a world within your hand."</div></div>
+      <div class="dev-item"><div class="dev-name" style="color:#06B6D4;">Personification</div><div class="dev-def">Gives human qualities to non-human things.</div><div class="dev-ex" style="border-color:#06B6D4;">"The wind whispered through the trees."</div></div>
+      <div class="dev-item"><div class="dev-name" style="color:#22C55E;">Alliteration</div><div class="dev-def">Same consonant sound repeated at start of words.</div><div class="dev-ex" style="border-color:#22C55E;">"Peter Piper picked a peck…"</div></div>
+      <div class="dev-item"><div class="dev-name" style="color:#8B5CF6;">Repetition</div><div class="dev-def">Repeating words/phrases for emphasis or rhythm.</div><div class="dev-ex" style="border-color:#8B5CF6;">"Hold fast to dreams… Hold fast to dreams."</div></div>
+      <div class="dev-item"><div class="dev-name" style="color:#EC4899;">Imagery</div><div class="dev-def">Vivid language appealing to the senses.</div><div class="dev-ex" style="border-color:#EC4899;">"Its bloody chambers holding a universe of seeds."</div></div>
+    </div>
+    <div style="margin-top:1.5rem;font-family:'Nunito',sans-serif;">
+      <div style="font-weight:800;margin-bottom:.6rem;font-size:1rem;">🎯 Exam Strategy for Poetry Questions</div>
+      <div class="theme-box" style="margin-bottom:.6rem;font-family:'Nunito',sans-serif;font-size:.9rem;"><div class="theme-label" style="color:#F59E0B;">IDENTIFY</div>Name the device accurately. "This is a metaphor / simile / personification."</div>
+      <div class="theme-box" style="margin-bottom:.6rem;font-family:'Nunito',sans-serif;font-size:.9rem;"><div class="theme-label" style="color:#06B6D4;">QUOTE</div>Quote the exact words from the poem in inverted commas.</div>
+      <div class="theme-box" style="font-family:'Nunito',sans-serif;font-size:.9rem;"><div class="theme-label" style="color:#22C55E;">EXPLAIN</div>Explain what it shows or how it makes the reader feel. Connect to the poem's theme.</div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <span onclick="showPage('index')" style="display:inline-block;background:#1F7A8C;color:white;padding:.5rem 1.5rem;border-radius:24px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;">← Back to Home</span>
+    </div>
+  </div>
+</section>
+
+<!-- Tooltip -->
+<div class="tooltip" id="poem-tooltip">
+  <div class="tooltip-type" id="tooltip-type"></div>
+  <div id="tooltip-text"></div>
+</div>
+
+</div><!-- /pg-poems -->
+
+<!-- ══════════════════════════════════════════
+     ALL JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── Page management ──────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.app-page').forEach(p => p.classList.remove('active-page'));
+  document.querySelectorAll('.app-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active-page');
+  document.getElementById('nav-' + id).classList.add('active');
+  // Body background
+  if (id === 'poems') {
+    var pg = document.getElementById('pg-poems');
+    document.body.style.background = pg.classList.contains('light') ? '#F8FAFC' : '#0F172A';
+  } else {
+    document.body.style.background = '#f5f7fa';
+  }
+  window.scrollTo(0, 0);
+}
+
+// ── Flashcards ───────────────────────────────────
+function fcShowSubject(subj) {
+  document.querySelectorAll('.subject-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mobile-tab-btn').forEach(b => b.classList.remove('active'));
+  var el = document.getElementById('fc-' + subj);
+  if (el) el.classList.add('active');
+  var btn = document.getElementById('fc-btn-' + subj);
+  if (btn) btn.classList.add('active');
+  // mobile tab
+  var mTabs = document.querySelectorAll('#fc-mobile-tabs .mobile-tab-btn');
+  var subs = ['sci','eng','mar','mat','sst','hin'];
+  var idx = subs.indexOf(subj);
+  if (idx >= 0 && mTabs[idx]) mTabs[idx].classList.add('active');
+  document.getElementById('pg-flashcards').scrollTop = 0;
+}
+
+function fcFlip(card) {
+  card.classList.toggle('flipped');
+  if (card.classList.contains('flipped') && !card.classList.contains('reviewed')) {
+    card.classList.add('reviewed');
+    fcUpdateProgress();
+  }
+}
+
+function fcToggle(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+function fcMarkAll(topicId) {
+  var section = document.getElementById(topicId);
+  var cards = section.querySelectorAll('.flip-card');
+  var allReviewed = Array.from(cards).every(c => c.classList.contains('reviewed'));
+  cards.forEach(c => {
+    if (!allReviewed) c.classList.add('reviewed');
+    else c.classList.remove('reviewed');
+    c.classList.remove('flipped');
+  });
+  fcUpdateProgress();
+}
+
+function fcUpdateProgress() {
+  var subjects = ['sci','eng','mar','mat','sst','hin'];
+  subjects.forEach(function(s) {
+    var panel = document.getElementById('fc-' + s);
+    if (!panel) return;
+    var all = panel.querySelectorAll('.flip-card').length;
+    var done = panel.querySelectorAll('.flip-card.reviewed').length;
+    var fill = document.getElementById(s + '-prog');
+    var txt = document.getElementById(s + '-prog-text');
+    if (fill) fill.style.width = (all ? Math.round(done/all*100) : 0) + '%';
+    if (txt) txt.textContent = done + ' / ' + all + ' reviewed';
+  });
+  // per-topic progress
+  document.querySelectorAll('.cards-grid[data-topic]').forEach(function(grid) {
+    var topic = grid.dataset.topic;
+    var all = grid.querySelectorAll('.flip-card').length;
+    var done = grid.querySelectorAll('.flip-card.reviewed').length;
+    var el = document.getElementById('tp-' + topic);
+    if (el) el.textContent = done + ' of ' + all + ' reviewed';
+  });
+}
+
+// keyboard flip
+document.addEventListener('keydown', function(e) {
+  if (e.key === ' ' || e.key === 'Enter') {
+    var focused = document.activeElement;
+    if (focused && focused.classList.contains('flip-card')) {
+      e.preventDefault();
+      fcFlip(focused);
+    }
+  }
+});
+
+// ── Diagrams navigator ───────────────────────────
+var diagCards = [];
+var diagIdx = 0;
+
+function diagInit() {
+  diagCards = Array.from(document.querySelectorAll('#pg-diagrams .diagram-card'));
+  diagIdx = 0;
+  diagUpdateCount();
+}
+
+function diagNav(dir) {
+  diagIdx = Math.max(0, Math.min(diagCards.length - 1, diagIdx + dir));
+  if (diagCards[diagIdx]) {
+    diagCards[diagIdx].scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  diagUpdateCount();
+}
+
+function diagUpdateCount() {
+  var el = document.getElementById('diag-count');
+  if (el) el.textContent = (diagIdx + 1) + ' / ' + diagCards.length;
+  document.getElementById('diag-prev').disabled = diagIdx === 0;
+  document.getElementById('diag-next').disabled = diagIdx === diagCards.length - 1;
+}
+
+// ── Poems ────────────────────────────────────────
+function poemScrollTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+function poemTab(btn, panelId) {
+  var card = btn.closest('.poem-card');
+  card.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.apanel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  var panel = document.getElementById(panelId);
+  if (panel) panel.classList.add('active');
+}
+
+function poemToggleAns(el) {
+  el.classList.toggle('open');
+  var ans = el.nextElementSibling;
+  if (ans) ans.classList.toggle('visible');
+}
+
+function poemToggleTheme(btn) {
+  var pg = document.getElementById('pg-poems');
+  pg.classList.toggle('light');
+  btn.textContent = pg.classList.contains('light') ? '🌙 Dark' : '☀ Light';
+  if (document.getElementById('pg-poems').classList.contains('active-page')) {
+    document.body.style.background = pg.classList.contains('light') ? '#F8FAFC' : '#0F172A';
+  }
+}
+
+// Tooltip for poem devices
+(function() {
+  var tip = document.getElementById('poem-tooltip');
+  var tipType = document.getElementById('tooltip-type');
+  var tipText = document.getElementById('tooltip-text');
+  var deviceNames = {
+    metaphor:'Metaphor', simile:'Simile', person:'Personification',
+    alliter:'Alliteration', repetition:'Repetition', imagery:'Imagery'
+  };
+
+  document.getElementById('pg-poems').addEventListener('click', function(e) {
+    var el = e.target.closest('[data-device]');
+    if (!el) { tip.classList.remove('visible'); return; }
+    var parts = el.dataset.tip.split('|');
+    tipType.textContent = deviceNames[parts[0]] || parts[0];
+    tipText.textContent = parts[1] || '';
+    // position near click
+    var x = Math.min(e.clientX + 10, window.innerWidth - 280);
+    var y = e.clientY + 15;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+    tip.classList.add('visible');
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('[data-device]')) tip.classList.remove('visible');
+  });
+})();
+
+// ── Init ─────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  fcUpdateProgress();
+  diagInit();
+  // show index by default
+  showPage('index');
+});
+</script>
+
+</body>
+</html>
